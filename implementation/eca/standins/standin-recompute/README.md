@@ -35,7 +35,10 @@ here; `[unverified]` not checked.
   tests/test_standins.py::test_independence_is_derived_not_declared]. That
   covers a wrong algorithm or implementation inside an engine (for example a
   BLAS result outside the ieee-rn model, or an emulator bug), not a defect in
-  the shared `eca` code.
+  the shared `eca` code. In the run at `6a992a3`, the implementation returned
+  `claimed` where this test expected `modelled`, so the test failed and does
+  not support `modelled` independence there
+  ([M-publication-0001](../../../../evidence/measurement-log/publication.jsonl)).
 - **Opt-in.** It is not on the built-in plug-in search path. A caller loads it
   explicitly (`loader.discover([".../implementation/eca/standins"])`; the
   coordinator's `use_standins=True`, DESIGN.md section 8).
@@ -149,7 +152,9 @@ eca/energy.py PROXY with an assumed 4 binary64 multiplies
   `precision: {etype: f64, u: 2^-53}` because draft.1 cannot state exact
   arithmetic (friction-digital64.md F-D2).
 - **Shared everything** with the engines it checks (above): the evidence it
-  gives is against producer-algorithm faults only, as `modelled`.
+  gives is against producer-algorithm faults only, as `modelled`. In the run
+  at `6a992a3`, the implementation returned `claimed` instead
+  ([M-publication-0001](../../../../evidence/measurement-log/publication.jsonl)).
 
 ## Tests
 

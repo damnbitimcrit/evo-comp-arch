@@ -12,7 +12,7 @@ Much of the review used agents from one model family. Reproduction claims refer 
 
 ## Redacted and private references
 
-Bracketed notes mark removed passages. A reference marked “kept in the private repository” identifies a source outside the snapshot. Redacted measurement entries retain the record ID, date, and workstream with `redacted: true`. Of the 336 measurement records in this snapshot, 29 are redacted.
+Bracketed notes mark removed passages. A reference marked “kept in the private repository” identifies a source outside the snapshot. Redacted measurement entries retain the record ID, date, and workstream with `redacted: true`. Of the 336 measurement records in this snapshot, 29 are redacted. Identifiers such as `PA-…`, `A3`, and `doc:…` may refer to private records. In recorded commands and logs, `<work>` and `<tools>` stand for local work and tool paths.
 
 Held-out workloads are represented by [commitments](evidence/workloads/README.md). The test items and reveal material remain private.
 
