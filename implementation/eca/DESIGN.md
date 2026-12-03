@@ -262,5 +262,17 @@ Clopper–Pearson intervals. Benchmarks run with `OPENBLAS_NUM_THREADS=1`.
 - Do not commit; the session lead commits.
 - Tests live in `tests/test_<component>.py` and must pass with
   `cd implementation/eca && python3 -m pytest -q`.
+- **Known failures.** Six tests fail at the public repository's `6a992a3` in
+  two recorded runs (M-publication-0001). The same six fail at the source
+  revision `8b577b9` (M-publication-0003). See the
+  [measurement log](../../evidence/measurement-log/publication.jsonl).
+  - `tests/test_coordinator_protocol.py::test_integrity_independent_false_under_governance_requester_verdict_in_stats`,
+    `tests/test_external_verifier.py::test_expfw_verifier_independence_is_derived_not_declared`
+    and `tests/test_standins.py::test_independence_is_derived_not_declared`
+    expect the `producer-algorithm` class to be derived at `modelled`.
+    `eca/verifiers/independence.py` derives it at `claimed`.
+  - `tests/test_hybrid_coordinated.py::test_coordinated_refinement_is_bit_identical_to_bare`,
+    all three parameters: the coordinated iterate is not bit-identical to the
+    bare one.
 - Never weaken a test to make it pass. A test that looks wrong is reported.
 - Tag claims `[source]`, `[computed]`, `[measured]`, `[reasoned]`, `[unverified]`.

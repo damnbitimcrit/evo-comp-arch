@@ -25,3 +25,5 @@ The meaning of every uncertainty bound is defined once, in [`../spec/uncertainty
 ```bash
 python3 -m pytest -q architecture/spec/uncertainty architecture/contracts
 ```
+
+The command needs `pytest`, `jsonschema`, NumPy and `cryptography`. NumPy is imported by `architecture/spec/uncertainty/test_reference.py`. `cryptography` is imported by `architecture/contracts/exchange-format/security/ref/test_record_protection.py`. Without them, collection stops with an import error and no check runs (M-publication-0004, M-publication-0005). With all four installed, the recorded runs at `6a992a3` passed all 408 checks (M-publication-0006). See the [measurement log](../../evidence/measurement-log/publication.jsonl).

@@ -41,6 +41,11 @@ python3 -m pytest -q tests/test_gate1_rsp.py tests/test_gate1_proto.py
 
 The default DIR is a new temporary directory.
 
+**Known failures:** three helper tests in `tests/test_gate1_proto.py` fail at the public repository's `6a992a3` in two recorded runs (M-publication-0002). The same three fail at the source revision `8b577b9` (M-publication-0003). See the [measurement log](../../../../evidence/measurement-log/publication.jsonl).
+- `test_mode_class_never_puts_hs_or_m_in_the_workload_line`: `mode_class` returns `firmware` for `M` and `hypervisor` for `HS`; the test expects `hypervisor-firmware` for both.
+- `test_classify_rules`: `classify` returns `other` for a run whose `DONE` digest matches the reference; the test expects `survived`.
+- `test_summary_intervals_and_class_separation`: `summarize` returns no `classes` key.
+
 ## The two 2026-11-30 failures
 
 ### 1. The target printed nothing under OpenSBI
