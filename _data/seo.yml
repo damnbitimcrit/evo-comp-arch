@@ -15,7 +15,7 @@ LICENSING.md:
 PUBLIC-SNAPSHOT.md:
   description: "What this public snapshot of Square 0 leaves out and why, how redactions and links to private records are marked, and where the public evidence stops."
 README.md:
-  description: "Square 0 develops the Evolvable Computing Architecture (ECA): experimental contracts and models, a Python prototype, a harness, trit5 and a RISC-V bring-up."
+  description: "Square 0 is a research project developing the Evolvable Computing Architecture (ECA) to study adaptive execution, fault recovery, and contract evolution."
 architecture/README.md:
   description: "Index of ECA contracts, specifications, decision and limits registers, governance models and proposals, with research direction and Step 0 review links."
 architecture/contracts/README.md:
