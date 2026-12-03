@@ -1,28 +1,16 @@
 # Square 0
 
-Square 0 is a research project developing the Evolvable Computing Architecture (ECA). ECA coordinates different compute engines under explicit requirements for accuracy, reliability and resource use. Versioned contracts describe what each engine can do and carry representation, uncertainty and provenance with intermediate results. A coordinator checks progress while work runs, changes the plan when requirements are at risk, and reserves resources for a fallback before work starts.
+Square 0 is a research project developing the Evolvable Computing Architecture (ECA). Programs specify requirements for accuracy, reliability, and resource use. Versioned contracts describe engine capabilities and let engines exchange intermediate results with explicit representations, uncertainty bounds, and provenance. The target coordinator reserves resources for fallback before admitting work and can revise the execution plan as verification evidence arrives.
 
-## What exists today
+## Current state
 
-- **Contracts and models.** Experimental drafts of the requirement, engine-descriptor, exchange-format and verifier-interface contracts, with conformance vectors, reference codecs, TLA+ and ProVerif models, and a register of physical, mathematical and engineering limits.
-- **Reference prototype.** A Python coordinator with emulated engines (64-bit digital, low-precision integer and float, analog, ternary and sampling) and an exchange boundary.
-- **Experimental harness.** Benchmark and measurement tools, numerical verifiers and a prototype fault injector for the supervisor's first gate.
-- **trit5.** A C library that packs ternary values, tested against llama.cpp's TQ1_0 format on x86-64 and on riscv64 under emulation.
-- **RISC-V bring-up.** An unmodified Linux guest boots to a shell under Xvisor on emulated RISC-V (QEMU TCG).
-- **Evidence.** A measurement log with reproduction commands, milestone and campaign reports, research logs and prior-art summaries.
+The repository contains draft contracts and checked models, a Python coordinator with emulated engines, a numerical verification and benchmarking harness, and a C library for ternary packing. An unmodified Linux guest booted to a shell under Xvisor on RISC-V emulated by QEMU. The implementation and evidence guides describe the tested configurations, failed runs, and remaining verification limits.
 
-## What is experimental
+## Research objectives
 
-All of it. The contracts are drafts, and the code is prototypes. Each result holds only for the configuration its evidence names. Most results come from emulated engines, energy proxies or QEMU TCG, not from hardware. Much of the checking so far was done by AI agents of one model family, which shows that a result reproduces, not that it was checked independently. Reports list failed runs, unfavorable results and open verification limits next to the results.
+ECA aims to recover from faults, adapt execution, and evolve its contracts under controlled adoption and rollback. This includes detecting silent data corruption, verifying results independently, and choosing numerical radix and precision at runtime. Engines would handle fine-grained operations autonomously where coordination overhead outweighs the benefit.
 
-## Where the project is going
-
-ECA aims for self-healing, self-optimizing and self-evolving computation. The research covers:
-- adaptive fault detection and independent verification against silent data corruption;
-- coordination only where the gain justifies the overhead;
-- choosing numerical radix and precision at run time;
-- a Ring −1 supervisor beneath the guest operating system that contains and repairs faults, built in three gated phases: QEMU, then open FPGA hardware, then optional custom silicon;
-- Computational Accumulation: combining devices an owner authorizes into one persistent computing environment.
+Computational Accumulation explores combining owner-authorized devices into a persistent computing environment. Local heuristics and AI models could assist with resource decisions while the owner retains authority over device participation, data access, and adoption of changes.
 
 ## Start here
 
