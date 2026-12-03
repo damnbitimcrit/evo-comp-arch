@@ -16,4 +16,10 @@ Bracketed notes mark removed passages. A reference marked “kept in the private
 
 Held-out workloads are represented by [commitments](evidence/workloads/README.md). The test items and reveal material remain private.
 
-Also private: technical details of unresolved issues in upstream software, including one under responsible private disclosure ([D07](architecture/decisions/D07-a2-disclosure.md)), with the design audit, the work package 1 reports, and the claims ledger; the disclosure draft and process; agent prompts, task briefs, workflow scripts, handoff notes, raw agent outputs, and reader reports; the setup of repository signing, permissions, and hidden-test custody; raw prior-art search records and the governance prior-art ledger, which hold copied abstracts and contact data; and files whose publication status was not settled.
+Additional exclusions:
+
+- Unresolved upstream findings and disclosure records, including the design audit, WP1 reports, and claims ledger.
+- Internal prompts, workflows, handoff notes, and raw review records.
+- Repository access, signing, and hidden-test custody details.
+- Raw prior-art records containing copied abstracts or contact data.
+- Files with unresolved publication status.

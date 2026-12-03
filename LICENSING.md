@@ -1,6 +1,8 @@
 # Licensing and credits
 
-[Decision D17](architecture/decisions/D17-licence.md) assigns MIT to independently developed ECA components, including trit5, the portable supervisor core and the experimental harness. [Decision D-prior-art-02](architecture/decisions/D-prior-art-02-xvisor-derived-file-licence.md) assigns GPL-2.0-or-later to newly authored Xvisor-derived files where inherited terms permit. Existing source notices and obligations apply. Use the component and source notices to determine the terms for the files and build being distributed. There is no repository-wide licence file: copyright attribution for a repository-wide MIT notice remains open for project leadership.
+The project's original code and documentation in this repository are licensed under the [MIT License](LICENSE), Copyright (c) 2026 damnbitimcrit. Upstream and third-party files and notices keep their existing terms.
+
+[Decision D17](architecture/decisions/D17-licence.md) assigns MIT to independently developed ECA components, including trit5, the portable supervisor core and the experimental harness. [Decision D-prior-art-02](architecture/decisions/D-prior-art-02-xvisor-derived-file-licence.md) assigns GPL-2.0-or-later to newly authored Xvisor-derived files where inherited terms permit. Existing source notices and obligations apply. Use the component and source notices to determine the terms for the files and build being distributed.
 
 | Upstream | Use and attribution |
 | --- | --- |
