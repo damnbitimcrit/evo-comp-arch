@@ -1,0 +1,9 @@
+# Runtime
+numpy==2.5.3
+# Used by the vendored Formal references (structural schema checks)
+jsonschema==4.26.0
+# Test and experiment only
+pytest==9.1.1
+ml_dtypes==0.7.0     # bit-exact oracle for FP8/FP16/BF16 rounding tests
+mpmath==1.4.1        # high-precision reference solutions (first hybrid)
+scipy==1.16.3        # needed by the vendored exp-framework linear-solve verifier (LAPACK dgecon)

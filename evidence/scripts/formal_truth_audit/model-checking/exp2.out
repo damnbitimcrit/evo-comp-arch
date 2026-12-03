@@ -1,0 +1,6 @@
+A. default sweep, no faults: 7821 MET states, 451 UNMET states; causes: {'delta > A only': 451, 'bound > EREQ': 0, 'certification cut': 0}
+B. FB = 1, EREQ = 0: I1-I8 hold in all 720 sets; BEST violated in 192 of 720 parameter sets (26780 violating commit transitions)
+   example {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0) -> check:accept -> fallback(seed=0)  committed bound 1 (UNMET)
+C. {'B': 9, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}, FB = 1, EREQ = 0: state with verified best level 0; terminal moves: [('fallback(seed=0)', 'UNMET', 'bound', 1, 'delta', 1)]
+   reached by admit -> engine(c=1,claim=0) -> check:accept
+   RUN states holding a checked level-0 best in which every terminal move commits a worse bound: 130

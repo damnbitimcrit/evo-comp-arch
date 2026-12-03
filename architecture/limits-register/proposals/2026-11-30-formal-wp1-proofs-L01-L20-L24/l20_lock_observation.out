@@ -1,0 +1,37 @@
+Model T (convention-free interface)
+  k=2 words, q=3 values, traces up to length 3 (820 traces), m0=(0, 0)
+   T1 Lambda_E: 64 conventions; P* clears 40 of 820 traces; closed form holds: True; cleared traces containing a store: 0
+   T2 Lambda_E, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_E, view = final memory+trap count+length: 46 views, P* clears 4 (matches the closed form: True)
+   T1 Lambda_S: 271 conventions; P* clears 224 of 820 traces; closed form holds: True; cleared traces containing a store: 184
+   T2 Lambda_S, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_S, view = final memory+trap count+length: 46 views, P* clears 10 (matches the closed form: True)
+   T3: P* is sound and non-constant, so 'no sound non-constant predicate' is false as worded;
+       what holds is that P* clears no trace containing a store (event form) / no trace that
+       changed memory (state form)
+  k=2 words, q=3 values, traces up to length 3 (820 traces), m0=(2, 1)
+   T1 Lambda_E: 64 conventions; P* clears 40 of 820 traces; closed form holds: True; cleared traces containing a store: 0
+   T2 Lambda_E, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_E, view = final memory+trap count+length: 46 views, P* clears 4 (matches the closed form: True)
+   T1 Lambda_S: 271 conventions; P* clears 224 of 820 traces; closed form holds: True; cleared traces containing a store: 184
+   T2 Lambda_S, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_S, view = final memory+trap count+length: 46 views, P* clears 10 (matches the closed form: True)
+   T3: P* is sound and non-constant, so 'no sound non-constant predicate' is false as worded;
+       what holds is that P* clears no trace containing a store (event form) / no trace that
+       changed memory (state form)
+  k=3 words, q=2 values, traces up to length 3 (1111 traces), m0=(0, 0, 0)
+   T1 Lambda_E: 64 conventions; P* clears 85 of 1111 traces; closed form holds: True; cleared traces containing a store: 0
+   T2 Lambda_E, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_E, view = final memory+trap count+length: 38 views, P* clears 4 (matches the closed form: True)
+   T1 Lambda_S: 15 conventions; P* clears 466 of 1111 traces; closed form holds: True; cleared traces containing a store: 381
+   T2 Lambda_S, view = traps+counts: 15 views, P* clears 4 (matches the closed form: True)
+   T2 Lambda_S, view = final memory+trap count+length: 38 views, P* clears 10 (matches the closed form: True)
+   T3: P* is sound and non-constant, so 'no sound non-constant predicate' is false as worded;
+       what holds is that P* clears no trace containing a store (event form) / no trace that
+       changed memory (state form)
+Model W (code visible, one guest with a fixed documented convention)
+  W: class = guest K with its documented convention + unknown guests with all 64 event conventions
+     P_K is sound on all 53300 (guest, trace) pairs; for K it clears 593 traces that contain stores (e.g. st(0,1) st(0,0) st(1,2))
+Restricted class (guest declares its lock words; a claim, see L24)
+  R: conventions restricted to word 0 (8 conventions): P* clears exactly the traces with no store to word 0; 219 cleared traces contain stores
+ALL CHECKS PASSED

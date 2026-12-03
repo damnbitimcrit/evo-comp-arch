@@ -1,0 +1,14 @@
+{
+ "manifest": "eca.plugin",
+ "version": "v0-prototype",
+ "kind": "engine",
+ "descriptor": "descriptor.json",
+ "binding": {
+  "kind": "python",
+  "file": "engine.py",
+  "class": "SamplerEngine"
+ },
+ "config": {
+  "instance": "sampler"
+ }
+}

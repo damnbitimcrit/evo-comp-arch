@@ -1,0 +1,12 @@
+{
+  "name": "noise-detector-null",
+  "description": "False-positive rate of the calibration-drift noise check, with nothing wrong on the host, around idle, memory-heavy and CPU-bound blocks.",
+  "module": "sq0h.experiments.noise_null",
+  "grid": {"block": ["idle", "memory", "cpu"]},
+  "warmup": 2,
+  "reps": 60,
+  "seed": 20261202,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 200
+}

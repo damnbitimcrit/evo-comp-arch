@@ -1,0 +1,13 @@
+G1. Sound rules are dominated by the claim-free rule (Theorem 6), exhaustive
+   63 realizable relations x 512 rules; 5320 (relation, sound rule) pairs;
+   every sound rule grants only where n alone certifies absence; V_bot attains the union
+G2. Randomized rules (probabilistic soundness)
+   2000 random rules, 160 of them sound: grant probability <= eps at every non-certifying n
+G3. Way around: a claim bound by mechanism (sealed sole writer)
+   target h_s (locks taken through the sealed primitives): max cells granted by a sound rule = 1; claim-free rule grants 0
+   target h_s OR h_p (any lock, including plain words): max cells granted by a sound rule = 0; claim-free rule grants 0
+G4. Random faults (F) against a hostile guest (M-k), one-bit claim with b check bits
+   b= 4: P(false ABSENT accepted) under F = 1/31 = 3.23e-02; under M-k = 1
+   b= 8: P(false ABSENT accepted) under F = 1/511 = 1.96e-03; under M-k = 1
+   b=16: P(false ABSENT accepted) under F = 1/131071 = 7.63e-06; under M-k = 1
+ALL CHECKS PASSED

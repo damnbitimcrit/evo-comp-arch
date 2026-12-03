@@ -1,0 +1,14 @@
+corrupt_extra release   | sets with S > B: DDEF=0 (of 360)  DDEF=1 (of 360)
+            0 normal    |                              64               96
+            0 det-only  |                              46               96
+            0 none      |                               0                0
+            1 normal    |                              64               96
+            1 det-only  |                              56               96
+            1 none      |                              38               57
+            2 normal    |                              64               96
+            2 det-only  |                              64               96
+            2 none      |                              64               96
+
+real	0m26.268s
+user	0m7.654s
+sys	0m1.702s

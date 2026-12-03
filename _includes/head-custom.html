@@ -1,0 +1,77 @@
+<!-- Replaces the primer theme's _includes/head-custom.html for the GitHub Pages site. -->
+{% include head-custom-google-analytics.html %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    // Headings get the ids GitHub gives them (github-slugger), so links written for
+    // GitHub, such as #2-granules-and-norms, work here (_config.yml, markdown).
+    var used = {};
+    document.querySelectorAll(".markdown-body :is(h1, h2, h3, h4, h5, h6)[id]").forEach(function (h) {
+      var base = h.textContent.trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\p{Pc} -]/gu, "").replace(/ /g, "-");
+      var id = base;
+      while (Object.prototype.hasOwnProperty.call(used, id)) id = base + "-" + ++used[base];
+      used[id] = 0;
+      h.id = id;
+      var anchor = h.querySelector("a.anchorjs-link");
+      if (anchor) anchor.setAttribute("href", "#" + id);
+    });
+    var target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target) target.scrollIntoView();
+  });
+
+  // Code blocks and tables wider than the page scroll sideways; give those a tab stop so
+  // they can be scrolled from the keyboard (WCAG 2.1.1).
+  function keyboardScrollers() {
+    document.querySelectorAll("main pre, main table").forEach(function (el) {
+      if (el.scrollWidth > el.clientWidth + 1) el.setAttribute("tabindex", "0");
+      else if (el.getAttribute("tabindex") === "0") el.removeAttribute("tabindex");
+    });
+  }
+  document.addEventListener("DOMContentLoaded", keyboardScrollers);
+  window.addEventListener("resize", keyboardScrollers);
+</script>
+
+<style>
+  /* Header, footer and page list (_layouts/default.html, _pages/contents.html). */
+  .skip-link { position: absolute; left: 0.5rem; top: -3rem; z-index: 10; padding: 0.5rem 0.75rem; background: #fff; border: 2px solid #0366d6; }
+  .skip-link:focus { top: 0.5rem; }
+  .site-header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.25rem 1rem; margin-bottom: 1.5rem; padding-bottom: 0.5rem; border-bottom: 1px solid #e1e4e8; font-size: 14px; }
+  .markdown-body .breadcrumb { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+  .markdown-body .breadcrumb li { margin: 0; overflow-wrap: anywhere; }
+  .breadcrumb li + li::before { content: "/"; content: "/" / ""; padding: 0 0.35em; color: #586069; }
+  .breadcrumb [aria-current] { font-weight: 600; }
+  .site-footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #e1e4e8; font-size: 14px; color: #586069; overflow-wrap: anywhere; }
+  .contents-folder { margin-left: calc(min(var(--depth, 0), 4) * 1rem); }
+  .contents-folder h2 { font-size: 1.1em; overflow-wrap: anywhere; }
+  .page-description { color: #586069; }
+  /* Links in text are underlined, not told apart by colour alone (WCAG 1.4.1). */
+  .markdown-body a:not(.anchorjs-link) { text-decoration: underline; text-underline-offset: 0.15em; }
+  /* Text colours with at least 4.5:1 contrast (WCAG 1.4.3), from GitHub's light theme:
+     the theme's quote text and syntax-highlighting colours for comments, numbers,
+     names and variables are lighter. */
+  .markdown-body blockquote { color: #57606a; }
+  .highlight .c, .highlight .cd, .highlight .cm, .highlight .c1, .highlight .cs, .highlight .cp,
+  .highlight .gh, .highlight .gu, .highlight .go, .highlight .w { color: #57606a; }
+  .highlight .m, .highlight .mb, .highlight .mx, .highlight .mf, .highlight .mh, .highlight .mi,
+  .highlight .il, .highlight .mo, .highlight .na, .highlight .no, .highlight .nb, .highlight .bp { color: #0550ae; }
+  .highlight .nv, .highlight .vc, .highlight .vg, .highlight .vi { color: #953800; }
+  .highlight .sr { color: #116329; }
+</style>
+
+{% if content contains "language-mermaid" %}
+<!-- Render ```mermaid blocks as diagrams, as GitHub does. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.17.2/mermaid.min.js" integrity="sha512-vVGqEG+fvZZAmwA11LG1aLNuXQnraqZPVkL17zv1/0qDtAmoPl70hXI6oZZI4IL57LgjerTteCCpTs1pKIWLmw==" crossorigin="anonymous"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    if (!window.mermaid) return;
+    document.querySelectorAll("pre > code.language-mermaid").forEach(function (code) {
+      var diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.textContent = code.textContent;
+      code.parentNode.replaceWith(diagram);
+    });
+    mermaid.initialize({ startOnLoad: false });
+    mermaid.run();
+  });
+</script>
+{% endif %}

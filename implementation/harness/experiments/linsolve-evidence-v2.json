@@ -1,0 +1,13 @@
+{
+  "name": "linsolve-evidence-reuse-v2",
+  "description": "Assurance cost of reusing producer evidence (LU factors, approximate inverse R) in linear-solve verification, design v2 (answers review evidence-campaign-design F1-F13): per route, pass-on-bad next to pass-on-good, unsound, inapplicable split by truth, and denial of verification of good answers; producer-state corruptions (common cause) and export-time corruptions of the evidence with a fault-free answer; rates pooled and conditional on the consumed evidence having changed; condition-estimate pair compared on the dot2 family; D-exp-framework-04 amendment 1.",
+  "module": "sq0h.experiments.linsolve_evidence",
+  "grid": {"design": ["v2"], "n": [8, 32]},
+  "warmup": 0,
+  "reps": 12500,
+  "seed": 20261203,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 0,
+  "reps_justification": "Full argument in the docstring of sq0h/experiments/linsolve_evidence.py, section 'Sample size'. Target: every correlation-evidence entry of an evidence-consuming route can reach ref-impl's default miss_threshold 0.01 with zero misses, which needs 299 qualifying results (zero_failure_sample_size(0.01, 0.95) = 299) [computed], with probability >= 0.99. Binding entry: ce-producerLU and ce2-producerLU, transient-hardware, whose qualifying results come only from lu-bitflip trials with a fault-attributed bad answer (1 kind in 16). Pilot (not logged; E.pilot(n, 200), seed 777002, 200 trials per kind and n, 2026-12-02) [measured, indicative]: P(bad | lu-bitflip) = 134/200 at n=8 and 102/200 at n=32; one-sided 97.5% lower bounds 0.600 and 0.4385 (Bonferroni over the entry's 2 kinds). Per trial p >= 0.0375 and 0.0274, so P(at least 299 qualifying) >= 0.99 needs 9,061 and 12,410 reps [computed: scipy binom, E.reps_needed]; 12,500 gives 0.9931 at n=32. Every other entry needs at most 5,341. At 12,500 reps each export kind has about 600-780 denial-qualifying trials, so a per-kind denial rate has a two-sided 95% interval no wider than about +-0.041. Indicative cost (pilot): 3.2 ms per trial at n=8 and 16.7 ms at n=32 on this host, so about 40 s and 3.5 min per point, plus the census (a few seconds) [measured, indicative]."
+}

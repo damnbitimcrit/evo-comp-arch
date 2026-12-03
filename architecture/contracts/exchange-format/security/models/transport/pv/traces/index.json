@@ -1,0 +1,1020 @@
+{
+ "psk_base": [
+  [
+   "not event(AcceptI(hA,hB,s))",
+   "is false",
+   20440
+  ],
+  [
+   "not event(Deliver(hB,hA,s,i,m_3))",
+   "is false",
+   24048
+  ]
+ ],
+ "psk_lim_kci": [
+  [
+   "inj-event(AcceptI(a,b,s)) ==> inj-event(RunningR(b,a,s)) || event(Corrupt(b))",
+   "is false",
+   21882
+  ],
+  [
+   "inj-event(AcceptR(b,a,s)) ==> inj-event(RunningI(a,b,s)) || event(Corrupt(a))",
+   "is false",
+   24633
+  ],
+  [
+   "inj-event(Deliver(b,a,s,i,m_3)) ==> inj-event(Send(a,b,s,i,m_3)) || event(Corrupt(a))",
+   "is false",
+   28210
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   22169
+  ],
+  [
+   "not event(AcceptI(hA,hB,s))",
+   "is false",
+   20038
+  ],
+  [
+   "not event(Deliver(hB,hA,s,i,m_3))",
+   "is false",
+   25278
+  ]
+ ],
+ "psk_lim_pskke": [
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   23698
+  ],
+  [
+   "not event(AcceptI(hA,hB,s))",
+   "is false",
+   18776
+  ],
+  [
+   "not event(Deliver(hB,hA,s,i,m_3))",
+   "is false",
+   22120
+  ]
+ ],
+ "psk_mut_0rtt": [
+  [
+   "inj-event(AcceptR(b,a,s)) ==> inj-event(RunningI(a,b,s)) || event(Corrupt(a))",
+   "is false",
+   15052
+  ],
+  [
+   "inj-event(Deliver(b,a,s,i,m_3)) ==> inj-event(Send(a,b,s,i,m_3)) || event(Corrupt(a))",
+   "is false",
+   17032
+  ],
+  [
+   "event(AcceptR(b,a,s))@t1 && event(AcceptR(b2,a2,s))@t2 ==> t1 = t2",
+   "is false",
+   13625
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   9012
+  ],
+  [
+   "not event(Deliver(hB,hA,s,i,m_3))",
+   "is false",
+   10298
+  ]
+ ],
+ "psk_mut_noid": [
+  [
+   "inj-event(AcceptI(a,b,s)) ==> inj-event(RunningR(b,a,s)) || event(Corrupt(b))",
+   "is false",
+   25746
+  ],
+  [
+   "inj-event(AcceptR(b,a,s)) ==> inj-event(RunningI(a,b,s)) || event(Corrupt(a))",
+   "is false",
+   21084
+  ],
+  [
+   "inj-event(Deliver(b,a,s,i,m_3)) ==> inj-event(Send(a,b,s,i,m_3)) || event(Corrupt(a))",
+   "is false",
+   29949
+  ],
+  [
+   "event(AcceptR(b,a,s))@t1 && event(AcceptR(b2,a2,s))@t2 ==> t1 = t2",
+   "cannot be proved",
+   82883
+  ],
+  [
+   "not event(AcceptI(hA,hB,s))",
+   "is false",
+   20582
+  ],
+  [
+   "not event(Deliver(hB,hA,s,i,m_3))",
+   "is false",
+   24236
+  ]
+ ],
+ "tls_base": [
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   24020
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   42567
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   52057
+  ]
+ ],
+ "tls_kci_client": [
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   25944
+  ]
+ ],
+ "tls_kci_mut_ownkey": [
+  [
+   "inj-event(ClientAccept(hA,hB,t,x_2)) ==> inj-event(ServerRunning(hB,t))",
+   "is false",
+   27133
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   26099
+  ]
+ ],
+ "tls_kci_server": [
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   45648
+  ]
+ ],
+ "tls_lim_weakoffer": [
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   62602
+  ],
+  [
+   "not attacker_bitstring(secretV[])",
+   "is false",
+   29950
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   30105
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   25286
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   43831
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   59522
+  ]
+ ],
+ "tls_mut_noseq": [
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   57242
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   23839
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   42387
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   50996
+  ]
+ ],
+ "tls_mut_onekey": [
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   60375
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   23751
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   42298
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   52675
+  ]
+ ],
+ "tls_mut_ownkey": [
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   25372
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   43739
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   53425
+  ]
+ ],
+ "tls_mut_peercheck": [
+  [
+   "inj-event(ClientAccept(a,b,t,x_2)) ==> inj-event(ServerRunning(b,t)) || event(Corrupt(b))",
+   "is false",
+   24692
+  ],
+  [
+   "inj-event(ServerAccept(b,a,t,x_2)) ==> inj-event(ClientRunning(a,b,t)) || event(Corrupt(a))",
+   "is false",
+   49562
+  ],
+  [
+   "event(ClientAccept(a,b,t,x_2)) && event(ServerAccept(b2,a2,t2,x_2)) ==> a2 = a && b2 = b && t2 = t",
+   "is false",
+   48730
+  ],
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   38409
+  ],
+  [
+   "not attacker_bitstring(secretV[])",
+   "is false",
+   29356
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   29511
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   23530
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   44324
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   54670
+  ]
+ ],
+ "tls_mut_static": [
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   36904
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   25166
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   44322
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   54213
+  ]
+ ],
+ "tls_mut_suiteid": [
+  [
+   "inj-event(ClientAccept(a,b,t,x_2)) ==> inj-event(ServerRunning(b,t)) || event(Corrupt(b))",
+   "is false",
+   23287
+  ],
+  [
+   "inj-event(ServerAccept(b,a,t,x_2)) ==> inj-event(ClientRunning(a,b,t)) || event(Corrupt(a))",
+   "is false",
+   45132
+  ],
+  [
+   "event(ClientAccept(a,b,t,x_2)) && event(ServerAccept(b2,a2,t2,x_2)) ==> a2 = a && b2 = b && t2 = t",
+   "is false",
+   47925
+  ],
+  [
+   "event(ClientAccept(a,b,t,x_2))@t1 && event(ClientAccept(a2,b2,t2,x_2))@t3 ==> t1 = t3",
+   "cannot be proved",
+   85790
+  ],
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   60159
+  ],
+  [
+   "not attacker_bitstring(secretV[])",
+   "is false",
+   31374
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   31529
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   21260
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   38159
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   84035
+  ]
+ ],
+ "tls_mut_suites": [
+  [
+   "inj-event(ClientAccept(a,b,t,x_2)) ==> inj-event(ServerRunning(b,t)) || event(Corrupt(b))",
+   "is false",
+   28623
+  ],
+  [
+   "inj-event(ServerAccept(b,a,t,x_2)) ==> inj-event(ClientRunning(a,b,t)) || event(Corrupt(a))",
+   "is false",
+   49031
+  ],
+  [
+   "event(ClientAccept(a,b,t,x_2)) && event(ServerAccept(b2,a2,t2,x_2)) ==> a2 = a && b2 = b && t2 = t",
+   "is false",
+   47254
+  ],
+  [
+   "inj-event(Deliver(b,a,x_2,d,i_12,m_4)) ==> inj-event(Send(a,b,x_2,d,i_12,m_4)) || event(Corrupt(a))",
+   "is false",
+   63393
+  ],
+  [
+   "not attacker_bitstring(secretV[])",
+   "is false",
+   29979
+  ],
+  [
+   "not attacker_bitstring_p1(secretV[])",
+   "is false",
+   30134
+  ],
+  [
+   "not event(ClientAccept(hA,hB,t,x_2))",
+   "is false",
+   25417
+  ],
+  [
+   "not event(ServerAccept(hB,hA,t,x_2))",
+   "is false",
+   43142
+  ],
+  [
+   "not event(Deliver(hB,hA,x_2,dCS,i_12,m_4))",
+   "is false",
+   58966
+  ]
+ ],
+ "xf_hs_base": [
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16099
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19977
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19931
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   23742
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24277
+  ]
+ ],
+ "xf_hs_mut_cb": [
+  [
+   "inj-event(Accept(b,a,rResp,p,s)) ==> inj-event(Running(a,b,rInit,p,s)) || event(Corrupt(a))",
+   "is false",
+   33246
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   36776
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16447
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   20325
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   20279
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   24091
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24626
+  ]
+ ],
+ "xf_hs_mut_cbid": [
+  [
+   "inj-event(Accept(a,b,rInit,p,s)) ==> inj-event(Running(b,a,rResp,p,s)) || event(Corrupt(b))",
+   "is false",
+   29939
+  ],
+  [
+   "inj-event(Accept(b,a,rResp,p,s)) ==> inj-event(Running(a,b,rInit,p,s)) || event(Corrupt(a))",
+   "is false",
+   36350
+  ],
+  [
+   "event(Accept(a,b,rInit,(i_42,r,oi,orr,rq,ch_8,cb_5),s)) ==> (event(OfferSent(a,rInit,oi,cb_5)) && event(OfferSent(b,rResp,orr,cb_5))) || event(Corrupt(b))",
+   "is false",
+   27013
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   43116
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   18493
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   22371
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   22325
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   26498
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   39957
+  ]
+ ],
+ "xf_hs_mut_dir_chain": [
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   27841
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15891
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19769
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19723
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   24672
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24333
+  ]
+ ],
+ "xf_hs_mut_dir_nochain": [
+  [
+   "inj-event(Accept(b,a,rResp,p,s)) ==> inj-event(Running(a,b,rInit,p,s)) || event(Corrupt(a))",
+   "is false",
+   16185
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   20861
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15307
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   13547
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   13501
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   17965
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   20952
+  ]
+ ],
+ "xf_hs_mut_gate": [
+  [
+   "event(Deliver(b,a,s,p,d,i_42,m_13)) ==> event(Accept(b,a,r,p,s))",
+   "is false",
+   14507
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16099
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19977
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19931
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   24094
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24629
+  ]
+ ],
+ "xf_hs_mut_idbytes": [
+  [
+   "inj-event(Accept(a,b,rInit,p,s)) ==> inj-event(Running(b,a,rResp,p,s)) || event(Corrupt(b))",
+   "is false",
+   20709
+  ],
+  [
+   "inj-event(Accept(b,a,rResp,p,s)) ==> inj-event(Running(a,b,rInit,p,s)) || event(Corrupt(a))",
+   "is false",
+   26497
+  ],
+  [
+   "event(Accept(a,b,rInit,(i_42,r,oi,orr,rq,ch_8,cb_5),s)) ==> (event(OfferSent(a,rInit,oi,cb_5)) && event(OfferSent(b,rResp,orr,cb_5))) || event(Corrupt(b))",
+   "is false",
+   18836
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   27730
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16099
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19977
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19931
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   23742
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24277
+  ]
+ ],
+ "xf_hs_mut_idchk": [
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16099
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19977
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19931
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   23742
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24277
+  ]
+ ],
+ "xf_hs_mut_kind": [
+  [
+   "not event(DeliverV(x_2,y,v0,r))",
+   "is false",
+   10513
+  ],
+  [
+   "event(Deliver(b,a,s,p,d,i_44,m_13)) ==> event(Accept(b,a,r,p,s))",
+   "is false",
+   10743
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16099
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19977
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19931
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_44,m_13))",
+   "is false",
+   23742
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_44,m_13))",
+   "is false",
+   24277
+  ]
+ ],
+ "xf_hs_mut_nosel": [
+  [
+   "not event(AcceptPol(x_2,y,r,v_11,false,f1,f2))",
+   "is false",
+   17021
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16011
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19889
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19843
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   23654
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   24189
+  ]
+ ],
+ "xf_hs_mut_req": [
+  [
+   "not event(AcceptPol(x_2,y,r,v_11,b,yes,no))",
+   "is false",
+   17626
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15229
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19119
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19073
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   22786
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   23256
+  ]
+ ],
+ "xf_hs_mut_req_i": [
+  [
+   "not event(AcceptPol(x_2,y,r,v_11,b,yes,no))",
+   "is false",
+   14179
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15619
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19533
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   19487
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   23283
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   23663
+  ]
+ ],
+ "xf_hs_mut_sid": [
+  [
+   "event(Accept(a,b,rInit,p,s)) && event(Accept(a2,b2,rResp,p2,s)) ==> a2 = b && b2 = a && p = p2",
+   "is false",
+   35981
+  ],
+  [
+   "event(Accept(a,b,r,p,s))@t1 && event(Accept(a2,b2,r,p2,s))@t2 ==> t1 = t2",
+   "is false",
+   44062
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   14661
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   18225
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   18179
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   21661
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   22211
+  ]
+ ],
+ "xf_hs_mut_strip": [
+  [
+   "inj-event(Accept(a,b,rInit,p,s)) ==> inj-event(Running(b,a,rResp,p,s)) || event(Corrupt(b))",
+   "is false",
+   13175
+  ],
+  [
+   "event(Accept(a,b,rInit,(i_42,r,oi,orr,rq,ch_10,cb_5),s)) ==> (event(OfferSent(a,rInit,oi,cb_5)) && event(OfferSent(b,rResp,orr,cb_5))) || event(Corrupt(b))",
+   "is false",
+   11899
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_42,m_13)) ==> inj-event(Send(a,b,s,p,d,i_42,m_13)) || event(Corrupt(a))",
+   "is false",
+   14012
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   16960
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   20839
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   20793
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   24814
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   25318
+  ]
+ ],
+ "xf_hs_mut_tr_hellos": [
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15867
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   18856
+  ],
+  [
+   "not event(Accept(hA,hA,rResp,p,s))",
+   "is false",
+   18810
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_42,m_13))",
+   "is false",
+   22606
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_42,m_13))",
+   "is false",
+   22858
+  ]
+ ],
+ "xf_hs_psk_base": [
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   14560
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   18434
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_36,m_9))",
+   "is false",
+   21995
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_36,m_9))",
+   "is false",
+   22526
+  ]
+ ],
+ "xf_hs_psk_mut_idchk": [
+  [
+   "inj-event(Accept(a,b,rInit,p,s)) ==> inj-event(Running(b,a,rResp,p,s)) || event(Corrupt(b))",
+   "is false",
+   18766
+  ],
+  [
+   "inj-event(Accept(b,a,rResp,p,s)) ==> inj-event(Running(a,b,rInit,p,s)) || event(Corrupt(a))",
+   "is false",
+   23566
+  ],
+  [
+   "event(Accept(a,b,rInit,(i_36,r,oi,orr,rq,ch_9,cb_6),s)) ==> (event(OfferSent(a,rInit,oi,cb_6)) && event(OfferSent(b,rResp,orr,cb_6))) || event(Corrupt(b))",
+   "is false",
+   15975
+  ],
+  [
+   "inj-event(Deliver(b,a,s,p,d,i_36,m_9)) ==> inj-event(Send(a,b,s,p,d,i_36,m_9)) || event(Corrupt(a))",
+   "is false",
+   25903
+  ],
+  [
+   "event(Accept(a,b,rInit,p,s)) && event(Accept(a2,b2,rResp,p2,s)) ==> a2 = b && b2 = a && p = p2",
+   "is false",
+   21934
+  ],
+  [
+   "not event(Accept(hA,hB,rInit,p,s))",
+   "is false",
+   15051
+  ],
+  [
+   "not event(Accept(hB,hA,rResp,p,s))",
+   "is false",
+   19066
+  ],
+  [
+   "not event(Deliver(hB,hA,s,p,dIR,i_36,m_9))",
+   "is false",
+   22834
+  ],
+  [
+   "not event(Deliver(hA,hB,s,p,dRI,i_36,m_9))",
+   "is false",
+   23230
+  ]
+ ]
+}

@@ -1,0 +1,389 @@
+
+OpenSBI v1.7
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 1
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 317 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 61 KB
+Firmware Heap Offset        : 0x46000
+Firmware Heap Size          : 37 KB (total), 2 KB (reserved), 11 KB (used), 23 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1400 B (used), 2696 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*
+Domain0 Region00            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03            : 0x0000000080040000-0x000000008004ffff M: (R,W) S/U: ()
+Domain0 Region04            : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000082200000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f0b509
+
+Xvisor v0.3.2-59-gddbfcd6a (Nov 30 2026 02:39:44)
+
+INIT: host address space
+INIT: vapool: base=0x0000000010000000 size=33554432
+INIT: vapool: hkbase=0x000000001018D000 hksize=131072
+INIT: ram: bank0 phys=0x0000000080000000 size=536870912
+INIT: ram: bank0 hkbase=0x00000000101AD000 hksize=16384
+INIT: ram_reserve: phys=0x0000000080200000 size=1101824
+INIT: ram_reserve: phys=0x000000008038D000 size=376832
+INIT: ram_reserve: phys=0x000000008030D000 size=524288
+INIT: vapool_reserve: virt=0x0000000010000000 size=2002944
+INIT: ram_reserve: phys=0x0000000082200000 size=8192
+INIT: heap management
+INIT: device tree
+INIT: device tree reserved-memory
+INIT: ram_reserve: phys=0x0000000080000000 size=262144
+INIT: ram_reserve: phys=0x0000000080040000 size=65536
+INIT: DMA heap management
+INIT: CPU nascent
+INIT: SBI specification v3.0 detected
+INIT: SBI implementation ID=0x1 Version=0x10007
+INIT: SBI TIME extension detected
+INIT: SBI IPI extension detected
+INIT: SBI RFENCE extension detected
+INIT: SBI SRST extension detected
+INIT: SBI DBCN extension detected
+INIT: board nascent
+INIT: nascent funtions
+INIT: page pool
+INIT: exception table
+INIT: discover secondary CPUs
+INIT: using SBI SMP operations
+INIT: per-CPU areas
+INIT: CPU hotplug
+INIT: host irq subsystem
+INIT: riscv-intc: registered 64 local interrupts
+INIT: plic: plic@c000000: devices=96 contexts=1/2
+INIT: CPU early
+INIT: early_params: vmm.bootcmd="vfs mount initrd /;vfs run /boot.xscript;vfs cat /system/banner.txt"
+INIT: riscv-sbi-ipi: registered IPI domain
+INIT: board early
+INIT: early funtions
+INIT: standard I/O
+INIT: clocksource manager
+INIT: riscv-timer: registered clocksource @ 10000000Hz using Sstc
+INIT: clockchip manager
+INIT: hypervisor timer
+INIT: hypervisor soft delay
+INIT: hypervisor shared memory
+INIT: hypervisor manager
+INIT: synchronus inter-processor interrupts
+INIT: hypervisor scheduler
+INIT: asynchronus inter-processor interrupts
+INIT: hypervisor threads
+INIT: workqueue framework
+INIT: wallclock subsystem
+INIT: start secondary CPUs
+INIT: command manager
+INIT: device driver framework
+INIT: device emulation framework
+INIT: character device framework
+INIT: iommu framework
+INIT: hypervisor modules
+INIT: block device framework
+INIT: network switch framework
+INIT: network port framework
+initrd: RBD created at 0x88200000 - 0x8a200000
+INIT: CPU final
+INIT: board final
+INIT: final functions
+INIT: CPU0 online
+INIT: brought-up 1 CPUs
+INIT: freeing init memory 32K
+INIT: change stdio device to serial@10000000
+INIT: syncup wallclock using rtc@101000
+INIT: bootcmd: vfs mount initrd /
+Trying: cpio ext4
+Mounted initrd using ext4 at /
+INIT: bootcmd: vfs run /boot.xscript
+Created default shared memory
+guest0: Created
+guest0: Parsing /images/riscv/virt64/nor_flash.list
+guest0: Loading 0x0000000000000000 with file ./firmware.bin
+guest0: Loaded 0x0000000000000000 with 90284 bytes
+guest0: Loading 0x00000000000FF000 with file ./cmdlist
+guest0: Loaded 0x00000000000FF000 with 169 bytes
+guest0: Loading 0x0000000000100000 with file ./Image
+guest0: Loaded 0x0000000000100000 with 22121472 bytes
+guest0: Loading 0x0000000001F00000 with file ./virt64.dtb
+guest0: Loaded 0x0000000001F00000 with 2122 bytes
+guest0: Loading 0x0000000002000000 with file ./rootfs.img
+guest0: Loaded 0x0000000002000000 with 1776640 bytes
+INIT: bootcmd: vfs cat /system/banner.txt
+
+ooooooo  ooooo oooooo     oooo ooooo  .oooooo..o   .oooooo.   ooooooooo.  
+ `8888    d8'   `888.     .8'  `888' d8P'    `Y8  d8P'  `Y8b  `888   `Y88.
+   Y888..8P      `888.   .8'    888  Y88bo.      888      888  888   .d88'
+    `8888'        `888. .8'     888    `Y8888o.  888      888  888ooo88P' 
+   .8PY888.        `888.8'      888        `Y88b 888      888  888`88b.   
+  d8'  `888b        `888'       888  oo     .d8P `88b    d88'  888  `88b. 
+o888o  o88888o       `8'       o888o 8''88888P'   `Y8bood8P'  o888o  o888o
+
+
+XVisor# guest kick guest0
+guest0: Kicked
+XVisor# vserial bind guest0/uart0
+[guest0/uart0] RISC-V SBI specification v2.0 detected[guest0/uart0] 
+[guest0/uart0] RISC-V SBI implementation ID=0x2 Version=0x3002[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] RISC-V Virt64 Basic Firmware[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] autoboot: disabled[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] basic# autoexec[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x80200000 0x00100000 0x1E00000)[guest0/uart0] 
+[guest0/uart0] copy took 116781 usecs for 0x1E00000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x83000000 0x01F00000 0x020000)[guest0/uart0] 
+[guest0/uart0] copy took 848 usecs for 0x020000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x83100000 0x02000000 0x1000000)[guest0/uart0] 
+[guest0/uart0] copy took 27190 usecs for 0x1000000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(start_linux_fdt 0x80200000 0x83000000 0x83100000 0x1000000)[guest0/uart0] 
+[guest0/uart0] Trying to set new bootargs: root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] Jumping into linux ...[guest0/uart0] 
+[guest0/uart0] [    0.000000] Linux version 6.12.119 (root@vm) (riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP Mon Nov 30 02:47:56 UTC 2026[guest0/uart0] 
+[guest0/uart0] [    0.000000] Machine model: Virt64[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI specification v2.0 detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI implementation ID=0x2 Version=0x3002[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI TIME extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI IPI extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI RFENCE extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI SRST extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI DBCN extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] earlycon: uart8250 at MMIO 0x0000000010000000 (options '')[guest0/uart0] 
+[guest0/uart0] [    0.000000] printk: legacy bootconsole [uart8250] enabled[guest0/uart0] 
+[guest0/uart0] [    0.000000] Memory limited to 256MB[guest0/uart0] 
+[guest0/uart0] [    0.000000] efi: UEFI not found.[guest0/uart0] 
+[guest0/uart0] [    0.000000] Reserved memory: created DMA memory pool at 0x0000000058000000, size 16 MiB[guest0/uart0] 
+[guest0/uart0] [    0.000000] OF: reserved mem: initialized node shmem@58000000, compatible id shared-dma-pool[guest0/uart0] 
+[guest0/uart0] [    0.000000] OF: reserved mem: 0x0000000058000000..0x0000000058ffffff (16384 KiB) nomap non-reusable shmem@58000000[guest0/uart0] 
+[guest0/uart0] [    0.000000] Zone ranges:[guest0/uart0] 
+[guest0/uart0] [    0.000000]   DMA32    [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000]   Normal   empty[guest0/uart0] 
+[guest0/uart0] [    0.000000] Movable zone start for each node[guest0/uart0] 
+[guest0/uart0] [    0.000000] Early memory node ranges[guest0/uart0] 
+[guest0/uart0] [    0.000000]   node   0: [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI HSM extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] Falling back to deprecated "riscv,isa"[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: base ISA extensions acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: ELF capabilities acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] percpu: Embedded 22 pages/cpu s49768 r8192 d32152 u90112[guest0/uart0] 
+[guest0/uart0] [    0.000000] Kernel command line: root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536[guest0/uart0] 
+[guest0/uart0] [    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off[guest0/uart0] 
+[guest0/uart0] [    0.000000] Virtual kernel memory layout:[guest0/uart0] 
+[guest0/uart0] [    0.000000]       fixmap : 0xff1bfffffea00000 - 0xff1bffffff000000   (6144 kB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       pci io : 0xff1bffffff000000 - 0xff1c000000000000   (  16 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      vmemmap : 0xff1c000000000000 - 0xff20000000000000   (1024 TB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      vmalloc : 0xff20000000000000 - 0xff60000000000000   (16384 TB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      modules : 0xffffffff01592000 - 0xffffffff80000000   (2026 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       lowmem : 0xff60000000000000 - 0xff60000010000000   ( 256 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       kernel : 0xffffffff80000000 - 0xffffffffffffffff   (2047 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: Hierarchical RCU implementation.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: 	RCU debug extended QS entry/exit.[guest0/uart0] 
+[guest0/uart0] [    0.000000] 	Tracing variant of Tasks RCU enabled.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2[guest0/uart0] 
+[guest0/uart0] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.[guest0/uart0] 
+[guest0/uart0] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv-intc: 64 local interrupts mapped[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: providing IPIs using SBI IPI extension[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.[guest0/uart0] 
+[guest0/uart0] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns[guest0/uart0] 
+[guest0/uart0] [    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns[guest0/uart0] 
+[guest0/uart0] [    0.000181] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns[guest0/uart0] 
+[guest0/uart0] [    0.012858] riscv-timer: Timer interrupt in S-mode is available via sstc extension[guest0/uart0] 
+[guest0/uart0] [    0.033370] Console: colour dummy device 80x25[guest0/uart0] 
+[guest0/uart0] [    0.041367] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)[guest0/uart0] 
+[guest0/uart0] [    0.053441] pid_max: default: 32768 minimum: 301[guest0/uart0] 
+[guest0/uart0] [    0.060511] LSM: initializing lsm=capability[guest0/uart0] 
+[guest0/uart0] [    0.068404] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.076120] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.130197] riscv: ELF compat mode supported[guest0/uart0] 
+[guest0/uart0] [    0.130601] ASID allocator using 16 bits (65536 entries)[guest0/uart0] 
+[guest0/uart0] [    0.142959] rcu: Hierarchical SRCU implementation.[guest0/uart0] 
+[guest0/uart0] [    0.148172] rcu: 	Max phase no-delay instances is 1000.[guest0/uart0] 
+[guest0/uart0] [    0.158446] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level[guest0/uart0] 
+[guest0/uart0] [    0.174436] EFI services will not be available.[guest0/uart0] 
+[guest0/uart0] [    0.182289] smp: Bringing up secondary CPUs ...[guest0/uart0] 
+[guest0/uart0] [    0.220441] smp: Brought up 1 node, 2 CPUs[guest0/uart0] 
+[guest0/uart0] [    0.240501] Memory: 200100K/262144K available (9931K kernel code, 4965K rwdata, 4096K rodata, 2301K init, 483K bss, 60028K reserved, 0K cma-reserved)[guest0/uart0] 
+[guest0/uart0] [    0.288638] devtmpfs: initialized[guest0/uart0] 
+[guest0/uart0] [    0.306619] futex hash table entries: 512 (order: 3, 32768 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.317301] pinctrl core: initialized pinctrl subsystem[guest0/uart0] 
+[guest0/uart0] [    0.333042] DMI not present or invalid.[guest0/uart0] 
+[guest0/uart0] [    0.340662] NET: Registered PF_NETLINK/PF_ROUTE protocol family[guest0/uart0] 
+[guest0/uart0] [    0.352827] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations[guest0/uart0] 
+[guest0/uart0] [    0.361002] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations[guest0/uart0] 
+[guest0/uart0] [    0.370861] audit: initializing netlink subsys (disabled)[guest0/uart0] 
+[guest0/uart0] [    0.383057] thermal_sys: Registered thermal governor 'step_wise'[guest0/uart0] 
+[guest0/uart0] [    0.383980] cpuidle: using governor menu[guest0/uart0] 
+[guest0/uart0] [    0.389377] audit: type=2000 audit(0.188:1): state=initialized audit_enabled=0 res=1[guest0/uart0] 
+[guest0/uart0] [    0.512174] cpu1: Ratio of byte access time to unaligned word access is 7.50, unaligned accesses are fast[guest0/uart0] 
+[guest0/uart0] [    0.547465] cpu0: Ratio of byte access time to unaligned word access is 6.92, unaligned accesses are fast[guest0/uart0] 
+[guest0/uart0] [    0.580810] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages[guest0/uart0] 
+[guest0/uart0] [    0.587141] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page[guest0/uart0] 
+[guest0/uart0] [    0.600931] ACPI: Interpreter disabled.[guest0/uart0] 
+[guest0/uart0] [    0.605605] iommu: Default domain type: Translated[guest0/uart0] 
+[guest0/uart0] [    0.610502] iommu: DMA domain TLB invalidation policy: strict mode[guest0/uart0] 
+[guest0/uart0] [    0.620478] SCSI subsystem initialized[guest0/uart0] 
+[guest0/uart0] [    0.627643] usbcore: registered new interface driver usbfs[guest0/uart0] 
+[guest0/uart0] [    0.634212] usbcore: registered new interface driver hub[guest0/uart0] 
+[guest0/uart0] [    0.640268] usbcore: registered new device driver usb[guest0/uart0] 
+[guest0/uart0] [    0.667513] vgaarb: loaded[guest0/uart0] 
+[guest0/uart0] [    0.704299] clocksource: Switched to clocksource riscv_clocksource[guest0/uart0] 
+[guest0/uart0] [    0.719011] pnp: PnP ACPI: disabled[guest0/uart0] 
+[guest0/uart0] [    0.827569] NET: Registered PF_INET protocol family[guest0/uart0] 
+[guest0/uart0] [    0.834066] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.850265] tcp_listen_portaddr_hash hash table entries: 128 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.859566] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.868213] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.876497] TCP bind hash table entries: 2048 (order: 5, 131072 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.885535] TCP: Hash tables configured (established 2048 bind 2048)[guest0/uart0] 
+[guest0/uart0] [    0.894887] UDP hash table entries: 256 (order: 3, 24576 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.902847] UDP-Lite hash table entries: 256 (order: 3, 24576 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.912384] NET: Registered PF_UNIX/PF_LOCAL protocol family[guest0/uart0] 
+[guest0/uart0] [    0.925027] RPC: Registered named UNIX socket transport module.[guest0/uart0] 
+[guest0/uart0] [    0.931111] RPC: Registered udp transport module.[guest0/uart0] 
+[guest0/uart0] [    0.936680] RPC: Registered tcp transport module.[guest0/uart0] 
+[guest0/uart0] [    0.941346] RPC: Registered tcp-with-tls transport module.[guest0/uart0] 
+[guest0/uart0] [    0.947912] RPC: Registered tcp NFSv4.1 backchannel transport module.[guest0/uart0] 
+[guest0/uart0] [    0.954649] PCI: CLS 0 bytes, default 64[guest0/uart0] 
+[guest0/uart0] [    0.970811] Unpacking initramfs...[guest0/uart0] 
+[guest0/uart0] [    0.975551] workingset: timestamp_bits=46 max_order=16 bucket_order=0[guest0/uart0] 
+[guest0/uart0] [    1.001780] NFS: Registering the id_resolver key type[guest0/uart0] 
+[guest0/uart0] [    1.009026] Key type id_resolver registered[guest0/uart0] 
+[guest0/uart0] [    1.024165] Key type id_legacy registered[guest0/uart0] 
+[guest0/uart0] [    1.040713] nfs4filelayout_init: NFSv4 File Layout Driver Registering...[guest0/uart0] 
+[guest0/uart0] [    1.050371] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...[guest0/uart0] 
+[guest0/uart0] [    1.095600] 9p: Installing v9fs 9p2000 file system support[guest0/uart0] 
+[guest0/uart0] [    1.115350] NET: Registered PF_ALG protocol family[guest0/uart0] 
+[guest0/uart0] [    1.121268] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)[guest0/uart0] 
+[guest0/uart0] [    1.141135] io scheduler mq-deadline registered[guest0/uart0] 
+[guest0/uart0] [    1.156768] io scheduler kyber registered[guest0/uart0] 
+[guest0/uart0] [    1.161452] io scheduler bfq registered[guest0/uart0] 
+[guest0/uart0] [    1.634496] Freeing initrd memory: 16384K[guest0/uart0] 
+[guest0/uart0] [    1.650287] riscv-plic: interrupt-controller@c000000: mapped 31 interrupts with 2 handlers for 4 contexts.[guest0/uart0] 
+[guest0/uart0] [    1.666032] simple-framebuffer 50000000.simplefb: framebuffer at 0x50000000, 0x1000000 bytes[guest0/uart0] 
+[guest0/uart0] [    1.675280] simple-framebuffer 50000000.simplefb: format=a8r8g8b8, mode=1600x900x32, linelength=6400[guest0/uart0] 
+[guest0/uart0] [    1.686668] simple-framebuffer 50000000.simplefb: fb0: simplefb registered![guest0/uart0] 
+[guest0/uart0] [    1.699879] SBI CPPC extension NOT detected!![guest0/uart0] 
+[guest0/uart0] [    1.729667] virtio_rpmsg_bus virtio3: rpmsg host is online[guest0/uart0] 
+[guest0/uart0] [    1.750539] input: Xvisor VirtIO Input as /devices/platform/smb/20004000.virtio_input/virtio4/input/input0[guest0/uart0] 
+[guest0/uart0] [    2.324520] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled[guest0/uart0] 
+[guest0/uart0] [    2.353280] printk: legacy console [ttyS0] disabled[guest0/uart0] 
+[guest0/uart0] [    2.364482] 10000000.uart: ttyS0 at MMIO 0x10000000 (irq = 17, base_baud = 230400) is a 16550A[guest0/uart0] 
+[guest0/uart0] [    2.376348] printk: legacy console [ttyS0] enabled[guest0/uart0] 
+[guest0/uart0] [    2.376348] printk: legacy console [ttyS0] enabled[guest0/uart0] 
+[guest0/uart0] [    2.387473] printk: legacy bootconsole [uart8250] disabled[guest0/uart0] 
+[guest0/uart0] [    2.387473] printk: legacy bootconsole [uart8250] disabled[guest0/uart0] 
+[guest0/uart0] [    2.440125] loop: module loaded[guest0/uart0] 
+[guest0/uart0] [    2.444140] virtio_blk virtio1: 1/0/0 default/read/poll queues[guest0/uart0] 
+[guest0/uart0] [    2.452841] virtio_blk virtio1: [vda] 0 512-byte logical blocks (0 B/0 B)[guest0/uart0] 
+[guest0/uart0] [    2.481971] e1000e: Intel(R) PRO/1000 Network Driver[guest0/uart0] 
+[guest0/uart0] [    2.488555] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.[guest0/uart0] 
+[guest0/uart0] [    2.499369] usbcore: registered new interface driver uas[guest0/uart0] 
+[guest0/uart0] [    2.504502] usbcore: registered new interface driver usb-storage[guest0/uart0] 
+[guest0/uart0] [    2.515127] mousedev: PS/2 mouse device common for all mice[guest0/uart0] 
+[guest0/uart0] [    2.524645] goldfish_rtc 10003000.rtc: registered as rtc0[guest0/uart0] 
+[guest0/uart0] [    2.529655] goldfish_rtc 10003000.rtc: setting system clock to 2026-11-30T03:03:19 UTC (1796007799)[guest0/uart0] 
+[guest0/uart0] [    2.542523] sdhci: Secure Digital Host Controller Interface driver[guest0/uart0] 
+[guest0/uart0] [    2.548784] sdhci: Copyright(c) Pierre Ossman[guest0/uart0] 
+[guest0/uart0] [    2.552871] Synopsys Designware Multimedia Card Interface Driver[guest0/uart0] 
+[guest0/uart0] [    2.559320] sdhci-pltfm: SDHCI platform and OF driver helper[guest0/uart0] 
+[guest0/uart0] [    2.564723] usbcore: registered new interface driver usbhid[guest0/uart0] 
+[guest0/uart0] [    2.570345] usbhid: USB HID core driver[guest0/uart0] 
+[guest0/uart0] [    2.576209] NET: Registered PF_INET6 protocol family[guest0/uart0] 
+[guest0/uart0] [    2.590896] Segment Routing with IPv6[guest0/uart0] 
+[guest0/uart0] [    2.594039] In-situ OAM (IOAM) with IPv6[guest0/uart0] 
+[guest0/uart0] [    2.598460] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver[guest0/uart0] 
+[guest0/uart0] [    2.607017] NET: Registered PF_PACKET protocol family[guest0/uart0] 
+[guest0/uart0] [    2.613405] 9pnet: Installing 9P2000 support[guest0/uart0] 
+[guest0/uart0] [    2.617513] Key type dns_resolver registered[guest0/uart0] 
+[guest0/uart0] [    2.662136] debug_vm_pgtable: [debug_vm_pgtable         ]: Validating architecture page table helpers[guest0/uart0] 
+[guest0/uart0] [    2.691467] Legacy PMU implementation is available[guest0/uart0] 
+[guest0/uart0] [    2.697116] clk: Disabling unused clocks[guest0/uart0] 
+[guest0/uart0] [    2.701493] PM: genpd: Disabling unused power domains[guest0/uart0] 
+[guest0/uart0] [    2.751757] Freeing unused kernel image (initmem) memory: 2300K[guest0/uart0] 
+[guest0/uart0] [    2.756065] Run /init as init process[guest0/uart0] 
+[guest0/uart0]            _  _[guest0/uart0] 
+[guest0/uart0]           | ||_|[guest0/uart0] 
+[guest0/uart0]           | | _ ____  _   _  _  _ [guest0/uart0] 
+[guest0/uart0]           | || |  _ \| | | |\ \/ /[guest0/uart0] 
+[guest0/uart0]           | || | | | | |_| |/    \[guest0/uart0] 
+[guest0/uart0]           |_||_|_| |_|\____|\_/\_/[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0]                Busybox Rootfs[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] Please press Enter to activate this console. [guest0/uart0] 
+[guest0/uart0] / # [6nuname -a[guest0/uart0] 
+[guest0/uart0] Linux (none) 6.12.119 #1 SMP Mon Nov 30 02:47:56 UTC 2026 riscv64 GNU/Linux[guest0/uart0] 
+[guest0/uart0] / # [6ncat /proc/cpuinfo[guest0/uart0] 
+[guest0/uart0] processor	: 0[guest0/uart0] 
+[guest0/uart0] hart		: 0[guest0/uart0] 
+[guest0/uart0] isa		: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] mmu		: sv57[guest0/uart0] 
+[guest0/uart0] mvendorid	: 0x0[guest0/uart0] 
+[guest0/uart0] marchid		: 0x0[guest0/uart0] 
+[guest0/uart0] mimpid		: 0x0[guest0/uart0] 
+[guest0/uart0] hart isa	: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] processor	: 1[guest0/uart0] 
+[guest0/uart0] hart		: 1[guest0/uart0] 
+[guest0/uart0] isa		: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] mmu		: sv57[guest0/uart0] 
+[guest0/uart0] mvendorid	: 0x0[guest0/uart0] 
+[guest0/uart0] marchid		: 0x0[guest0/uart0] 
+[guest0/uart0] mimpid		: 0x0[guest0/uart0] 
+[guest0/uart0] hart isa	: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] / # 

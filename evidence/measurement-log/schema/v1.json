@@ -1,0 +1,736 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sq0.invalid/evidence/measurement-log/schema/v1.json",
+  "title": "Square 0 measurement log, record schema v1 (measurement-log/1)",
+  "description": "Structural schema for one line of evidence/measurement-log/<tag>.jsonl. Semantic rules that JSON Schema cannot express (id/tag/file agreement, monotonic ids, self-contained subjects, supersedes targets) are enforced by implementation/harness/sq0h/mlog/validate.py. Owner: exp-framework. Revision 2 (2026-12-02, additive): plan, attempts and calibration blocks, answering formal's P-LOG-1..4 (eca.spec.adaptive section 3.5). See ../README.md.",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^M-[a-z0-9]+(-[a-z0-9]+)*-[0-9]{4,}$"
+    },
+    "derivation": {
+      "enum": [
+        "certified",
+        "measured",
+        "modelled",
+        "claimed"
+      ]
+    },
+    "nonneg": {
+      "type": "number",
+      "minimum": 0
+    },
+    "u_common": {
+      "type": "object",
+      "properties": {
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "u_exact": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "exact"
+        },
+        "note": {
+          "type": "string"
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "u_abs": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "abs",
+            "rel"
+          ]
+        },
+        "eps": {
+          "$ref": "#/$defs/nonneg"
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "eps",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "u_interval": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "abs.interval"
+        },
+        "lo": {
+          "type": "number"
+        },
+        "hi": {
+          "type": "number"
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "lo",
+        "hi",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "u_ci": {
+      "type": "object",
+      "description": "A confidence interval for a named estimand of the measured process. Coverage is a property of the procedure (method + assumptions + stopping rule), not a probability that the estimand lies in this particular interval.",
+      "properties": {
+        "kind": {
+          "const": "ci"
+        },
+        "estimand": {
+          "enum": [
+            "mean",
+            "median",
+            "proportion",
+            "quantile",
+            "ratio-of-medians",
+            "ratio-of-means",
+            "difference-of-medians",
+            "max",
+            "min",
+            "other"
+          ]
+        },
+        "quantile": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "lo": {
+          "type": "number"
+        },
+        "hi": {
+          "type": "number"
+        },
+        "level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "sides": {
+          "enum": [
+            "two",
+            "upper",
+            "lower"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "minLength": 1
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "assumptions": {
+          "type": "string"
+        },
+        "stopping": {
+          "type": "string",
+          "description": "How n was chosen. 'fixed in advance' unless a sequential method whose coverage survives the stopping rule is named (owner's D26/D34)."
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "estimand",
+        "lo",
+        "hi",
+        "level",
+        "method",
+        "n",
+        "stopping",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "u_prob": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "prob.abs",
+            "prob.rel"
+          ]
+        },
+        "eps": {
+          "$ref": "#/$defs/nonneg"
+        },
+        "delta": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "scope": {
+          "enum": [
+            "joint",
+            "each"
+          ]
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "eps",
+        "delta",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "u_moments": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "dist.moments"
+        },
+        "mu": {
+          "$ref": "#/$defs/nonneg"
+        },
+        "sigma": {
+          "$ref": "#/$defs/nonneg"
+        },
+        "family": {
+          "enum": [
+            "any",
+            "gaussian"
+          ]
+        },
+        "corr": {
+          "enum": [
+            "any",
+            "independent"
+          ]
+        },
+        "derivation": {
+          "$ref": "#/$defs/derivation"
+        },
+        "note": {
+          "type": "string"
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "mu",
+        "sigma",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "description": "What was observed, as dispersion of individual runs. Never a bound by itself.",
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "warmup": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mean": {
+          "type": "number"
+        },
+        "median": {
+          "type": "number"
+        },
+        "sd": {
+          "type": "number",
+          "minimum": 0
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "q1": {
+          "type": "number"
+        },
+        "q3": {
+          "type": "number"
+        },
+        "cv": {
+          "type": "number",
+          "minimum": 0
+        },
+        "successes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          }
+        },
+        "samples_file": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "n"
+      ],
+      "additionalProperties": true
+    },
+    "cost": {
+      "type": "object",
+      "description": "Tags that place the record in the cost model (sq0h.mlog costview).",
+      "properties": {
+        "mix": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Engine mix, e.g. 'numpy-lapack-f64' or 'analog-seed+f64-ir'"
+        },
+        "workload": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Workload or workload family id, e.g. 'linsys/dense-gaussian/n=200'"
+        },
+        "workload_set": {
+          "enum": [
+            "dev",
+            "heldout",
+            "synthetic",
+            "none"
+          ]
+        },
+        "quantity": {
+          "enum": [
+            "time",
+            "energy_proxy",
+            "accuracy_forward",
+            "accuracy_backward",
+            "memory",
+            "bytes",
+            "iterations",
+            "ratio",
+            "rate"
+          ]
+        },
+        "component": {
+          "enum": [
+            "compute",
+            "conversion",
+            "switching",
+            "contract",
+            "verification",
+            "total"
+          ]
+        },
+        "size": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number"
+          }
+        }
+      },
+      "required": [
+        "mix",
+        "workload",
+        "workload_set",
+        "quantity",
+        "component"
+      ],
+      "additionalProperties": false
+    },
+    "noise": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "enum": [
+            "quiet",
+            "noisy",
+            "unchecked"
+          ]
+        },
+        "checks": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "verdict"
+      ],
+      "additionalProperties": false
+    },
+    "writer": {
+      "type": "object",
+      "description": "Which tool wrote the record. A provenance claim, not authentication: anyone with write access can set it.",
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "tool",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "plan": {
+      "type": "object",
+      "description": "The run plan this record belongs to (P-LOG-2, P-LOG-3). A plan committed by hash before the first run is a preregistration.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "spec_path": {
+          "type": "string"
+        },
+        "spec_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "design": {
+          "enum": [
+            "fixed-n",
+            "curtailed",
+            "sequential",
+            "adaptive-other",
+            "not-a-sampling-plan"
+          ]
+        },
+        "preregistration": {
+          "type": "object",
+          "properties": {
+            "commit": {
+              "type": "string"
+            },
+            "hash": {
+              "type": "string"
+            },
+            "published": {
+              "type": "boolean"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "submission_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "id",
+        "design"
+      ],
+      "additionalProperties": false
+    },
+    "attempts": {
+      "type": "object",
+      "description": "For a committed result produced by an adaptive procedure: every attempt examined, discarded ones included (P-LOG-1).",
+      "properties": {
+        "examined": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "attempt_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "seed_index": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "nonce_digest": {
+          "type": "string"
+        },
+        "logged_ids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "required": [
+        "examined"
+      ],
+      "additionalProperties": false
+    },
+    "calibration": {
+      "type": "object",
+      "description": "A measured delta used as an error model (P-LOG-4).",
+      "properties": {
+        "population": {
+          "type": "string",
+          "minLength": 1
+        },
+        "epoch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alpha_cal": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        }
+      },
+      "required": [
+        "population",
+        "epoch",
+        "alpha_cal"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "type": "object",
+  "properties": {
+    "schema": {
+      "const": "measurement-log/1"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "time": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z$"
+    },
+    "workstream": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "subject": {
+      "type": "string",
+      "minLength": 3
+    },
+    "metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "value": {
+      "type": [
+        "number",
+        "string",
+        "boolean",
+        "object",
+        "array"
+      ]
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uncertainty": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/u_exact"
+        },
+        {
+          "$ref": "#/$defs/u_abs"
+        },
+        {
+          "$ref": "#/$defs/u_interval"
+        },
+        {
+          "$ref": "#/$defs/u_ci"
+        },
+        {
+          "$ref": "#/$defs/u_prob"
+        },
+        {
+          "$ref": "#/$defs/u_moments"
+        }
+      ]
+    },
+    "class": {
+      "enum": [
+        "measured",
+        "computed",
+        "observed"
+      ]
+    },
+    "command": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "host": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "host"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "sq0_commit"
+          ]
+        },
+        {
+          "required": [
+            "repo_commit"
+          ]
+        }
+      ]
+    },
+    "prototype_limit": {
+      "type": "string"
+    },
+    "supersedes": {
+      "$ref": "#/$defs/id"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "seeds": {
+      "type": "object"
+    },
+    "stats": {
+      "$ref": "#/$defs/stats"
+    },
+    "noise": {
+      "$ref": "#/$defs/noise"
+    },
+    "cost": {
+      "$ref": "#/$defs/cost"
+    },
+    "writer": {
+      "$ref": "#/$defs/writer"
+    },
+    "refs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "detail": {
+      "type": "object"
+    },
+    "gate": {
+      "type": "object"
+    },
+    "plan": {
+      "$ref": "#/$defs/plan"
+    },
+    "attempts": {
+      "$ref": "#/$defs/attempts"
+    },
+    "calibration": {
+      "$ref": "#/$defs/calibration"
+    }
+  },
+  "required": [
+    "schema",
+    "id",
+    "date",
+    "workstream",
+    "subject",
+    "metric",
+    "value",
+    "unit",
+    "uncertainty",
+    "class",
+    "command",
+    "environment"
+  ],
+  "additionalProperties": false,
+  "$comment": "Revision 2 (2026-12-02): additive plan, attempts and calibration blocks (formal's P-LOG-1..4). Revision 1: 2026-11-30."
+}

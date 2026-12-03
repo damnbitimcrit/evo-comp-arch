@@ -1,0 +1,28 @@
+policy=fixed q=0.1 A=0.1: n = 2000000, wrong commits 158175 (rate 0.07909, 95% Wilson 0.07871..0.07946)
+   t=0.005: C-SELECT P[wrong, delta<=t] = 0.00000 [-0.00000, 0.00000] <= t;   per-attempt mutant 0.00000 [-0.00000, 0.00000] <= t
+   t=0.020: C-SELECT P[wrong, delta<=t] = 0.02003 [0.01983, 0.02022] CI reaches t;   per-attempt mutant 0.07909 [0.07871, 0.07946] > t (REFUTED)
+   t=0.040: C-SELECT P[wrong, delta<=t] = 0.03772 [0.03746, 0.03798] <= t;   per-attempt mutant 0.07909 [0.07871, 0.07946] > t (REFUTED)
+   t=0.050: C-SELECT P[wrong, delta<=t] = 0.03772 [0.03746, 0.03798] <= t;   per-attempt mutant 0.07909 [0.07871, 0.07946] > t (REFUTED)
+   t=0.060: C-SELECT P[wrong, delta<=t] = 0.05332 [0.05301, 0.05364] <= t;   per-attempt mutant 0.07909 [0.07871, 0.07946] > t (REFUTED)
+   t=0.080: C-SELECT P[wrong, delta<=t] = 0.06707 [0.06673, 0.06742] <= t;   per-attempt mutant 0.07909 [0.07871, 0.07946] <= t
+   t=0.100: C-SELECT P[wrong, delta<=t] = 0.07909 [0.07871, 0.07946] <= t;   per-attempt mutant 0.07909 [0.07871, 0.07946] <= t
+policy=fixed q=0.0 A=0.1: n = 2000000, wrong commits 192606 (rate 0.09630, 95% Wilson 0.09589..0.09671)
+   t=0.005: C-SELECT P[wrong, delta<=t] = 0.00000 [-0.00000, 0.00000] <= t;   per-attempt mutant 0.00000 [-0.00000, 0.00000] <= t
+   t=0.020: C-SELECT P[wrong, delta<=t] = 0.02007 [0.01987, 0.02026] CI reaches t;   per-attempt mutant 0.09630 [0.09589, 0.09671] > t (REFUTED)
+   t=0.040: C-SELECT P[wrong, delta<=t] = 0.03978 [0.03951, 0.04005] CI reaches t;   per-attempt mutant 0.09630 [0.09589, 0.09671] > t (REFUTED)
+   t=0.050: C-SELECT P[wrong, delta<=t] = 0.03978 [0.03951, 0.04005] <= t;   per-attempt mutant 0.09630 [0.09589, 0.09671] > t (REFUTED)
+   t=0.060: C-SELECT P[wrong, delta<=t] = 0.05904 [0.05872, 0.05937] <= t;   per-attempt mutant 0.09630 [0.09589, 0.09671] > t (REFUTED)
+   t=0.080: C-SELECT P[wrong, delta<=t] = 0.07790 [0.07752, 0.07827] <= t;   per-attempt mutant 0.09630 [0.09589, 0.09671] > t (REFUTED)
+   t=0.100: C-SELECT P[wrong, delta<=t] = 0.09630 [0.09589, 0.09671] <= t;   per-attempt mutant 0.09630 [0.09589, 0.09671] <= t
+policy=adaptive q=0.1 A=0.1: n = 2000000, wrong commits 168565 (rate 0.08428, 95% Wilson 0.08390..0.08467)
+   t=0.005: C-SELECT P[wrong, delta<=t] = 0.00000 [-0.00000, 0.00000] <= t;   per-attempt mutant 0.01750 [0.01732, 0.01768] > t (REFUTED)
+   t=0.020: C-SELECT P[wrong, delta<=t] = 0.00000 [-0.00000, 0.00000] <= t;   per-attempt mutant 0.03441 [0.03416, 0.03466] > t (REFUTED)
+   t=0.040: C-SELECT P[wrong, delta<=t] = 0.00000 [-0.00000, 0.00000] <= t;   per-attempt mutant 0.03441 [0.03416, 0.03466] <= t
+   t=0.050: C-SELECT P[wrong, delta<=t] = 0.04987 [0.04957, 0.05018] CI reaches t;   per-attempt mutant 0.08428 [0.08390, 0.08467] > t (REFUTED)
+   t=0.060: C-SELECT P[wrong, delta<=t] = 0.04987 [0.04957, 0.05018] <= t;   per-attempt mutant 0.08428 [0.08390, 0.08467] > t (REFUTED)
+   t=0.080: C-SELECT P[wrong, delta<=t] = 0.07396 [0.07360, 0.07432] <= t;   per-attempt mutant 0.08428 [0.08390, 0.08467] > t (REFUTED)
+   t=0.100: C-SELECT P[wrong, delta<=t] = 0.08428 [0.08390, 0.08467] <= t;   per-attempt mutant 0.08428 [0.08390, 0.08467] <= t
+
+real	0m5.716s
+user	0m1.504s
+sys	0m0.350s

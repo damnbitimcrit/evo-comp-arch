@@ -1,0 +1,19 @@
+# Host packages the wp1 results were measured with (Ubuntu 24.04, amd64).
+# Format: <package> <exact dpkg version> [<file> <sha256>]
+# check-host.sh compares the installed versions (and file hashes) with this list.
+# A result measured with a different package set must say so.
+qemu-system-misc 1:8.2.2+ds-0ubuntu1.18 /usr/bin/qemu-system-riscv64 49b77f94862a9ae0e6e31d031a31cce9a668d647b5e827d706bf1e9951e96710
+qemu-system-x86 1:8.2.2+ds-0ubuntu1.18
+qemu-user 1:8.2.2+ds-0ubuntu1.18
+opensbi 1.7-1~24.04.1 /usr/lib/riscv64-linux-gnu/opensbi/generic/fw_jump.bin 5f79dda166298f06c441467fae1fe72d8157d3acd90ed691c4398bc7cc990d64
+gcc-riscv64-linux-gnu 4:13.2.0-7ubuntu1
+binutils-riscv64-linux-gnu 2.42-4ubuntu2.11
+device-tree-compiler 1.7.0-2build1
+genext2fs 1.5.0-3build2
+u-boot-qemu 2025.10-0ubuntu0.24.04.4
+gcc 4:13.2.0-7ubuntu1
+make 4.3-4.1build2
+nasm 2.16.01-1build1
+grub-pc-bin 2.12-1ubuntu7.3
+xorriso 1:1.5.6-1.1ubuntu3
+busybox-static 1:1.36.1-6ubuntu3.1

@@ -1,0 +1,2 @@
+A = 0, DDEF = 1 (rho = 1, lineage may be defective): 116 MET states reporting delta = 0, in 36 of 120 parameter sets; under fault injection, wrong ones among them: 0
+parameter sets of the default sweep with DDEF = 0 (a verifier defect allowance of zero): 360 of 720

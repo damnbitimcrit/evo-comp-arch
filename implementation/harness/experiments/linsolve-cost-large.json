@@ -1,0 +1,12 @@
+{
+  "name": "linsolve-verifier-cost-large",
+  "description": "Where do the O(n^2) verifier routes become cheaper than the LAPACK solve? Rigal-Gaches and condition-estimate routes only (the O(n^3) certified forward route is measured at n <= 512 in linsolve-cost.json).",
+  "module": "sq0h.experiments.linsolve_cost",
+  "grid": {"cls": ["gaussian"], "n": [1024, 2048, 4096], "routes": ["rg+ce_givenLU+ce_selfLU"]},
+  "warmup": 1,
+  "reps": 11,
+  "seed": 20261130,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 200
+}

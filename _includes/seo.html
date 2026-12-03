@@ -1,0 +1,33 @@
+{%- comment -%}
+Search and link-preview metadata, in place of jekyll-seo-tag's {% seo %}, which reads a
+page's description only from its front matter. Titles and descriptions come from
+_data/seo.yml, keyed by the Markdown file's path, so the documents need no front matter.
+(Per-page front matter defaults in _config.yml would do the same, but Jekyll 3.10 scans
+every default for every page variable it looks up: with one entry per page the build
+time grows with the square of the number of pages.)
+Uses meta and page_title from _layouts/default.html.
+{%- endcomment -%}
+{%- assign description = meta.description | default: page.description | default: site.description | normalize_whitespace -%}
+{%- if page_title and page_title != site.title -%}
+  {%- assign full_title = page_title | append: " | " | append: site.title -%}
+{%- else -%}
+  {%- assign full_title = site.title -%}
+{%- endif -%}
+{%- assign canonical = page.url | replace: "/index.html", "/" | absolute_url -%}
+{%- comment -%} Titles taken from headings arrive HTML-escaped (&quot;). escape_once leaves
+that as it is in HTML, but JSON-LD is read as plain text, so decode it there. {%- endcomment -%}
+{%- assign ld_title = page_title | default: site.title | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&amp;", "&" -%}
+    <title>{{ full_title | escape_once }}</title>
+    <meta name="description" content="{{ description | escape_once }}">
+    <link rel="canonical" href="{{ canonical }}">
+{%- if page.robots %}
+    <meta name="robots" content="{{ page.robots }}">
+{%- endif %}
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ site.title | escape_once }}">
+    <meta property="og:title" content="{{ page_title | default: site.title | escape_once }}">
+    <meta property="og:description" content="{{ description | escape_once }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:locale" content="{{ site.lang | default: "en-US" | replace: "-", "_" }}">
+    <meta name="twitter:card" content="summary">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":{{ ld_title | jsonify | replace: "</", "<\/" }},"description":{{ description | jsonify | replace: "</", "<\/" }},"url":{{ canonical | jsonify }},"isPartOf":{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ "/" | absolute_url | jsonify }}}}</script>

@@ -1,0 +1,39 @@
+# Checks the GitHub Pages site on every branch and pull request. GitHub's own
+# "pages build and deployment" workflow builds and publishes main only. This runs
+# the same builder earlier, plus checks it does not make (see the docstring of
+# .github/scripts/check_pages.py for the full list):
+# - before the build: Liquid delimiters in Markdown that would vanish from a page
+#   without an error, and the form of the search titles and descriptions in
+#   _data/seo.yml;
+# - after the build: Markdown files that did not come out as pages, a sitemap.xml
+#   that does not list exactly those pages by their canonical URLs, a changed
+#   site-verification file, pages without a language, description, main landmark
+#   or h1, links into the site that reach no published file, and pages missing
+#   from the list of all pages (contents.html).
+# Problems fail the job. Pages without a description, shared titles, empty table
+# header cells and skipped heading levels are only warnings, so branches that add
+# documents are not blocked by site metadata or document formatting.
+name: Pages check
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+  pages: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Markdown has no unprotected Liquid; site metadata is well formed
+        run: python3 .github/scripts/check_pages.py
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - name: Every page is published, listed and linked; links resolve without JavaScript
+        run: python3 .github/scripts/check_pages.py --site _site

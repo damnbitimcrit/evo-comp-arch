@@ -1,0 +1,528 @@
+TLC2 Version 2026.11.28.004411 (rev: 40a7882)
+Running breadth-first search Model-Checking with fp 9 and seed 2109636820150988001 with 2 workers on 4 cores with 1820MB heap and 64MB offheap memory [pid: 16598] (Linux 6.18.44-fc-v1098 amd64, Ubuntu 21.0.13.1 64bit, MSBDiskFPSet, DiskStateQueue).
+Parsing file architecture/contracts/exchange-format/security/models/transport/tla/TCont.tla
+Parsing file /tmp/tlc-17434553836076520748/Naturals.tla (jar:file:<tools>/tla2tools.jar!/tla2sany/StandardModules/Naturals.tla)
+Parsing file /tmp/tlc-17434553836076520748/Sequences.tla (jar:file:<tools>/tla2tools.jar!/tla2sany/StandardModules/Sequences.tla)
+Parsing file /tmp/tlc-17434553836076520748/FiniteSets.tla (jar:file:<tools>/tla2tools.jar!/tla2sany/StandardModules/FiniteSets.tla)
+Semantic processing of module Naturals
+Semantic processing of module Sequences
+Semantic processing of module FiniteSets
+Semantic processing of module TCont
+Linting of module TCont
+Starting... (2026-12-02 19:27:42)
+Computing initial states...
+Finished computing initial states: 1 distinct state generated at 2026-12-02 19:27:42.
+Error: Invariant Safety is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ know = {<<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = FALSE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 0
+/\ bVerRefused = FALSE
+/\ aNext = 1
+/\ aEnded = FALSE
+/\ aSent = 0
+
+State 2: <AOpen(1) line 123, col 3 to line 128, col 101 of module TCont>
+/\ know = {<<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = FALSE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 1
+/\ aEnded = FALSE
+/\ aSent = 0
+
+State 3: <BHello(1) line 187, col 3 to line 197, col 98 of module TCont>
+/\ know = {<<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = FALSE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 1
+/\ aEnded = FALSE
+/\ aSent = 0
+
+State 4: <AGetAck line 132, col 3 to line 135, col 112 of module TCont>
+/\ know = {<<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 1
+/\ aEnded = FALSE
+/\ aSent = 0
+
+State 5: <BAccept(1) line 202, col 3 to line 206, col 119 of module TCont>
+/\ know = {<<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 1
+/\ aEnded = FALSE
+/\ aSent = 0
+
+State 6: <ASend line 138, col 3 to line 142, col 99 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<[kind |-> "V", idx |-> 1, val |-> <<"a", 1>>, total |-> 0]>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 7: <Cut(1) line 158, col 3 to line 160, col 119 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 1
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 8: <AOpen(2) line 123, col 3 to line 128, col 101 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = FALSE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 9: <BHello(2) line 187, col 3 to line 197, col 98 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = FALSE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 10: <AGetAck line 132, col 3 to line 135, col 112 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 11: <BAccept(2) line 202, col 3 to line 206, col 119 of module TCont>
+/\ know = {<<"a", 1>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 2
+/\ aEnded = FALSE
+/\ aSent = 1
+
+State 12: <ASend line 138, col 3 to line 142, col 99 of module TCont>
+/\ know = {<<"a", 1>>, <<"a", 2>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<[kind |-> "V", idx |-> 2, val |-> <<"a", 2>>, total |-> 0]>>,
+     started |-> FALSE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 3
+/\ aEnded = FALSE
+/\ aSent = 2
+
+State 13: <BRecv(2) line 219, col 3 to line 238, col 84 of module TCont>
+/\ know = {<<"a", 1>>, <<"a", 2>>, <<"m", 0>>, <<"lsid", 0>>}
+/\ bInterp = {}
+/\ conn = << [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "cut",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ],
+   [ hello |-> TRUE,
+     ver |-> 1,
+     owner |-> "A",
+     st |-> "open",
+     acc |-> TRUE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> TRUE ],
+   [ hello |-> FALSE,
+     ver |-> 0,
+     owner |-> "none",
+     st |-> "none",
+     acc |-> FALSE,
+     ack |-> 0,
+     q |-> <<>>,
+     started |-> FALSE ] >>
+/\ aEnd = FALSE
+/\ bTable = <<2>>
+/\ bOffer = {1}
+/\ aAck = TRUE
+/\ bCompletes = 0
+/\ bDel = <<<<"a", 2>>>>
+/\ aCur = 2
+/\ bVerRefused = FALSE
+/\ aNext = 3
+/\ aEnded = FALSE
+/\ aSent = 2
+
+9487 states generated, 4065 distinct states found, 1438 states left on queue.
+The depth of the complete state graph search is 13.
+Finished in 01s at (2026-12-02 19:27:43)
+Picked up JAVA_TOOL_OPTIONS: -Xmx2g
+Picked up _JAVA_OPTIONS: -XX:+UnlockDiagnosticVMOptions -XX:DisableIntrinsic=_base64_encodeBlock,_base64_decodeBlock

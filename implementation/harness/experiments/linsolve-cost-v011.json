@@ -1,0 +1,12 @@
+{
+  "name": "linsolve-verifier-cost-v0.1.1",
+  "description": "Verifier cost relative to the LAPACK solve for verifier 0.1.1 (column-major layout), binary64 and dot2 residual routes at the same statements. Run alone on the host.",
+  "module": "sq0h.experiments.linsolve_cost",
+  "grid": {"cls": ["gaussian"], "n": [32, 128, 512, 2048], "routes": ["rg+rg2+ce_givenLU+ce2_givenLU+ce_selfLU+ce2_selfLU"]},
+  "warmup": 2,
+  "reps": 21,
+  "seed": 20261202,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 200
+}

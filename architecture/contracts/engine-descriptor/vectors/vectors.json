@@ -1,0 +1,1351 @@
+{
+ "contract": "eca.engine",
+ "revision": "1.0.0-draft.1",
+ "generated_by": "architecture/contracts/engine-descriptor/ref/gen_vectors.py",
+ "comparison": "document: ok and error code; cost: each resource compared as binary64, plus usable_for_reserve; cap: string",
+ "vectors": [
+  {
+   "id": "E01",
+   "category": "document",
+   "description": "Valid descriptor of an emulated analog matvec engine",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "E02",
+   "category": "document",
+   "description": "measured cost model without evidence",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured"
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "E03",
+   "category": "document",
+   "description": "Unknown restricting member in an operation (must-understand)",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ],
+      "must_be_symmetric": true
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_UNKNOWN_CRITICAL"
+   }
+  },
+  {
+   "id": "E04",
+   "category": "document",
+   "description": "Unknown member inside advisory",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ],
+    "advisory": {
+     "vendor_note": "x"
+    }
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "E05",
+   "category": "document",
+   "description": "Adopted v1 is not this draft",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": ""
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_VERSION"
+   }
+  },
+  {
+   "id": "E06",
+   "category": "document",
+   "description": "Operation not in the registry and not x- prefixed",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.eig",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "E07",
+   "category": "document",
+   "description": "Vendor operation with the x- prefix",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "x-acme.fft",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "E08",
+   "category": "document",
+   "description": "Negative cost coefficient",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": -1,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "E09",
+   "category": "document",
+   "description": "Unknown replay value",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed"
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "maybe",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "E10",
+   "category": "document",
+   "description": "Evidence entry that is not a measurement-log ID",
+   "document": {
+    "contract": "eca.engine",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "11111111111111111111111111111111",
+    "name": "emu-analog-matvec",
+    "implementation": {
+     "lineage": "sq0-ref-impl-emulators",
+     "version": "0.1.0",
+     "source": "sha256:0"
+    },
+    "substrate": "emulator:analog",
+    "trust_domain": "local",
+    "contracts": {
+     "eca.xf": [
+      {
+       "major": 1,
+       "label": "draft.1"
+      }
+     ]
+    },
+    "operations": [
+     {
+      "op": "linalg.matvec",
+      "inputs": [
+       {
+        "name": "A",
+        "reprs": [
+         "f32"
+        ],
+        "max_dims": [
+         1024,
+         1024
+        ]
+       },
+       {
+        "name": "x",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "outputs": [
+       {
+        "name": "y",
+        "reprs": [
+         "f32"
+        ]
+       }
+      ],
+      "error_model": {
+       "family": "gaussian-noise",
+       "params": {
+        "sigma_abs": 0.0,
+        "sigma_rel": 0.01,
+        "bias": 0.0,
+        "corr": "independent"
+       },
+       "provenance": "claimed",
+       "evidence": [
+        "not-an-id"
+       ]
+      },
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 2000,
+          "pow": {}
+         },
+         {
+          "coef": 0.05,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "energy_j": {
+        "terms": [
+         {
+          "coef": 1e-12,
+          "pow": {
+           "m": 1,
+           "n": 1
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "measured",
+       "evidence": [
+        "M-ref-impl-0001"
+       ]
+      },
+      "replay": "log-required",
+      "verification_hooks": [
+       "self-check"
+      ]
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "C01",
+   "category": "cost",
+   "description": "matvec 1000x1000: time 2000 + 0.05*m*n, BA64",
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 2000,
+       "pow": {}
+      },
+      {
+       "coef": 0.05,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1e-12,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "measured",
+    "evidence": [
+     "M-ref-impl-0001"
+    ]
+   },
+   "sizes": {
+    "m": 1000,
+    "n": 1000
+   },
+   "expect": {
+    "time_ns": 52000.00000000003,
+    "energy_j": 1.0000000000000006e-06,
+    "usable_for_reserve": true
+   }
+  },
+  {
+   "id": "C02",
+   "category": "cost",
+   "description": "matvec 3x4",
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 2000,
+       "pow": {}
+      },
+      {
+       "coef": 0.05,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1e-12,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "measured",
+    "evidence": [
+     "M-ref-impl-0001"
+    ]
+   },
+   "sizes": {
+    "m": 3,
+    "n": 4
+   },
+   "expect": {
+    "time_ns": 2000.6000000000006,
+    "energy_j": 1.2000000000000007e-11,
+    "usable_for_reserve": true
+   }
+  },
+  {
+   "id": "C03",
+   "category": "cost",
+   "description": "expected-kind model cannot size a reserve",
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 1,
+       "pow": {
+        "n": 3
+       }
+      }
+     ]
+    },
+    "kind": "expected",
+    "provenance": "claimed"
+   },
+   "sizes": {
+    "n": 100
+   },
+   "expect": {
+    "time_ns": 1000000.0000000007,
+    "usable_for_reserve": false
+   }
+  },
+  {
+   "id": "C04",
+   "category": "cost",
+   "description": "solve n^3 with two terms",
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 0.6667,
+       "pow": {
+        "n": 3
+       }
+      },
+      {
+       "coef": 2,
+       "pow": {
+        "n": 2
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "sizes": {
+    "n": 512
+   },
+   "expect": {
+    "time_ns": 90007247.2576001,
+    "usable_for_reserve": true
+   }
+  },
+  {
+   "id": "P-ieee-rn-claimed",
+   "category": "cap",
+   "description": "derivation cap for ieee-rn with claimed provenance",
+   "family": "ieee-rn",
+   "provenance": "claimed",
+   "expect": "claimed"
+  },
+  {
+   "id": "P-ieee-rn-measured",
+   "category": "cap",
+   "description": "derivation cap for ieee-rn with measured provenance",
+   "family": "ieee-rn",
+   "provenance": "measured",
+   "expect": "certified"
+  },
+  {
+   "id": "P-bounded-claimed",
+   "category": "cap",
+   "description": "derivation cap for bounded with claimed provenance",
+   "family": "bounded",
+   "provenance": "claimed",
+   "expect": "claimed"
+  },
+  {
+   "id": "P-bounded-measured",
+   "category": "cap",
+   "description": "derivation cap for bounded with measured provenance",
+   "family": "bounded",
+   "provenance": "measured",
+   "expect": "certified"
+  },
+  {
+   "id": "P-gaussian-noise-claimed",
+   "category": "cap",
+   "description": "derivation cap for gaussian-noise with claimed provenance",
+   "family": "gaussian-noise",
+   "provenance": "claimed",
+   "expect": "claimed"
+  },
+  {
+   "id": "P-gaussian-noise-measured",
+   "category": "cap",
+   "description": "derivation cap for gaussian-noise with measured provenance",
+   "family": "gaussian-noise",
+   "provenance": "measured",
+   "expect": "modelled"
+  },
+  {
+   "id": "P-empirical-claimed",
+   "category": "cap",
+   "description": "derivation cap for empirical with claimed provenance",
+   "family": "empirical",
+   "provenance": "claimed",
+   "expect": "claimed"
+  },
+  {
+   "id": "P-empirical-measured",
+   "category": "cap",
+   "description": "derivation cap for empirical with measured provenance",
+   "family": "empirical",
+   "provenance": "measured",
+   "expect": "measured"
+  },
+  {
+   "id": "P-unknown-claimed",
+   "category": "cap",
+   "description": "derivation cap for unknown with claimed provenance",
+   "family": "unknown",
+   "provenance": "claimed",
+   "expect": "claimed"
+  },
+  {
+   "id": "P-unknown-measured",
+   "category": "cap",
+   "description": "derivation cap for unknown with measured provenance",
+   "family": "unknown",
+   "provenance": "measured",
+   "expect": "claimed"
+  }
+ ]
+}

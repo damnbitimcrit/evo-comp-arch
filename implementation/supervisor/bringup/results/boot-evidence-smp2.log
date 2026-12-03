@@ -1,0 +1,1113 @@
+
+OpenSBI v1.7
+   ____                    _____ ____ _____
+  / __ \                  / ____|  _ \_   _|
+ | |  | |_ __   ___ _ __ | (___ | |_) || |
+ | |  | | '_ \ / _ \ '_ \ \___ \|  _ < | |
+ | |__| | |_) |  __/ | | |____) | |_) || |_
+  \____/| .__/ \___|_| |_|_____/|____/_____|
+        | |
+        |_|
+
+Platform Name               : riscv-virtio,qemu
+Platform Features           : medeleg
+Platform HART Count         : 2
+Platform IPI Device         : aclint-mswi
+Platform Timer Device       : aclint-mtimer @ 10000000Hz
+Platform Console Device     : uart8250
+Platform HSM Device         : ---
+Platform PMU Device         : ---
+Platform Reboot Device      : syscon-reboot
+Platform Shutdown Device    : syscon-poweroff
+Platform Suspend Device     : ---
+Platform CPPC Device        : ---
+Firmware Base               : 0x80000000
+Firmware Size               : 329 KB
+Firmware RW Offset          : 0x40000
+Firmware RW Size            : 73 KB
+Firmware Heap Offset        : 0x48000
+Firmware Heap Size          : 41 KB (total), 2 KB (reserved), 12 KB (used), 26 KB (free)
+Firmware Scratch Size       : 4096 B (total), 1400 B (used), 2696 B (free)
+Runtime SBI Version         : 3.0
+Standard SBI Extensions     : ipi,pmu,srst,sse,hsm,rfnc,fwft,time,base,legacy,dbcn,dbtr
+Experimental SBI Extensions : none
+
+Domain0 Name                : root
+Domain0 Boot HART           : 0
+Domain0 HARTs               : 0*,1*
+Domain0 Region00            : 0x0000000000100000-0x0000000000100fff M: (I,R,W) S/U: (R,W)
+Domain0 Region01            : 0x0000000010000000-0x0000000010000fff M: (I,R,W) S/U: (R,W)
+Domain0 Region02            : 0x0000000002000000-0x000000000200ffff M: (I,R,W) S/U: ()
+Domain0 Region03            : 0x0000000080040000-0x000000008005ffff M: (R,W) S/U: ()
+Domain0 Region04            : 0x0000000080000000-0x000000008003ffff M: (R,X) S/U: ()
+Domain0 Region05            : 0x000000000c400000-0x000000000c5fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region06            : 0x000000000c000000-0x000000000c3fffff M: (I,R,W) S/U: (R,W)
+Domain0 Region07            : 0x0000000000000000-0xffffffffffffffff M: () S/U: (R,W,X)
+Domain0 Next Address        : 0x0000000080200000
+Domain0 Next Arg1           : 0x0000000082200000
+Domain0 Next Mode           : S-mode
+Domain0 SysReset            : yes
+Domain0 SysSuspend          : yes
+
+Boot HART ID                : 0
+Boot HART Domain            : root
+Boot HART Priv Version      : v1.12
+Boot HART Base ISA          : rv64imafdch
+Boot HART ISA Extensions    : sstc,zicntr,zihpm,zicboz,zicbom,sdtrig,svadu
+Boot HART PMP Count         : 16
+Boot HART PMP Granularity   : 2 bits
+Boot HART PMP Address Bits  : 54
+Boot HART MHPM Info         : 16 (0x0007fff8)
+Boot HART Debug Triggers    : 2 triggers
+Boot HART MIDELEG           : 0x0000000000001666
+Boot HART MEDELEG           : 0x0000000000f0b509
+
+Xvisor v0.3.2-59-gddbfcd6a (Nov 30 2026 02:39:44)
+
+INIT: host address space
+INIT: vapool: base=0x0000000010000000 size=33554432
+INIT: vapool: hkbase=0x000000001018D000 hksize=131072
+INIT: ram: bank0 phys=0x0000000080000000 size=536870912
+INIT: ram: bank0 hkbase=0x00000000101AD000 hksize=16384
+INIT: ram_reserve: phys=0x0000000080200000 size=1101824
+INIT: ram_reserve: phys=0x000000008038D000 size=376832
+INIT: ram_reserve: phys=0x000000008030D000 size=524288
+INIT: vapool_reserve: virt=0x0000000010000000 size=2002944
+INIT: ram_reserve: phys=0x0000000082200000 size=8192
+INIT: heap management
+INIT: device tree
+INIT: device tree reserved-memory
+INIT: ram_reserve: phys=0x0000000080000000 size=262144
+INIT: ram_reserve: phys=0x0000000080040000 size=131072
+INIT: DMA heap management
+INIT: CPU nascent
+INIT: SBI specification v3.0 detected
+INIT: SBI implementation ID=0x1 Version=0x10007
+INIT: SBI TIME extension detected
+INIT: SBI IPI extension detected
+INIT: SBI RFENCE extension detected
+INIT: SBI SRST extension detected
+INIT: SBI DBCN extension detected
+INIT: board nascent
+INIT: nascent funtions
+INIT: page pool
+INIT: exception table
+INIT: discover secondary CPUs
+INIT: using SBI SMP operations
+INIT: per-CPU areas
+INIT: CPU hotplug
+INIT: host irq subsystem
+INIT: riscv-intc: registered 64 local interrupts
+INIT: plic: plic@c000000: devices=96 contexts=2/4
+INIT: CPU early
+INIT: early_params: vmm.bootcmd="vfs mount initrd /;vfs run /boot.xscript;vfs cat /system/banner.txt"
+INIT: riscv-sbi-ipi: registered IPI domain
+INIT: board early
+INIT: early funtions
+INIT: standard I/O
+INIT: clocksource manager
+INIT: riscv-timer: registered clocksource @ 10000000Hz using Sstc
+INIT: clockchip manager
+INIT: hypervisor timer
+INIT: hypervisor soft delay
+INIT: hypervisor shared memory
+INIT: hypervisor manager
+INIT: synchronus inter-processor interrupts
+INIT: hypervisor scheduler
+INIT: asynchronus inter-processor interrupts
+INIT: hypervisor threads
+INIT: workqueue framework
+INIT: wallclock subsystem
+INIT: start secondary CPUs
+INIT: command manager
+INIT: device driver framework
+INIT: device emulation framework
+INIT: character device framework
+INIT: iommu framework
+INIT: hypervisor modules
+INIT: block device framework
+INIT: network switch framework
+INIT: network port framework
+initrd: RBD created at 0x88200000 - 0x8a200000
+INIT: CPU final
+INIT: board final
+INIT: final functions
+INIT: CPU0 online
+INIT: CPU1 online
+INIT: brought-up 2 CPUs
+INIT: freeing init memory 32K
+INIT: change stdio device to serial@10000000
+INIT: syncup wallclock using rtc@101000
+INIT: bootcmd: vfs mount initrd /
+Trying: cpio ext4
+Mounted initrd using ext4 at /
+INIT: bootcmd: vfs run /boot.xscript
+Created default shared memory
+guest0: Created
+guest0: Parsing /images/riscv/virt64/nor_flash.list
+guest0: Loading 0x0000000000000000 with file ./firmware.bin
+guest0: Loaded 0x0000000000000000 with 90284 bytes
+guest0: Loading 0x00000000000FF000 with file ./cmdlist
+guest0: Loaded 0x00000000000FF000 with 169 bytes
+guest0: Loading 0x0000000000100000 with file ./Image
+guest0: Loaded 0x0000000000100000 with 22121472 bytes
+guest0: Loading 0x0000000001F00000 with file ./virt64.dtb
+guest0: Loaded 0x0000000001F00000 with 2122 bytes
+guest0: Loading 0x0000000002000000 with file ./rootfs.img
+guest0: Loaded 0x0000000002000000 with 1776640 bytes
+INIT: bootcmd: vfs cat /system/banner.txt
+
+ooooooo  ooooo oooooo     oooo ooooo  .oooooo..o   .oooooo.   ooooooooo.  
+ `8888    d8'   `888.     .8'  `888' d8P'    `Y8  d8P'  `Y8b  `888   `Y88.
+   Y888..8P      `888.   .8'    888  Y88bo.      888      888  888   .d88'
+    `8888'        `888. .8'     888    `Y8888o.  888      888  888ooo88P' 
+   .8PY888.        `888.8'      888        `Y88b 888      888  888`88b.   
+  d8'  `888b        `888'       888  oo     .d8P `88b    d88'  888  `88b. 
+o888o  o88888o       `8'       o888o 8''88888P'   `Y8bood8P'  o888o  o888o
+
+
+XVisor# version
+Xvisor v0.3.2-59-gddbfcd6a (Nov 30 2026 02:39:44)
+XVisor# host info
+Host Name                : riscv-virtio,qemu
+Boot CPU Hardware ID     : 0x0
+Total Online CPUs        : 2
+Total VAPOOL             : 32 MB
+Total RAM                : 512 MB
+XVisor# guest list
+-------------------------------------------------------------------------------
+ ID     Name              Endianness    Device Path                            
+-------------------------------------------------------------------------------
+ 0      guest0            little        /guests/guest0                         
+-------------------------------------------------------------------------------
+XVisor# vcpu list
+-------------------------------------------------------------------------------
+ ID     CPU    Prio    State      Name              Affinity                          
+-------------------------------------------------------------------------------
+ 0      0      0       Ready      idle/0            {0}
+ 1      0      7       Paused     ipi/0             {0}
+ 2      0      3       Paused     syswq/0           {0}
+ 3      1      0       Running    idle/1            {1}
+ 4      1      7       Paused     ipi/1             {1}
+ 5      1      3       Paused     syswq/1           {1}
+ 6      0      3       Running    mterm             {0,1}
+ 7      0      3       Paused     vmsg/0            {0}
+ 8      1      3       Paused     vmsg/1            {1}
+ 9      0      3       Paused     netswitch/0       {0}
+ 10     1      3       Paused     netswitch/1       {1}
+ 11     1      3       Paused     partd             {0,1}
+ 12     0      3       Paused     initrd            {0,1}
+ 13     1      3       Reset      guest0/vcpu0      {0,1}
+ 14     0      3       Reset      guest0/vcpu1      {0,1}
+-------------------------------------------------------------------------------
+XVisor# guest kick guest0
+guest0: Kicked
+XVisor# vserial bind guest0/uart0
+[guest0/uart0] RISC-V SBI specification v2.0 detected[guest0/uart0] 
+[guest0/uart0] RISC-V SBI implementation ID=0x2 Version=0x3002[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] RISC-V Virt64 Basic Firmware[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] autoboot: disabled[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] basic# autoexec[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x80200000 0x00100000 0x1E00000)[guest0/uart0] 
+[guest0/uart0] copy took 72776 usecs for 0x1E00000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x83000000 0x01F00000 0x020000)[guest0/uart0] 
+[guest0/uart0] copy took 950 usecs for 0x020000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(copy 0x83100000 0x02000000 0x1000000)[guest0/uart0] 
+[guest0/uart0] copy took 26343 usecs for 0x1000000 bytes[guest0/uart0] 
+[guest0/uart0] autoexec(start_linux_fdt 0x80200000 0x83000000 0x83100000 0x1000000)[guest0/uart0] 
+[guest0/uart0] Trying to set new bootargs: root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] Jumping into linux ...[guest0/uart0] 
+[guest0/uart0] [    0.000000] Linux version 6.12.119 (root@vm) (riscv64-linux-gnu-gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0, GNU ld (GNU Binutils for Ubuntu) 2.42) #1 SMP Mon Nov 30 02:47:56 UTC 2026[guest0/uart0] 
+[guest0/uart0] [    0.000000] Machine model: Virt64[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI specification v2.0 detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI implementation ID=0x2 Version=0x3002[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI TIME extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI IPI extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI RFENCE extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI SRST extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI DBCN extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] earlycon: uart8250 at MMIO 0x0000000010000000 (options '')[guest0/uart0] 
+[guest0/uart0] [    0.000000] printk: legacy bootconsole [uart8250] enabled[guest0/uart0] 
+[guest0/uart0] [    0.000000] Memory limited to 256MB[guest0/uart0] 
+[guest0/uart0] [    0.000000] efi: UEFI not found.[guest0/uart0] 
+[guest0/uart0] [    0.000000] Reserved memory: created DMA memory pool at 0x0000000058000000, size 16 MiB[guest0/uart0] 
+[guest0/uart0] [    0.000000] OF: reserved mem: initialized node shmem@58000000, compatible id shared-dma-pool[guest0/uart0] 
+[guest0/uart0] [    0.000000] OF: reserved mem: 0x0000000058000000..0x0000000058ffffff (16384 KiB) nomap non-reusable shmem@58000000[guest0/uart0] 
+[guest0/uart0] [    0.000000] Zone ranges:[guest0/uart0] 
+[guest0/uart0] [    0.000000]   DMA32    [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000]   Normal   empty[guest0/uart0] 
+[guest0/uart0] [    0.000000] Movable zone start for each node[guest0/uart0] 
+[guest0/uart0] [    0.000000] Early memory node ranges[guest0/uart0] 
+[guest0/uart0] [    0.000000]   node   0: [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000] Initmem setup node 0 [mem 0x0000000080000000-0x000000008fffffff][guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI HSM extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] Falling back to deprecated "riscv,isa"[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: base ISA extensions acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: ELF capabilities acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] percpu: Embedded 22 pages/cpu s49768 r8192 d32152 u90112[guest0/uart0] 
+[guest0/uart0] [    0.000000] Kernel command line: root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] [    0.000000] Dentry cache hash table entries: 32768 (order: 6, 262144 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.000000] Inode-cache hash table entries: 16384 (order: 5, 131072 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 65536[guest0/uart0] 
+[guest0/uart0] [    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off[guest0/uart0] 
+[guest0/uart0] [    0.000000] Virtual kernel memory layout:[guest0/uart0] 
+[guest0/uart0] [    0.000000]       fixmap : 0xff1bfffffea00000 - 0xff1bffffff000000   (6144 kB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       pci io : 0xff1bffffff000000 - 0xff1c000000000000   (  16 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      vmemmap : 0xff1c000000000000 - 0xff20000000000000   (1024 TB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      vmalloc : 0xff20000000000000 - 0xff60000000000000   (16384 TB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]      modules : 0xffffffff01592000 - 0xffffffff80000000   (2026 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       lowmem : 0xff60000000000000 - 0xff60000010000000   ( 256 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000]       kernel : 0xffffffff80000000 - 0xffffffffffffffff   (2047 MB)[guest0/uart0] 
+[guest0/uart0] [    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=2, Nodes=1[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: Hierarchical RCU implementation.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: 	RCU restricting CPUs from NR_CPUS=64 to nr_cpu_ids=2.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: 	RCU debug extended QS entry/exit.[guest0/uart0] 
+[guest0/uart0] [    0.000000] 	Tracing variant of Tasks RCU enabled.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 25 jiffies.[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: Adjusting geometry for rcu_fanout_leaf=16, nr_cpu_ids=2[guest0/uart0] 
+[guest0/uart0] [    0.000000] RCU Tasks Trace: Setting shift to 1 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=2.[guest0/uart0] 
+[guest0/uart0] [    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv-intc: 64 local interrupts mapped[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: providing IPIs using SBI IPI extension[guest0/uart0] 
+[guest0/uart0] [    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.[guest0/uart0] 
+[guest0/uart0] [    0.000000] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 7645041785100000 ns[guest0/uart0] 
+[guest0/uart0] [    0.000000] clocksource: riscv_clocksource: mask: 0xffffffffffffffff max_cycles: 0x24e6a1710, max_idle_ns: 440795202120 ns[guest0/uart0] 
+[guest0/uart0] [    0.000077] sched_clock: 64 bits at 10MHz, resolution 100ns, wraps every 4398046511100ns[guest0/uart0] 
+[guest0/uart0] [    0.006826] riscv-timer: Timer interrupt in S-mode is available via sstc extension[guest0/uart0] 
+[guest0/uart0] [    0.019844] Console: colour dummy device 80x25[guest0/uart0] 
+[guest0/uart0] [    0.024143] Calibrating delay loop (skipped), value calculated using timer frequency.. 20.00 BogoMIPS (lpj=40000)[guest0/uart0] 
+[guest0/uart0] [    0.032549] pid_max: default: 32768 minimum: 301[guest0/uart0] 
+[guest0/uart0] [    0.037642] LSM: initializing lsm=capability[guest0/uart0] 
+[guest0/uart0] [    0.043640] Mount-cache hash table entries: 512 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.049400] Mountpoint-cache hash table entries: 512 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.093234] riscv: ELF compat mode supported[guest0/uart0] 
+[guest0/uart0] [    0.093695] ASID allocator using 16 bits (65536 entries)[guest0/uart0] 
+[guest0/uart0] [    0.106009] rcu: Hierarchical SRCU implementation.[guest0/uart0] 
+[guest0/uart0] [    0.110953] rcu: 	Max phase no-delay instances is 1000.[guest0/uart0] 
+[guest0/uart0] [    0.118316] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level[guest0/uart0] 
+[guest0/uart0] [    0.130366] EFI services will not be available.[guest0/uart0] 
+[guest0/uart0] [    0.137836] smp: Bringing up secondary CPUs ...[guest0/uart0] 
+[guest0/uart0] [    0.165720] smp: Brought up 1 node, 2 CPUs[guest0/uart0] 
+[guest0/uart0] [    0.182836] Memory: 199940K/262144K available (9931K kernel code, 4965K rwdata, 4096K rodata, 2301K init, 483K bss, 60028K reserved, 0K cma-reserved)[guest0/uart0] 
+[guest0/uart0] [    0.213013] devtmpfs: initialized[guest0/uart0] 
+[guest0/uart0] [    0.234308] futex hash table entries: 512 (order: 3, 32768 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.245018] pinctrl core: initialized pinctrl subsystem[guest0/uart0] 
+[guest0/uart0] [    0.260695] DMI not present or invalid.[guest0/uart0] 
+[guest0/uart0] [    0.268155] NET: Registered PF_NETLINK/PF_ROUTE protocol family[guest0/uart0] 
+[guest0/uart0] [    0.279030] DMA: preallocated 128 KiB GFP_KERNEL pool for atomic allocations[guest0/uart0] 
+[guest0/uart0] [    0.288028] DMA: preallocated 128 KiB GFP_KERNEL|GFP_DMA32 pool for atomic allocations[guest0/uart0] 
+[guest0/uart0] [    0.296412] audit: initializing netlink subsys (disabled)[guest0/uart0] 
+[guest0/uart0] [    0.305925] audit: type=2000 audit(0.200:1): state=initialized audit_enabled=0 res=1[guest0/uart0] 
+[guest0/uart0] [    0.309120] thermal_sys: Registered thermal governor 'step_wise'[guest0/uart0] 
+[guest0/uart0] [    0.316198] cpuidle: using governor menu[guest0/uart0] 
+[guest0/uart0] [    0.357387] cpu1: Ratio of byte access time to unaligned word access is 7.28, unaligned accesses are fast[guest0/uart0] 
+[guest0/uart0] [    0.390805] cpu0: Ratio of byte access time to unaligned word access is 7.14, unaligned accesses are fast[guest0/uart0] 
+[guest0/uart0] [    0.446200] HugeTLB: registered 2.00 MiB page size, pre-allocated 0 pages[guest0/uart0] 
+[guest0/uart0] [    0.460924] HugeTLB: 28 KiB vmemmap can be freed for a 2.00 MiB page[guest0/uart0] 
+[guest0/uart0] [    0.478927] ACPI: Interpreter disabled.[guest0/uart0] 
+[guest0/uart0] [    0.485269] iommu: Default domain type: Translated[guest0/uart0] 
+[guest0/uart0] [    0.492823] iommu: DMA domain TLB invalidation policy: strict mode[guest0/uart0] 
+[guest0/uart0] [    0.505334] SCSI subsystem initialized[guest0/uart0] 
+[guest0/uart0] [    0.513641] usbcore: registered new interface driver usbfs[guest0/uart0] 
+[guest0/uart0] [    0.524736] usbcore: registered new interface driver hub[guest0/uart0] 
+[guest0/uart0] [    0.529698] usbcore: registered new device driver usb[guest0/uart0] 
+[guest0/uart0] [    0.559121] vgaarb: loaded[guest0/uart0] 
+[guest0/uart0] [    0.568982] clocksource: Switched to clocksource riscv_clocksource[guest0/uart0] 
+[guest0/uart0] [    0.583168] pnp: PnP ACPI: disabled[guest0/uart0] 
+[guest0/uart0] [    0.729959] NET: Registered PF_INET protocol family[guest0/uart0] 
+[guest0/uart0] [    0.738437] IP idents hash table entries: 4096 (order: 3, 32768 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.755452] tcp_listen_portaddr_hash hash table entries: 128 (order: 0, 4096 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.764868] Table-perturb hash table entries: 65536 (order: 6, 262144 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.774102] TCP established hash table entries: 2048 (order: 2, 16384 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.786392] TCP bind hash table entries: 2048 (order: 5, 131072 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.801914] TCP: Hash tables configured (established 2048 bind 2048)[guest0/uart0] 
+[guest0/uart0] [    0.820351] UDP hash table entries: 256 (order: 3, 24576 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.841025] UDP-Lite hash table entries: 256 (order: 3, 24576 bytes, linear)[guest0/uart0] 
+[guest0/uart0] [    0.858675] NET: Registered PF_UNIX/PF_LOCAL protocol family[guest0/uart0] 
+[guest0/uart0] [    0.877627] RPC: Registered named UNIX socket transport module.[guest0/uart0] 
+[guest0/uart0] [    0.887984] RPC: Registered udp transport module.[guest0/uart0] 
+[guest0/uart0] [    0.893515] RPC: Registered tcp transport module.[guest0/uart0] 
+[guest0/uart0] [    0.899993] RPC: Registered tcp-with-tls transport module.[guest0/uart0] 
+[guest0/uart0] [    0.906257] RPC: Registered tcp NFSv4.1 backchannel transport module.[guest0/uart0] 
+[guest0/uart0] [    0.915060] PCI: CLS 0 bytes, default 64[guest0/uart0] 
+[guest0/uart0] [    0.932583] workingset: timestamp_bits=46 max_order=16 bucket_order=0[guest0/uart0] 
+[guest0/uart0] [    0.940355] Unpacking initramfs...[guest0/uart0] 
+[guest0/uart0] [    0.949382] NFS: Registering the id_resolver key type[guest0/uart0] 
+[guest0/uart0] [    0.956717] Key type id_resolver registered[guest0/uart0] 
+[guest0/uart0] [    0.961679] Key type id_legacy registered[guest0/uart0] 
+[guest0/uart0] [    0.966394] nfs4filelayout_init: NFSv4 File Layout Driver Registering...[guest0/uart0] 
+[guest0/uart0] [    0.985623] nfs4flexfilelayout_init: NFSv4 Flexfile Layout Driver Registering...[guest0/uart0] 
+[guest0/uart0] [    1.000582] 9p: Installing v9fs 9p2000 file system support[guest0/uart0] 
+[guest0/uart0] [    1.009047] NET: Registered PF_ALG protocol family[guest0/uart0] 
+[guest0/uart0] [    1.014260] Block layer SCSI generic (bsg) driver version 0.4 loaded (major 245)[guest0/uart0] 
+[guest0/uart0] [    1.021384] io scheduler mq-deadline registered[guest0/uart0] 
+[guest0/uart0] [    1.026439] io scheduler kyber registered[guest0/uart0] 
+[guest0/uart0] [    1.032175] io scheduler bfq registered[guest0/uart0] 
+[guest0/uart0] [    1.532788] Freeing initrd memory: 16384K[guest0/uart0] 
+[guest0/uart0] [    1.554130] riscv-plic: interrupt-controller@c000000: mapped 31 interrupts with 2 handlers for 4 contexts.[guest0/uart0] 
+[guest0/uart0] [    1.570423] simple-framebuffer 50000000.simplefb: framebuffer at 0x50000000, 0x1000000 bytes[guest0/uart0] 
+[guest0/uart0] [    1.580054] simple-framebuffer 50000000.simplefb: format=a8r8g8b8, mode=1600x900x32, linelength=6400[guest0/uart0] 
+[guest0/uart0] [    1.593189] simple-framebuffer 50000000.simplefb: fb0: simplefb registered![guest0/uart0] 
+[guest0/uart0] [    1.608651] SBI CPPC extension NOT detected!![guest0/uart0] 
+[guest0/uart0] [    1.646379] virtio_rpmsg_bus virtio3: rpmsg host is online[guest0/uart0] 
+[guest0/uart0] [    1.671939] input: Xvisor VirtIO Input as /devices/platform/smb/20004000.virtio_input/virtio4/input/input0[guest0/uart0] 
+[guest0/uart0] [    2.286669] Serial: 8250/16550 driver, 4 ports, IRQ sharing disabled[guest0/uart0] 
+[guest0/uart0] [    2.312415] printk: legacy console [ttyS0] disabled[guest0/uart0] 
+[guest0/uart0] [    2.322198] 10000000.uart: ttyS0 at MMIO 0x10000000 (irq = 17, base_baud = 230400) is a 16550A[guest0/uart0] 
+[guest0/uart0] [    2.337249] printk: legacy console [ttyS0] enabled[guest0/uart0] 
+[guest0/uart0] [    2.337249] printk: legacy console [ttyS0] enabled[guest0/uart0] 
+[guest0/uart0] [    2.350153] printk: legacy bootconsole [uart8250] disabled[guest0/uart0] 
+[guest0/uart0] [    2.350153] printk: legacy bootconsole [uart8250] disabled[guest0/uart0] 
+[guest0/uart0] [    2.418068] loop: module loaded[guest0/uart0] 
+[guest0/uart0] [    2.424362] virtio_blk virtio1: 1/0/0 default/read/poll queues[guest0/uart0] 
+[guest0/uart0] [    2.435701] virtio_blk virtio1: [vda] 0 512-byte logical blocks (0 B/0 B)[guest0/uart0] 
+[guest0/uart0] [    2.464860] e1000e: Intel(R) PRO/1000 Network Driver[guest0/uart0] 
+[guest0/uart0] [    2.471569] e1000e: Copyright(c) 1999 - 2015 Intel Corporation.[guest0/uart0] 
+[guest0/uart0] [    2.482406] usbcore: registered new interface driver uas[guest0/uart0] 
+[guest0/uart0] [    2.487619] usbcore: registered new interface driver usb-storage[guest0/uart0] 
+[guest0/uart0] [    2.500157] mousedev: PS/2 mouse device common for all mice[guest0/uart0] 
+[guest0/uart0] [    2.512707] goldfish_rtc 10003000.rtc: registered as rtc0[guest0/uart0] 
+[guest0/uart0] [    2.518672] goldfish_rtc 10003000.rtc: setting system clock to 2026-11-30T03:06:15 UTC (1796007975)[guest0/uart0] 
+[guest0/uart0] [    2.534799] sdhci: Secure Digital Host Controller Interface driver[guest0/uart0] 
+[guest0/uart0] [    2.541542] sdhci: Copyright(c) Pierre Ossman[guest0/uart0] 
+[guest0/uart0] [    2.546841] Synopsys Designware Multimedia Card Interface Driver[guest0/uart0] 
+[guest0/uart0] [    2.554038] sdhci-pltfm: SDHCI platform and OF driver helper[guest0/uart0] 
+[guest0/uart0] [    2.562116] usbcore: registered new interface driver usbhid[guest0/uart0] 
+[guest0/uart0] [    2.567192] usbhid: USB HID core driver[guest0/uart0] 
+[guest0/uart0] [    2.575546] NET: Registered PF_INET6 protocol family[guest0/uart0] 
+[guest0/uart0] [    2.593514] Segment Routing with IPv6[guest0/uart0] 
+[guest0/uart0] [    2.599299] In-situ OAM (IOAM) with IPv6[guest0/uart0] 
+[guest0/uart0] [    2.605743] sit: IPv6, IPv4 and MPLS over IPv4 tunneling driver[guest0/uart0] 
+[guest0/uart0] [    2.616797] NET: Registered PF_PACKET protocol family[guest0/uart0] 
+[guest0/uart0] [    2.622309] 9pnet: Installing 9P2000 support[guest0/uart0] 
+[guest0/uart0] [    2.626761] Key type dns_resolver registered[guest0/uart0] 
+[guest0/uart0] [    2.665099] debug_vm_pgtable: [debug_vm_pgtable         ]: Validating architecture page table helpers[guest0/uart0] 
+[guest0/uart0] [    2.686840] Legacy PMU implementation is available[guest0/uart0] 
+[guest0/uart0] [    2.696537] clk: Disabling unused clocks[guest0/uart0] 
+[guest0/uart0] [    2.702042] PM: genpd: Disabling unused power domains[guest0/uart0] 
+[guest0/uart0] [    2.779451] Freeing unused kernel image (initmem) memory: 2300K[guest0/uart0] 
+[guest0/uart0] [    2.786945] Run /init as init process[guest0/uart0] 
+[guest0/uart0]            _  _[guest0/uart0] 
+[guest0/uart0]           | ||_|[guest0/uart0] 
+[guest0/uart0]           | | _ ____  _   _  _  _ [guest0/uart0] 
+[guest0/uart0]           | || |  _ \| | | |\ \/ /[guest0/uart0] 
+[guest0/uart0]           | || | | | | |_| |/    \[guest0/uart0] 
+[guest0/uart0]           |_||_|_| |_|\____|\_/\_/[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0]                Busybox Rootfs[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] Please press Enter to activate this console. [guest0/uart0] 
+[guest0/uart0] / # uname -a[guest0/uart0] 
+[guest0/uart0] Linux (none) 6.12.119 #1 SMP Mon Nov 30 02:47:56 UTC 2026 riscv64 GNU/Linux[guest0/uart0] 
+[guest0/uart0] / # cat /proc/cpuinfo[guest0/uart0] 
+[guest0/uart0] processor	: 0[guest0/uart0] 
+[guest0/uart0] hart		: 0[guest0/uart0] 
+[guest0/uart0] isa		: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] mmu		: sv57[guest0/uart0] 
+[guest0/uart0] mvendorid	: 0x0[guest0/uart0] 
+[guest0/uart0] marchid		: 0x0[guest0/uart0] 
+[guest0/uart0] mimpid		: 0x0[guest0/uart0] 
+[guest0/uart0] hart isa	: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] processor	: 1[guest0/uart0] 
+[guest0/uart0] hart		: 1[guest0/uart0] 
+[guest0/uart0] isa		: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] mmu		: sv57[guest0/uart0] 
+[guest0/uart0] mvendorid	: 0x0[guest0/uart0] 
+[guest0/uart0] marchid		: 0x0[guest0/uart0] 
+[guest0/uart0] mimpid		: 0x0[guest0/uart0] 
+[guest0/uart0] hart isa	: rv64imafdc_zicntr_zicsr_zifencei_zihpm_zca_zcd_sstc[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] / # cat /proc/cmdline[guest0/uart0] 
+[guest0/uart0] root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] / # dmesg | grep -i -E 'sbi|hypervisor|riscv: |Machine model|virtio|ttyS|plic|go[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] ldfish'[guest0/uart0] 
+[guest0/uart0] [    0.000000] Machine model: Virt64[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI specification v2.0 detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI implementation ID=0x2 Version=0x3002[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI TIME extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI IPI extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI RFENCE extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI SRST extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI DBCN extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] SBI HSM extension detected[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: base ISA extensions acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: ELF capabilities acdfim[guest0/uart0] 
+[guest0/uart0] [    0.000000] Kernel command line: root=/dev/ram rw console=ttyS0,115200 earlycon=uart8250,mmio,0x10000000 mem=256M[guest0/uart0] 
+[guest0/uart0] [    0.000000] riscv: providing IPIs using SBI IPI extension[guest0/uart0] 
+[guest0/uart0] [    0.093234] riscv: ELF compat mode supported[guest0/uart0] 
+[guest0/uart0] [    1.554130] riscv-plic: interrupt-controller@c000000: mapped 31 interrupts with 2 handlers for 4 contexts.[guest0/uart0] 
+[guest0/uart0] [    1.608651] SBI CPPC extension NOT detected!![guest0/uart0] 
+[guest0/uart0] [    1.646379] virtio_rpmsg_bus virtio3: rpmsg host is online[guest0/uart0] 
+[guest0/uart0] [    1.671939] input: Xvisor VirtIO Input as /devices/platform/smb/20004000.virtio_input/virtio4/input/input0[guest0/uart0] 
+[guest0/uart0] [    2.312415] printk: legacy console [ttyS0] disabled[guest0/uart0] 
+[guest0/uart0] [    2.322198] 10000000.uart: ttyS0 at MMIO 0x10000000 (irq = 17, base_baud = 230400) is a 16550A[guest0/uart0] 
+[guest0/uart0] [    2.337249] printk: legacy console [ttyS0] enabled[guest0/uart0] 
+[guest0/uart0] [    2.424362] virtio_blk virtio1: 1/0/0 default/read/poll queues[guest0/uart0] 
+[guest0/uart0] [    2.435701] virtio_blk virtio1: [vda] 0 512-byte logical blocks (0 B/0 B)[guest0/uart0] 
+[guest0/uart0] [    2.512707] goldfish_rtc 10003000.rtc: registered as rtc0[guest0/uart0] 
+[guest0/uart0] [    2.518672] goldfish_rtc 10003000.rtc: setting system clock to 2026-11-30T03:06:15 UTC (1796007975)[guest0/uart0] 
+[guest0/uart0] / # cat /proc/interrupts[guest0/uart0] 
+[guest0/uart0]            CPU0       CPU1       [guest0/uart0] 
+[guest0/uart0]  10:        712        607  RISC-V INTC   5 Edge      riscv-timer[guest0/uart0] 
+[guest0/uart0]  12:          1          0  SiFive PLIC   1 Edge      virtio0[guest0/uart0] 
+[guest0/uart0]  13:          0          0  SiFive PLIC   2 Edge      virtio1[guest0/uart0] 
+[guest0/uart0]  14:          0          0  SiFive PLIC   3 Edge      virtio2[guest0/uart0] 
+[guest0/uart0]  15:          0          0  SiFive PLIC   4 Edge      virtio3[guest0/uart0] 
+[guest0/uart0]  16:          0          0  SiFive PLIC   5 Edge      virtio4[guest0/uart0] 
+[guest0/uart0]  17:        175          0  SiFive PLIC  10 Edge      ttyS0[guest0/uart0] 
+[guest0/uart0]  18:          0          0  SiFive PLIC  11 Edge      10003000.rtc[guest0/uart0] 
+[guest0/uart0] IPI0:        15         34  Rescheduling interrupts[guest0/uart0] 
+[guest0/uart0] IPI1:       756        820  Function call interrupts[guest0/uart0] 
+[guest0/uart0] IPI2:         0          0  CPU stop interrupts[guest0/uart0] 
+[guest0/uart0] IPI3:         0          0  CPU stop (for crash dump) interrupts[guest0/uart0] 
+[guest0/uart0] IPI4:         0          0  IRQ work interrupts[guest0/uart0] 
+[guest0/uart0] IPI5:         0          0  Timer broadcast interrupts[guest0/uart0] 
+[guest0/uart0] IPI6:         0          0  CPU backtrace interrupts[guest0/uart0] 
+[guest0/uart0] IPI7:         0          0  KGDB roundup interrupts[guest0/uart0] 
+[guest0/uart0] / # ls /sys/bus/virtio/devices/ /sys/bus/platform/devices/[guest0/uart0] 
+[guest0/uart0] /sys/bus/platform/devices/:[guest0/uart0] 
+[guest0/uart0] 10000000.uart                 Fixed MDIO bus.0[guest0/uart0] 
+[guest0/uart0] 10003000.rtc                  c000000.interrupt-controller[guest0/uart0] 
+[guest0/uart0] 20000000.virtio_net           reg-dummy[guest0/uart0] 
+[guest0/uart0] 20001000.virtio_block         riscv-pmu-legacy[guest0/uart0] 
+[guest0/uart0] 20002000.virtio_console       sbi-cpuidle[guest0/uart0] 
+[guest0/uart0] 20003000.virtio_rpmsg         serial8250[guest0/uart0] 
+[guest0/uart0] 20004000.virtio_input         smb[guest0/uart0] 
+[guest0/uart0] 50000000.simplefb             smb:shmem0[guest0/uart0] 
+[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/:[guest0/uart0] 
+[guest0/uart0] virtio0  virtio1  virtio2  virtio3  virtio4[guest0/uart0] 
+[guest0/uart0] / # for d in /sys/bus/virtio/devices/*; do echo $d $(cat $d/device) $(cat $d/ven[guest0/uart0] [guest0/uart0] 
+[guest0/uart0] dor); done[guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/virtio0 0x0001 0x52535658[guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/virtio1 0x0002 0x52535658[guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/virtio2 0x0003 0x52535658[guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/virtio3 0x0007 0x52535658[guest0/uart0] 
+[guest0/uart0] /sys/bus/virtio/devices/virtio4 0x0012 0x52535658[guest0/uart0] 
+[guest0/uart0] / # free -m[guest0/uart0] 
+[guest0/uart0]               total        used        free      shared  buff/cache   available[guest0/uart0] 
+[guest0/uart0] Mem:         220800       20192      196352           0        4256      194272[guest0/uart0] 
+[guest0/uart0] Swap:             0           0           0[guest0/uart0] 
+[guest0/uart0] / # echo guest-shell-ok[guest0/uart0] 
+[guest0/uart0] guest-shell-ok[guest0/uart0] 
+[guest0/uart0] / # (while true; do :; done) & (while true; do :; done) &[guest0/uart0] 
+[guest0/uart0] / # 
+
+##### QEMU monitor 'info registers' (hart 0), last of 20 samples, taken while the guest runs two busy loops #####
+iininfinfoinfo info rinfo reinfo reginfo regiinfo regisinfo registinfo registeinfo registerinfo registers
+
+CPU#0
+ V      =   1
+ pc       0000000000050ac0
+ mhartid  0000000000000000
+ mstatus  0000000a000040a2
+ hstatus  0000000200200000
+ vsstatus 0000000200004022
+ mip      0000000000000000
+ mie      000000000000066e
+ mideleg  0000000000001666
+ hideleg  0000000000000444
+ medeleg  0000000000f0b509
+ hedeleg  000000000000b10d
+ mtvec    00000000800004f8
+ stvec    ffffffff809b4a94
+ vstvec   ffffffff809b4a94
+ mepc     000000000004e62e
+ sepc     000000000001274a
+ vsepc    000000000001274a
+ mcause   8000000000000003
+ scause   8000000000000005
+ vscause  8000000000000005
+ mtval    0000000000000000
+ stval    0000000000000000
+ htval    0000000000000000
+ mtval2   0000000000000000
+ mscratch 0000000080047000
+ sscratch ff60000001ba72c0
+ satp     a002d000000836d1
+ x0/zero  0000000000000000 x1/ra    0000000000050ac0 x2/sp    00007fffc80e1200 x3/gp    00000000001ae3f8
+ x4/tp    00000000001b5760 x5/t0    000000000000002b x6/t1    0000000000000000 x7/t2    00000000001ada80
+ x8/s0    0000000000000000 x9/s1    0000000000000000 x10/a0   00000000001b6a80 x11/a1   0000000000000003
+ x12/a2   0000000000000002 x13/a3   0000000000000000 x14/a4   00000000001b66b0 x15/a5   fffffffffbad2a84
+ x16/a6   00000000001b9a30 x17/a7   98365cf25837503f x18/s2   0000000000000210 x19/s3   00000000001a9bd8
+ x20/s4   00007fffc80e1450 x21/s5   00007fffc80e13a8 x22/s6   00007fffc80e13a8 x23/s7   00000000001b66b0
+ x24/s8   00000000001b7868 x25/s9   0000000000000000 x26/s10  00000000001b6a58 x27/s11  0000000000000000
+ x28/t3   fefefefefefefeff x29/t4   0000000000000028 x30/t5   0000000000000028 x31/t6   0000000000000000
+ f0/ft0   0000000000000000 f1/ft1   0000000000000000 f2/ft2   0000000000000000 f3/ft3   0000000000000000
+ f4/ft4   0000000000000000 f5/ft5   0000000000000000 f6/ft6   0000000000000000 f7/ft7   0000000000000000
+ f8/fs0   0000000000000000 f9/fs1   0000000000000000 f10/fa0  0000000000000000 f11/fa1  0000000000000000
+ f12/fa2  0000000000000000 f13/fa3  0000000000000000 f14/fa4  0000000000000000 f15/fa5  0000000000000000
+ f16/fa6  0000000000000000 f17/fa7  0000000000000000 f18/fs2  0000000000000000 f19/fs3  0000000000000000
+ f20/fs4  0000000000000000 f21/fs5  0000000000000000 f22/fs6  0000000000000000 f23/fs7  0000000000000000
+ f24/fs8  0000000000000000 f25/fs9  0000000000000000 f26/fs10 0000000000000000 f27/fs11 0000000000000000
+ f28/ft8  0000000000000000 f29/ft9  0000000000000000 f30/ft10 0000000000000000 f31/ft11 0000000000000000
+(qemu) 
+##### V per sample: 1 1 1 1 1 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 #####
+
+
+XVisor# 
+XVisor# guest list
+-------------------------------------------------------------------------------
+ ID     Name              Endianness    Device Path                            
+-------------------------------------------------------------------------------
+ 0      guest0            little        /guests/guest0                         
+-------------------------------------------------------------------------------
+XVisor# vcpu list
+-------------------------------------------------------------------------------
+ ID     CPU    Prio    State      Name              Affinity                          
+-------------------------------------------------------------------------------
+ 0      0      0       Ready      idle/0            {0}
+ 1      0      7       Paused     ipi/0             {0}
+ 2      0      3       Paused     syswq/0           {0}
+ 3      1      0       Ready      idle/1            {1}
+ 4      1      7       Paused     ipi/1             {1}
+ 5      1      3       Paused     syswq/1           {1}
+ 6      0      3       Running    mterm             {0,1}
+ 7      0      3       Paused     vmsg/0            {0}
+ 8      1      3       Paused     vmsg/1            {1}
+ 9      0      3       Paused     netswitch/0       {0}
+ 10     1      3       Paused     netswitch/1       {1}
+ 11     1      3       Paused     partd             {0,1}
+ 12     0      3       Paused     initrd            {0,1}
+ 13     1      3       Running    guest0/vcpu0      {0,1}
+ 14     0      3       Ready      guest0/vcpu1      {0,1}
+-------------------------------------------------------------------------------
+XVisor# vcpu dumpreg 13
+           zero=0x0000000000000000          ra=0xFFFFFFFF809ABB50
+             sp=0xFFFFFFFF81403DD0          gp=0xFFFFFFFF815170C8
+             tp=0xFFFFFFFF8140CCC0          s0=0xFFFFFFFF81403DE0
+             s1=0x0000000000000000          a0=0x0000000000000000
+             a1=0x0000000000000000          a2=0xFFFFFFFF80C332D0
+             a3=0xFF6000000EFCA2D0          a4=0x000000000003FFAC
+             a5=0xFF6000000EFCA2D0          a6=0x4000000000000000
+             a7=0xFF6000000192E120          s2=0x0000000000000000
+             s3=0xFFFFFFFF81519210          s4=0x000000000000003F
+             s5=0x0000000000000000          s6=0xFFFFFFFF815193B0
+             s7=0x0000000000000000          s8=0x0000000000000000
+             s9=0x0000000000000000         s10=0x0000000000000000
+            s11=0x0000000000000000          t0=0x0000000002132E10
+             t1=0x0000000000000000          t2=0xFFFFFFFF80E01208
+             t3=0x0000000000000001          t4=0x000000000000FF00
+             t5=0x00000000EFE4B99A          t6=0x0000000002130D34
+           sepc=0xFFFFFFFF809AA584     sstatus=0x8000000200006120
+        hstatus=0x0000000200200180     sp_exec=0x0000000010A4D000
+
+            isa=rv64imafdc_sstc
+
+     htimedelta=0xFFFFFFFFFFD11425
+            hie=0x0000000000000444         hip=0x0000000000000000
+           hvip=0x0000000000000000    vsstatus=0x0000000200000020
+          vsatp=0xA000D000000835FD      vstvec=0xFFFFFFFF809B4A94
+      vsscratch=0x0000000000000000       vsepc=0xFFFFFFFF809ABB58
+        vscause=0x8000000000000005      vstval=0x0000000000000000
+     scounteren=0x0000000000000007
+
+           fcsr=0x00000000
+            f00=0x0000000000000000         f01=0x0000000000000000
+            f02=0x0000000000000000         f03=0x0000000000000000
+            f04=0x0000000000000000         f05=0x0000000000000000
+            f06=0x0000000000000000         f07=0x0000000000000000
+            f08=0x0000000000000000         f09=0x0000000000000000
+            f10=0x0000000000000000         f11=0x0000000000000000
+            f12=0x0000000000000000         f13=0x0000000000000000
+            f14=0x0000000000000000         f15=0x0000000000000000
+            f16=0x0000000000000000         f17=0x0000000000000000
+            f18=0x0000000000000000         f19=0x0000000000000000
+            f20=0x0000000000000000         f21=0x0000000000000000
+            f22=0x0000000000000000         f23=0x0000000000000000
+            f24=0x0000000000000000         f25=0x0000000000000000
+            f26=0x0000000000000000         f27=0x0000000000000000
+            f28=0x0000000000000000         f29=0x0000000000000000
+            f30=0x0000000000000000         f31=0x0000000000000000
+XVisor# vcpu dumpreg 14
+           zero=0x0000000000000000          ra=0x00000000000524EE
+             sp=0x00007FFFC80E1350          gp=0x00000000001AE3F8
+             tp=0x00000000001B5760          s0=0x00000000001B66B0
+             s1=0x0000000000000000          a0=0x0000000000000000
+             a1=0x0000000000000000          a2=0x0000000000000000
+             a3=0x0000000000000000          a4=0x0000000000000000
+             a5=0x00000000001B66B0          a6=0x2F2F2F2F2F2F2F15
+             a7=0x2F2F2F2F2F2F2F2F          s2=0x00000000001B6C00
+             s3=0x0000000000000000          s4=0x0000000000000000
+             s5=0x0000000000000001          s6=0x00000000001B4B18
+             s7=0x0000000000000000          s8=0x00000000001B7868
+             s9=0x0000000000000000         s10=0x00000000001B6AA8
+            s11=0x0000000000000001          t0=0x000000000000002B
+             t1=0x0000000065757274          t2=0x00000000001ADA80
+             t3=0xFEFEFEFEFEFEFEFF          t4=0x0000000000000028
+             t5=0x0000000000000028          t6=0x0000000000000000
+           sepc=0x0000000000048B52     sstatus=0x0000000200004020
+        hstatus=0x0000000200200080     sp_exec=0x0000000010A4E000
+
+            isa=rv64imafdc_sstc
+
+     htimedelta=0xFFFFFFFFFFD11425
+            hie=0x0000000000000444         hip=0x0000000000000000
+           hvip=0x0000000000000020    vsstatus=0x0000000200004022
+          vsatp=0xA002D000000836D1      vstvec=0xFFFFFFFF809B4A94
+      vsscratch=0xFF60000001BA72C0       vsepc=0x000000000004817A
+        vscause=0x8000000000000005      vstval=0x0000000000000000
+     scounteren=0x0000000000000007
+
+           fcsr=0x00000000
+            f00=0x0000000000000000         f01=0x0000000000000000
+            f02=0x0000000000000000         f03=0x0000000000000000
+            f04=0x0000000000000000         f05=0x0000000000000000
+            f06=0x0000000000000000         f07=0x0000000000000000
+            f08=0x0000000000000000         f09=0x0000000000000000
+            f10=0x0000000000000000         f11=0x0000000000000000
+            f12=0x0000000000000000         f13=0x0000000000000000
+            f14=0x0000000000000000         f15=0x0000000000000000
+            f16=0x0000000000000000         f17=0x0000000000000000
+            f18=0x0000000000000000         f19=0x0000000000000000
+            f20=0x0000000000000000         f21=0x0000000000000000
+            f22=0x0000000000000000         f23=0x0000000000000000
+            f24=0x0000000000000000         f25=0x0000000000000000
+            f26=0x0000000000000000         f27=0x0000000000000000
+            f28=0x0000000000000000         f29=0x0000000000000000
+            f30=0x0000000000000000         f31=0x0000000000000000
+XVisor# vcpu dumpstat 13
+Name             : guest0/vcpu0
+State            : Running
+Priority         : 3
+Host CPU         : 1
+
+Ready Time       : 0:00:00:002
+Running Time     : 0:00:11:387
+Paused Time      : 0:00:00:372
+Halted Time      : 0:00:00:000
+Total Time       : 0:00:11:762
+System Time      : 0:00:01:449
+
+Reset Count      : 0
+Last Reset Since : 0:00:13:779
+
+Virtual Supervisor Ecall                : 0x3d9
+Fetch Guest Page Fault                  : 0x1
+Load Guest Page Fault                   : 0x32d0
+Virtual Instruction Fault               : 0x6633
+Store Guest Page Fault                  : 0x3696
+
+Nested Enter                            : 0x0
+Nested Exit                             : 0x0
+Nested Virtual Interrupt                : 0x0
+Nested S-mode CSR Access                : 0x0
+Nested HS-mode CSR Access               : 0x0
+Nested Load Guest Page Fault            : 0x0
+Nested Store Guest Page Fault           : 0x0
+Nested Fetch Guest Page Fault           : 0x0
+Nested Redirect Load Guest Page Fault   : 0x0
+Nested Redirect Store Guest Page Fault  : 0x0
+Nested Redirect Fetch Guest Page Fault  : 0x0
+Nested HFENCE.VVMA Instruction          : 0x0
+Nested HFENCE.GVMA Instruction          : 0x0
+Nested HLV Instruction                  : 0x0
+Nested HSV Instruction                  : 0x0
+Nested SBI Ecall                        : 0x0
+XVisor# vcpu dumpstat 14
+Name             : guest0/vcpu1
+State            : Ready
+Priority         : 3
+Host CPU         : 0
+
+Ready Time       : 0:00:00:064
+Running Time     : 0:00:10:586
+Paused Time      : 0:00:00:455
+Halted Time      : 0:00:00:000
+Total Time       : 0:00:11:106
+System Time      : 0:00:01:076
+
+Reset Count      : 0
+Last Reset Since : 0:00:13:798
+
+Virtual Supervisor Ecall                : 0x353
+Load Guest Page Fault                   : 0x132a
+Virtual Instruction Fault               : 0x791f
+Store Guest Page Fault                  : 0x136e
+
+Nested Enter                            : 0x0
+Nested Exit                             : 0x0
+Nested Virtual Interrupt                : 0x0
+Nested S-mode CSR Access                : 0x0
+Nested HS-mode CSR Access               : 0x0
+Nested Load Guest Page Fault            : 0x0
+Nested Store Guest Page Fault           : 0x0
+Nested Fetch Guest Page Fault           : 0x0
+Nested Redirect Load Guest Page Fault   : 0x0
+Nested Redirect Store Guest Page Fault  : 0x0
+Nested Redirect Fetch Guest Page Fault  : 0x0
+Nested HFENCE.VVMA Instruction          : 0x0
+Nested HFENCE.GVMA Instruction          : 0x0
+Nested HLV Instruction                  : 0x0
+Nested HSV Instruction                  : 0x0
+Nested SBI Ecall                        : 0x0
+XVisor# guest region_list guest0
+Region node name             : nor_flash0
+Region guest physical address: 0x0000000000000000
+Region alias physical address: 0x0000000000000000
+Region physical size         : 48 MB
+Region flags                 : 0x00001289
+Region align order           : 21
+Region map order             : 21
+Region maps count            : 24
+Region mappings              :
+	0x0000000000000000 => 0x0000000082200000 (2 MB)
+	0x0000000000200000 => 0x0000000082400000 (2 MB)
+	0x0000000000400000 => 0x0000000082600000 (2 MB)
+	0x0000000000600000 => 0x0000000082800000 (2 MB)
+	0x0000000000800000 => 0x0000000082A00000 (2 MB)
+	0x0000000000A00000 => 0x0000000082C00000 (2 MB)
+	0x0000000000C00000 => 0x0000000082E00000 (2 MB)
+	0x0000000000E00000 => 0x0000000083000000 (2 MB)
+	0x0000000001000000 => 0x0000000083200000 (2 MB)
+	0x0000000001200000 => 0x0000000083400000 (2 MB)
+	0x0000000001400000 => 0x0000000083600000 (2 MB)
+	0x0000000001600000 => 0x0000000083800000 (2 MB)
+	0x0000000001800000 => 0x0000000083A00000 (2 MB)
+	0x0000000001A00000 => 0x0000000083C00000 (2 MB)
+	0x0000000001C00000 => 0x0000000083E00000 (2 MB)
+	0x0000000001E00000 => 0x0000000084000000 (2 MB)
+	0x0000000002000000 => 0x0000000084200000 (2 MB)
+	0x0000000002200000 => 0x0000000084400000 (2 MB)
+	0x0000000002400000 => 0x0000000084600000 (2 MB)
+	0x0000000002600000 => 0x0000000084800000 (2 MB)
+	0x0000000002800000 => 0x0000000084A00000 (2 MB)
+	0x0000000002A00000 => 0x0000000084C00000 (2 MB)
+	0x0000000002C00000 => 0x0000000084E00000 (2 MB)
+	0x0000000002E00000 => 0x0000000085000000 (2 MB)
+
+Region node name             : uart0
+Region emulator name         : ns16550_emulator
+Region guest physical address: 0x0000000010000000
+Region alias physical address: 0x0000000010000000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000010000000 => 0x0000000010000000 (4 KB)
+
+Region node name             : plic
+Region emulator name         : plic
+Region guest physical address: 0x000000000C000000
+Region alias physical address: 0x000000000C000000
+Region physical size         : 64 MB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 26
+Region maps count            : 1
+Region mappings              :
+	0x000000000C000000 => 0x000000000C000000 (64 MB)
+
+Region node name             : simplefb
+Region emulator name         : simplefb
+Region guest physical address: 0x0000000010002000
+Region alias physical address: 0x0000000010002000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000010002000 => 0x0000000010002000 (4 KB)
+
+Region node name             : virtio-net0
+Region emulator name         : virtio_mmio
+Region guest physical address: 0x0000000020000000
+Region alias physical address: 0x0000000020000000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000020000000 => 0x0000000020000000 (4 KB)
+
+Region node name             : rtc
+Region emulator name         : goldfish_rtc_emulator
+Region guest physical address: 0x0000000010003000
+Region alias physical address: 0x0000000010003000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000010003000 => 0x0000000010003000 (4 KB)
+
+Region node name             : virtio-con0
+Region emulator name         : virtio_mmio
+Region guest physical address: 0x0000000020002000
+Region alias physical address: 0x0000000020002000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000020002000 => 0x0000000020002000 (4 KB)
+
+Region node name             : virtio-input0
+Region emulator name         : virtio_mmio
+Region guest physical address: 0x0000000020004000
+Region alias physical address: 0x0000000020004000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000020004000 => 0x0000000020004000 (4 KB)
+
+Region node name             : mem0
+Region guest physical address: 0x0000000080000000
+Region alias physical address: 0x0000000080000000
+Region physical size         : 256 MB
+Region flags                 : 0x00001169
+Region align order           : 21
+Region map order             : 21
+Region maps count            : 128
+Region mappings              :
+	0x0000000080000000 => 0x0000000086200000 (2 MB)
+	0x0000000080200000 => 0x0000000086400000 (2 MB)
+	0x0000000080400000 => 0x0000000086600000 (2 MB)
+	0x0000000080600000 => 0x0000000086800000 (2 MB)
+	0x0000000080800000 => 0x0000000086A00000 (2 MB)
+	0x0000000080A00000 => 0x0000000086C00000 (2 MB)
+	0x0000000080C00000 => 0x0000000086E00000 (2 MB)
+	0x0000000080E00000 => 0x0000000087000000 (2 MB)
+	0x0000000081000000 => 0x0000000087200000 (2 MB)
+	0x0000000081200000 => 0x0000000087400000 (2 MB)
+	0x0000000081400000 => 0x0000000087600000 (2 MB)
+	0x0000000081600000 => 0x0000000087800000 (2 MB)
+	0x0000000081800000 => 0x0000000087A00000 (2 MB)
+	0x0000000081A00000 => 0x0000000087C00000 (2 MB)
+	0x0000000081C00000 => 0x0000000087E00000 (2 MB)
+	0x0000000081E00000 => 0x0000000088000000 (2 MB)
+	0x0000000082000000 => 0x000000008A200000 (2 MB)
+	0x0000000082200000 => 0x000000008A400000 (2 MB)
+	0x0000000082400000 => 0x000000008A600000 (2 MB)
+	0x0000000082600000 => 0x000000008A800000 (2 MB)
+	0x0000000082800000 => 0x000000008AA00000 (2 MB)
+	0x0000000082A00000 => 0x000000008AC00000 (2 MB)
+	0x0000000082C00000 => 0x000000008AE00000 (2 MB)
+	0x0000000082E00000 => 0x000000008B000000 (2 MB)
+	0x0000000083000000 => 0x000000008B200000 (2 MB)
+	0x0000000083200000 => 0x000000008B400000 (2 MB)
+	0x0000000083400000 => 0x000000008B600000 (2 MB)
+	0x0000000083600000 => 0x000000008B800000 (2 MB)
+	0x0000000083800000 => 0x000000008BA00000 (2 MB)
+	0x0000000083A00000 => 0x000000008BC00000 (2 MB)
+	0x0000000083C00000 => 0x000000008BE00000 (2 MB)
+	0x0000000083E00000 => 0x000000008C000000 (2 MB)
+	0x0000000084000000 => 0x000000008C200000 (2 MB)
+	0x0000000084200000 => 0x000000008C400000 (2 MB)
+	0x0000000084400000 => 0x000000008C600000 (2 MB)
+	0x0000000084600000 => 0x000000008C800000 (2 MB)
+	0x0000000084800000 => 0x000000008CA00000 (2 MB)
+	0x0000000084A00000 => 0x000000008CC00000 (2 MB)
+	0x0000000084C00000 => 0x000000008CE00000 (2 MB)
+	0x0000000084E00000 => 0x000000008D000000 (2 MB)
+	0x0000000085000000 => 0x000000008D200000 (2 MB)
+	0x0000000085200000 => 0x000000008D400000 (2 MB)
+	0x0000000085400000 => 0x000000008D600000 (2 MB)
+	0x0000000085600000 => 0x000000008D800000 (2 MB)
+	0x0000000085800000 => 0x000000008DA00000 (2 MB)
+	0x0000000085A00000 => 0x000000008DC00000 (2 MB)
+	0x0000000085C00000 => 0x000000008DE00000 (2 MB)
+	0x0000000085E00000 => 0x000000008E000000 (2 MB)
+	0x0000000086000000 => 0x000000008E200000 (2 MB)
+	0x0000000086200000 => 0x000000008E400000 (2 MB)
+	0x0000000086400000 => 0x000000008E600000 (2 MB)
+	0x0000000086600000 => 0x000000008E800000 (2 MB)
+	0x0000000086800000 => 0x000000008EA00000 (2 MB)
+	0x0000000086A00000 => 0x000000008EC00000 (2 MB)
+	0x0000000086C00000 => 0x000000008EE00000 (2 MB)
+	0x0000000086E00000 => 0x000000008F000000 (2 MB)
+	0x0000000087000000 => 0x000000008F200000 (2 MB)
+	0x0000000087200000 => 0x000000008F400000 (2 MB)
+	0x0000000087400000 => 0x000000008F600000 (2 MB)
+	0x0000000087600000 => 0x000000008F800000 (2 MB)
+	0x0000000087800000 => 0x000000008FA00000 (2 MB)
+	0x0000000087A00000 => 0x000000008FC00000 (2 MB)
+	0x0000000087C00000 => 0x000000008FE00000 (2 MB)
+	0x0000000087E00000 => 0x0000000090000000 (2 MB)
+	0x0000000088000000 => 0x0000000090200000 (2 MB)
+	0x0000000088200000 => 0x0000000090400000 (2 MB)
+	0x0000000088400000 => 0x0000000090600000 (2 MB)
+	0x0000000088600000 => 0x0000000090800000 (2 MB)
+	0x0000000088800000 => 0x0000000090A00000 (2 MB)
+	0x0000000088A00000 => 0x0000000090C00000 (2 MB)
+	0x0000000088C00000 => 0x0000000090E00000 (2 MB)
+	0x0000000088E00000 => 0x0000000091000000 (2 MB)
+	0x0000000089000000 => 0x0000000091200000 (2 MB)
+	0x0000000089200000 => 0x0000000091400000 (2 MB)
+	0x0000000089400000 => 0x0000000091600000 (2 MB)
+	0x0000000089600000 => 0x0000000091800000 (2 MB)
+	0x0000000089800000 => 0x0000000091A00000 (2 MB)
+	0x0000000089A00000 => 0x0000000091C00000 (2 MB)
+	0x0000000089C00000 => 0x0000000091E00000 (2 MB)
+	0x0000000089E00000 => 0x0000000092000000 (2 MB)
+	0x000000008A000000 => 0x0000000092200000 (2 MB)
+	0x000000008A200000 => 0x0000000092400000 (2 MB)
+	0x000000008A400000 => 0x0000000092600000 (2 MB)
+	0x000000008A600000 => 0x0000000092800000 (2 MB)
+	0x000000008A800000 => 0x0000000092A00000 (2 MB)
+	0x000000008AA00000 => 0x0000000092C00000 (2 MB)
+	0x000000008AC00000 => 0x0000000092E00000 (2 MB)
+	0x000000008AE00000 => 0x0000000093000000 (2 MB)
+	0x000000008B000000 => 0x0000000093200000 (2 MB)
+	0x000000008B200000 => 0x0000000093400000 (2 MB)
+	0x000000008B400000 => 0x0000000093600000 (2 MB)
+	0x000000008B600000 => 0x0000000093800000 (2 MB)
+	0x000000008B800000 => 0x0000000093A00000 (2 MB)
+	0x000000008BA00000 => 0x0000000093C00000 (2 MB)
+	0x000000008BC00000 => 0x0000000093E00000 (2 MB)
+	0x000000008BE00000 => 0x0000000094000000 (2 MB)
+	0x000000008C000000 => 0x0000000094200000 (2 MB)
+	0x000000008C200000 => 0x0000000094400000 (2 MB)
+	0x000000008C400000 => 0x0000000094600000 (2 MB)
+	0x000000008C600000 => 0x0000000094800000 (2 MB)
+	0x000000008C800000 => 0x0000000094A00000 (2 MB)
+	0x000000008CA00000 => 0x0000000094C00000 (2 MB)
+	0x000000008CC00000 => 0x0000000094E00000 (2 MB)
+	0x000000008CE00000 => 0x0000000095000000 (2 MB)
+	0x000000008D000000 => 0x0000000095200000 (2 MB)
+	0x000000008D200000 => 0x0000000095400000 (2 MB)
+	0x000000008D400000 => 0x0000000095600000 (2 MB)
+	0x000000008D600000 => 0x0000000095800000 (2 MB)
+	0x000000008D800000 => 0x0000000095A00000 (2 MB)
+	0x000000008DA00000 => 0x0000000095C00000 (2 MB)
+	0x000000008DC00000 => 0x0000000095E00000 (2 MB)
+	0x000000008DE00000 => 0x0000000096000000 (2 MB)
+	0x000000008E000000 => 0x0000000096200000 (2 MB)
+	0x000000008E200000 => 0x0000000096400000 (2 MB)
+	0x000000008E400000 => 0x0000000096600000 (2 MB)
+	0x000000008E600000 => 0x0000000096800000 (2 MB)
+	0x000000008E800000 => 0x0000000096A00000 (2 MB)
+	0x000000008EA00000 => 0x0000000096C00000 (2 MB)
+	0x000000008EC00000 => 0x0000000096E00000 (2 MB)
+	0x000000008EE00000 => 0x0000000097000000 (2 MB)
+	0x000000008F000000 => 0x0000000097200000 (2 MB)
+	0x000000008F200000 => 0x0000000097400000 (2 MB)
+	0x000000008F400000 => 0x0000000097600000 (2 MB)
+	0x000000008F600000 => 0x0000000097800000 (2 MB)
+	0x000000008F800000 => 0x0000000097A00000 (2 MB)
+	0x000000008FA00000 => 0x0000000097C00000 (2 MB)
+	0x000000008FC00000 => 0x0000000097E00000 (2 MB)
+	0x000000008FE00000 => 0x0000000098000000 (2 MB)
+
+Region node name             : shmem
+Region guest physical address: 0x0000000058000000
+Region alias physical address: 0x0000000058000000
+Region physical size         : 16 MB
+Region flags                 : 0x00004169
+Region align order           : 21
+Region map order             : 24
+Region maps count            : 1
+Region mappings              :
+	0x0000000058000000 => 0x0000000081200000 (16 MB)
+
+Region node name             : videomem
+Region guest physical address: 0x0000000050000000
+Region alias physical address: 0x0000000050000000
+Region physical size         : 16 MB
+Region flags                 : 0x00001169
+Region align order           : 21
+Region map order             : 24
+Region maps count            : 1
+Region mappings              :
+	0x0000000050000000 => 0x0000000085200000 (16 MB)
+
+Region node name             : virtio-rpmsg0
+Region emulator name         : virtio_mmio
+Region guest physical address: 0x0000000020003000
+Region alias physical address: 0x0000000020003000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000020003000 => 0x0000000020003000 (4 KB)
+
+Region node name             : virtio-blk0
+Region emulator name         : virtio_mmio
+Region guest physical address: 0x0000000020001000
+Region alias physical address: 0x0000000020001000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000020001000 => 0x0000000020001000 (4 KB)
+
+Region node name             : vminfo
+Region emulator name         : vminfo
+Region guest physical address: 0x0000000010001000
+Region alias physical address: 0x0000000010001000
+Region physical size         : 4 KB
+Region flags                 : 0x0000040a
+Region align order           : 0
+Region map order             : 12
+Region maps count            : 1
+Region mappings              :
+	0x0000000010001000 => 0x0000000010001000 (4 KB)
+
+XVisor# vserial list
+----------------------------------------
+ Name                                   
+----------------------------------------
+ guest0/uart0                           
+ guest0/virtio-con0                     
+----------------------------------------
+XVisor# vdisk list
+--------------------------------------------------------------------------------
+ Name                           Block Size        Attached Block Device         
+--------------------------------------------------------------------------------
+ guest0/virtio-blk0             512               ---                           
+--------------------------------------------------------------------------------
+XVisor# net switch list
+--------------------------------------------------------------------------------
+ Num#  Switch             Policy             Port List                          
+--------------------------------------------------------------------------------
+ 0     br0                bridge             -+                                 
+                                              +--- guest0/virtio-net0           
+--------------------------------------------------------------------------------
+XVisor# net port list
+--------------------------------------------------------------------------------
+ Num#  Port                Switch              Link HW-Address             MTU  
+--------------------------------------------------------------------------------
+ 0     guest0/virtio-net0  br0                 UP   F2:58:BF:5B:00:00      1514 
+--------------------------------------------------------------------------------
+XVisor# host cpu info
+CPU Type                 : generic
+CPU Present Count        : 2
+CPU Possible Count       : 2
+CPU Online Count         : 2
+CPU ISA String           : rv64imafdch_sstc
+CPU Hypervisor MMU Mode  : Sv57
+CPU Stage2 MMU Mode      : Sv57x4
+CPU Stage2 VMID Bits     : 14
+CPU Time Base            : 10000000 Hz
+
+CPU0 Hardware ID         : 0x0
+CPU0 Estimated Speed     : 2896.870 MHz
+
+CPU1 Hardware ID         : 0x1
+CPU1 Estimated Speed     : 3108.002 MHz
+
+XVisor# host cpu stats
+--------------------------------------------------------------------------------
+ CPU#           HWID     Speed (MHz)     Util. (%)     IRQs (%)     Active VCPUs
+--------------------------------------------------------------------------------
+    0            0x0        2896.870         100.0          0.9               3 
+    1            0x1        3108.002         100.0          0.6               2 
+--------------------------------------------------------------------------------
+XVisor# 

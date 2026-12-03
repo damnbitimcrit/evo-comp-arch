@@ -1,0 +1,91 @@
+Part A: epsilon multiplier k (eps = k sigma) per stage, uniform schedule, C7b over n elements
+     A        n    S   K delta/elem    k_cheb k_gauss  ratio sigma_rel max (cheb) samples to measure delta_elem
+ 1e-02        1    1   1    1.0e-02      10.0       3    3.3              1.0e-01                      3.0e+02
+ 1e-02        1    1   5    2.0e-03      22.4       4    5.6              4.5e-02                      1.5e+03
+ 1e-02        1   10   1    1.0e-03      31.6       4    7.9              3.2e-02                      3.0e+03
+ 1e-02        1   10   5    2.0e-04      70.7       4   17.7              1.4e-02                      1.5e+04
+ 1e-02       64    1   1    1.6e-04      80.0       4   20.0              1.3e-02                      1.9e+04
+ 1e-02       64    1   5    3.1e-05     178.9       5   35.8              5.6e-03                      9.6e+04
+ 1e-02       64   10   1    1.6e-05     253.0       5   50.6              4.0e-03                      1.9e+05
+ 1e-02       64   10   5    3.1e-06     565.7       5  113.1              1.8e-03                      9.6e+05
+ 1e-02     1024    1   1    9.8e-06     320.0       5   64.0              3.1e-03                      3.1e+05
+ 1e-02     1024    1   5    2.0e-06     715.5       5  143.1              1.4e-03                      1.5e+06
+ 1e-02     1024   10   1    9.8e-07    1011.9       5  202.4              9.9e-04                      3.1e+06
+ 1e-02     1024   10   5    2.0e-07    2262.7       6  377.1              4.4e-04                      1.5e+07
+ 1e-02  1000000    1   1    1.0e-08   10000.0       6 1666.7              1.0e-04                      3.0e+08
+ 1e-02  1000000    1   5    2.0e-09   22360.7       6 3726.8              4.5e-05                      1.5e+09
+ 1e-02  1000000   10   1    1.0e-09   31622.8       7 4517.5              3.2e-05                      3.0e+09
+ 1e-02  1000000   10   5    2.0e-10   70710.7       7 10101.5              1.4e-05                      1.5e+10
+ 1e-03        1    1   1    1.0e-03      31.6       4    7.9              3.2e-02                      3.0e+03
+ 1e-03        1    1   5    2.0e-04      70.7       4   17.7              1.4e-02                      1.5e+04
+ 1e-03        1   10   1    1.0e-04     100.0       4   25.0              1.0e-02                      3.0e+04
+ 1e-03        1   10   5    2.0e-05     223.6       5   44.7              4.5e-03                      1.5e+05
+ 1e-03       64    1   1    1.6e-05     253.0       5   50.6              4.0e-03                      1.9e+05
+ 1e-03       64    1   5    3.1e-06     565.7       5  113.1              1.8e-03                      9.6e+05
+ 1e-03       64   10   1    1.6e-06     800.0       5  160.0              1.3e-03                      1.9e+06
+ 1e-03       64   10   5    3.1e-07    1788.9       6  298.1              5.6e-04                      9.6e+06
+ 1e-03     1024    1   1    9.8e-07    1011.9       5  202.4              9.9e-04                      3.1e+06
+ 1e-03     1024    1   5    2.0e-07    2262.7       6  377.1              4.4e-04                      1.5e+07
+ 1e-03     1024   10   1    9.8e-08    3200.0       6  533.3              3.1e-04                      3.1e+07
+ 1e-03     1024   10   5    2.0e-08    7155.4       6 1192.6              1.4e-04                      1.5e+08
+ 1e-03  1000000    1   1    1.0e-09   31622.8       7 4517.5              3.2e-05                      3.0e+09
+ 1e-03  1000000    1   5    2.0e-10   70710.7       7 10101.5              1.4e-05                      1.5e+10
+ 1e-03  1000000   10   1    1.0e-10  100000.0       7 14285.7              1.0e-05                      3.0e+10
+ 1e-03  1000000   10   5    2.0e-11  223606.8       7 31943.8              4.5e-06                      1.5e+11
+ 1e-06        1    1   1    1.0e-06    1000.0       5  200.0              1.0e-03                      3.0e+06
+ 1e-06        1    1   5    2.0e-07    2236.1       6  372.7              4.5e-04                      1.5e+07
+ 1e-06        1   10   1    1.0e-07    3162.3       6  527.0              3.2e-04                      3.0e+07
+ 1e-06        1   10   5    2.0e-08    7071.1       6 1178.5              1.4e-04                      1.5e+08
+ 1e-06       64    1   1    1.6e-08    8000.0       6 1333.3              1.3e-04                      1.9e+08
+ 1e-06       64    1   5    3.1e-09   17888.5       6 2981.4              5.6e-05                      9.6e+08
+ 1e-06       64   10   1    1.6e-09   25298.2       7 3614.0              4.0e-05                      1.9e+09
+ 1e-06       64   10   5    3.1e-10   56568.5       7 8081.2              1.8e-05                      9.6e+09
+ 1e-06     1024    1   1    9.8e-10   32000.0       7 4571.4              3.1e-05                      3.1e+09
+ 1e-06     1024    1   5    2.0e-10   71554.2       7 10222.0              1.4e-05                      1.5e+10
+ 1e-06     1024   10   1    9.8e-11  101192.9       7 14456.1              9.9e-06                      3.1e+10
+ 1e-06     1024   10   5    2.0e-11  226274.2       7 32324.9              4.4e-06                      1.5e+11
+ 1e-06  1000000    1   1    1.0e-12 1000000.0       8 125000.0              1.0e-06                      3.0e+12
+ 1e-06  1000000    1   5    2.0e-13 2236068.0       8 279508.5              4.5e-07                      1.5e+13
+ 1e-06  1000000   10   1    1.0e-13 3162277.7       8 395284.7              3.2e-07                      3.0e+13
+ 1e-06  1000000   10   5    2.0e-14 7071067.8       8 883883.5              1.4e-07                      1.5e+14
+
+Part B: Monte Carlo pipeline (n = 16, orthogonal stages, sigma = 1e-3, K_max = 5, A = 1e-3, ledger charged at launch)
+  S=  1 route=cheb  p_fault=0.0 k=282.8 final eps rel=2.29e-01 (true sd rel 8.1e-04) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 0.0e+00
+  S=  1 route=cheb  p_fault=0.3 k=282.8 final eps rel=1.23e-01 (true sd rel 4.3e-04) commits=19952 aborts=48 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 0.0e+00
+  S=  1 route=gauss p_fault=0.0 k=5.0 final eps rel=2.22e-03 (true sd rel 4.4e-04) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 9.2e-06
+  S=  1 route=gauss p_fault=0.3 k=5.0 final eps rel=2.81e-03 (true sd rel 5.6e-04) commits=19958 aborts=42 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 9.2e-06
+  S=  3 route=cheb  p_fault=0.0 k=489.9 final eps rel=4.50e+00 (true sd rel 1.0e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 0.0e+00
+  S=  3 route=cheb  p_fault=0.3 k=489.9 final eps rel=2.92e+00 (true sd rel 6.5e-04) commits=19999 aborts=1 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002666666666666667 exact P(wrong|commit) <= 0.0e+00
+  S=  3 route=gauss p_fault=0.0 k=5.0 final eps rel=6.60e-02 (true sd rel 1.4e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 6.9e-316
+  S=  3 route=gauss p_fault=0.3 k=5.0 final eps rel=2.99e-02 (true sd rel 6.5e-04) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002666666666666667 exact P(wrong|commit) <= 6.9e-316
+  S= 10 route=cheb  p_fault=0.0 k=894.4 final eps rel=2.35e+04 (true sd rel 1.2e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 0.0e+00
+  S= 10 route=cheb  p_fault=0.3 k=894.4 final eps rel=3.04e+04 (true sd rel 1.6e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.00028 exact P(wrong|commit) <= 0.0e+00
+  S= 10 route=gauss p_fault=0.0 k=5.0 final eps rel=1.44e+02 (true sd rel 1.4e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.0002 exact P(wrong|commit) <= 0.0e+00
+  S= 10 route=gauss p_fault=0.3 k=5.0 final eps rel=2.58e+02 (true sd rel 2.5e-03) commits=20000 aborts=0 P(commit & wrong)=0.0000 (CP95 upper 1.5e-04) ledger at commit median=0.00028 exact P(wrong|commit) <= 0.0e+00
+
+Part C1: averaging r readings (sd 1 each)
+  r=     1 Minkowski (no licence)=1.0000 licensed RSS=1.0000 (cap measured) truth if independent=1.0000 truth if common-mode 0.1=1.0000 cost of no licence x1.0
+  r=     4 Minkowski (no licence)=1.0000 licensed RSS=0.5000 (cap measured) truth if independent=0.5000 truth if common-mode 0.1=0.5701 cost of no licence x2.0
+  r=    16 Minkowski (no licence)=1.0000 licensed RSS=0.2500 (cap measured) truth if independent=0.2500 truth if common-mode 0.1=0.3953 cost of no licence x4.0
+  r=   100 Minkowski (no licence)=1.0000 licensed RSS=0.1000 (cap measured) truth if independent=0.1000 truth if common-mode 0.1=0.3302 cost of no licence x10.0
+  r= 10000 Minkowski (no licence)=1.0000 licensed RSS=0.0100 (cap measured) truth if independent=0.0100 truth if common-mode 0.1=0.3164 cost of no licence x100.0
+Part C2: deep analog chain, orthogonal W, fresh noise sd 1 per layer (median over elements); 'Minkowski' = no independence used anywhere (derivation kept); 'all licences' = every independence the spec allows (within-value RSS, licensed cross-value and local RSS; capped modelled)
+  n= 16 layer=  1 true sd=1.00 Minkowski=1.000e+00 (x1.0e+00) all licences=1.000e+00 (x1.0e+00)
+  n= 16 layer=  2 true sd=1.41 Minkowski=4.281e+00 (x3.0e+00) all licences=1.414e+00 (x1.0e+00)
+  n= 16 layer=  3 true sd=1.73 Minkowski=1.490e+01 (x8.6e+00) all licences=4.739e+00 (x2.7e+00)
+  n= 16 layer=  5 true sd=2.24 Minkowski=1.624e+02 (x7.3e+01) all licences=5.008e+01 (x2.2e+01)
+  n= 16 layer= 10 true sd=3.16 Minkowski=5.627e+04 (x1.8e+04) all licences=1.731e+04 (x5.5e+03)
+  n= 16 layer= 20 true sd=4.47 Minkowski=8.147e+09 (x1.8e+09) all licences=2.506e+09 (x5.6e+08)
+  n= 64 layer=  1 true sd=1.00 Minkowski=1.000e+00 (x1.0e+00) all licences=1.000e+00 (x1.0e+00)
+  n= 64 layer=  2 true sd=1.41 Minkowski=7.405e+00 (x5.2e+00) all licences=1.414e+00 (x1.0e+00)
+  n= 64 layer=  3 true sd=1.73 Minkowski=4.822e+01 (x2.8e+01) all licences=9.069e+00 (x5.2e+00)
+  n= 64 layer=  5 true sd=2.24 Minkowski=2.006e+03 (x9.0e+02) all licences=3.763e+02 (x1.7e+02)
+  n= 64 layer= 10 true sd=3.16 Minkowski=2.175e+07 (x6.9e+06) all licences=4.079e+06 (x1.3e+06)
+  n= 64 layer= 20 true sd=4.47 Minkowski=2.543e+15 (x5.7e+14) all licences=4.770e+14 (x1.1e+14)
+Part C3: R-PROB-IND vs union bound
+  m=2 delta=0.01 union=2.000000e-02 independent=1.990000e-02 relative gain=5.00e-03
+  m=50 delta=2e-05 union=1.000000e-03 independent=9.995102e-04 relative gain=4.90e-04
+  m=1000 delta=1e-06 union=1.000000e-03 independent=9.995007e-04 relative gain=4.99e-04
+  m=20 delta=0.0025 union=5.000000e-02 independent=4.883012e-02 relative gain=2.34e-02
+Part C4: wp1 example 4 (100 readings of one bank, pairwise corr 1/10)
+   {"true_sd_exact": "sqrt(109/1000) = 0.330151", "as_one_value_corr_independent": {"sigma": 0.10000000000000046, "derivation_cap": null, "understates_truth_by": 3.3015148038438205}, "as_separate_values": "refused: noise-source sets overlap", "minkowski_default": 1.0000000000000084}

@@ -1,0 +1,12 @@
+{
+  "name": "linsolve-verifier-mutation",
+  "description": "Soundness, miss and false-alarm rates of the three linear-solve verifier methods on dev instances and 10 mutation classes.",
+  "module": "sq0h.experiments.linsolve_mutation",
+  "grid": {"n": [8, 32]},
+  "warmup": 0,
+  "reps": 3000,
+  "seed": 20261130,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 0
+}

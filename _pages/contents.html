@@ -1,0 +1,51 @@
+---
+layout: default
+title: All pages
+description: Every page of the sq0 documentation site, listed by repository folder, with each page's title and description.
+permalink: /contents.html
+---
+{%- comment -%}
+Lists every page of the site, by folder, so that each page can be reached by links
+(most folders have no README to link their files). Every folder on the way to a page
+gets an entry; the breadcrumbs of folders without a README link to it.
+{%- endcomment -%}
+{%- capture folders -%}{% include_cached folders.html %}{%- endcapture -%}
+{%- assign groups = site.html_pages | where_exp: "p", "p.url != '/404.html'" | where_exp: "p", "p.url != '/contents.html'" | group_by: "dir" -%}
+{%- assign folder_list = "" | split: "" -%}
+{%- assign total = 0 -%}
+{%- for group in groups -%}
+  {%- assign total = total | plus: group.size -%}
+  {%- assign segs = group.name | split: "/" | shift -%}
+  {%- assign prefix = "" -%}
+  {%- for seg in segs -%}
+    {%- assign prefix = prefix | append: seg | append: "/" -%}
+    {%- assign folder_list = folder_list | push: prefix -%}
+  {%- endfor -%}
+{%- endfor -%}
+{%- assign folder_list = folder_list | uniq | sort -%}
+
+<h1>All pages</h1>
+<p>The {{ total }} pages of this site, one for each Markdown document in the <a href="{{ site.github.repository_url }}">{{ site.github.repository_nwo }}</a> repository, listed by folder. A folder that has a README links to it. Source code, data and logs are not published here; the documents link them on GitHub.</p>
+{%- assign entries = "" | split: "" | push: "" | concat: folder_list -%}
+{%- for folder in entries -%}
+  {%- assign key = "/" | append: folder -%}
+  {%- assign group = groups | where: "name", key | first -%}
+  {%- assign depth = folder | split: "/" | size -%}
+  {%- capture folder_key -%}|{{ key }}|{%- endcapture %}
+<section class="contents-folder" id="{{ folder | default: "top" }}" style="--depth: {{ depth }}">
+  <h2>{% if folders contains folder_key %}<a href="{{ key | relative_url }}">{% endif %}{% if folder == "" %}{{ site.title }} (top level){% else %}{{ folder }}{% endif %}{% if folders contains folder_key %}</a>{% endif %}</h2>
+  {%- if group %}
+  <ul>
+    {%- assign items = group.items | sort: "path" -%}
+    {%- for p in items -%}
+      {%- assign item_meta = site.data.seo[p.path] -%}
+      {%- assign item_title = item_meta.title | default: p.title | default: p.name -%}
+      {%- assign item_description = item_meta.description | default: p.description %}
+    <li><a href="{{ p.url | relative_url }}">{{ item_title | escape_once }}</a> <code>{{ p.name }}</code>{% if item_description %}<br><span class="page-description">{{ item_description | escape_once }}</span>{% endif %}</li>
+    {%- endfor %}
+  </ul>
+  {%- else %}
+  <p class="page-description">Subfolders only.</p>
+  {%- endif %}
+</section>
+{%- endfor %}

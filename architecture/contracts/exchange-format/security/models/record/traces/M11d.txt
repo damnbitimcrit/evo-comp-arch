@@ -1,0 +1,62 @@
+# M11d: relay sends an END it did not receive
+# module RPLocal, scope None, mutant M11d
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/M11d.cfg RPLocal.tla
+Error: Invariant SG11b is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 2: <UpStop line 131, col 12 to line 132, col 113 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "stopped"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 3: <FwdEnd line 135, col 12 to line 138, col 110 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "stopped"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = 0
+

@@ -1,0 +1,614 @@
+[
+ {
+  "artifact": "wp1-proposals",
+  "check": "owner decision on wp1's report",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "wp1",
+    "path": [
+     "wp1 -authors-> wp1-reports",
+     "wp1-reports -supplies_input-> owner"
+    ]
+   }
+  ],
+  "evidence": "decision register on ws/wp1",
+  "id": "J1 owner adopts wp1 proposals (D10, D19, D21, D24)",
+  "judge": "owner",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "wp1"
+ },
+ {
+  "artifact": "formal-contracts",
+  "check": "owner decision on formal's report",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "formal",
+    "path": [
+     "formal -authors-> formal-reports",
+     "formal-reports -supplies_input-> owner"
+    ]
+   },
+   {
+    "from": "formal-contracts",
+    "path": [
+     "formal-contracts -reads-> ref-impl",
+     "ref-impl -authors-> ref-impl-reports",
+     "ref-impl-reports -supplies_input-> owner"
+    ]
+   }
+  ],
+  "evidence": "architecture/decisions/D25..D35 on ws/formal",
+  "id": "J2 owner decides formal's F-D items (D25-D35)",
+  "judge": "owner",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "formal"
+ },
+ {
+  "artifact": "ref-impl-code",
+  "check": "owner decision on ref-impl's note",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "ref-impl",
+    "path": [
+     "ref-impl -authors-> ref-impl-reports",
+     "ref-impl-reports -supplies_input-> owner"
+    ]
+   }
+  ],
+  "evidence": "D-ref-impl-01 on ws/ref-impl",
+  "id": "J3 owner adopts derived independence (D-ref-impl-01)",
+  "judge": "owner",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "ref-impl"
+ },
+ {
+  "artifact": "formal-contracts",
+  "check": "blind implementation; adversarial review",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "formal",
+    "path": [
+     "formal -supplies_input-> formal-subagents"
+    ]
+   },
+   {
+    "from": "formal-contracts",
+    "path": [
+     "formal-contracts -supplies_input-> formal-subagents"
+    ]
+   }
+  ],
+  "evidence": "formal.md; review triage",
+  "id": "J4 formal's blind implementations and reviews of eca.xf",
+  "judge": "formal-subagents",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "formal"
+ },
+ {
+  "artifact": "wp1-proposals",
+  "check": "re-run; review",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "wp1",
+    "path": [
+     "wp1 -supplies_input-> wp1-subagents"
+    ]
+   },
+   {
+    "from": "wp1-proposals",
+    "path": [
+     "wp1-proposals -supplies_input-> wp1-subagents"
+    ]
+   }
+  ],
+  "evidence": "wp1.md base rate entry",
+  "id": "J5 wp1's verifiers and reviewers of wp1 deliveries",
+  "judge": "wp1-subagents",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "wp1"
+ },
+ {
+  "artifact": "ref-impl-code",
+  "check": "conformance vectors as oracle",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [],
+  "evidence": "ref-impl.md: 'the tests compare against those'",
+  "id": "J6 ref-impl's tests against Formal's vectors",
+  "judge": "formal-contracts",
+  "per_class": {
+   "assumption": "common-cause",
+   "authorship": "common-cause",
+   "numeric-library": "common-cause",
+   "producer-algorithm": "not-modelled",
+   "shared-code": "not-modelled",
+   "shared-data": "not-modelled",
+   "specification": "common-cause",
+   "systematic-hardware": "not-modelled",
+   "toolchain": "common-cause",
+   "transient-hardware": "not-modelled"
+  },
+  "proposer": "ref-impl"
+ },
+ {
+  "artifact": "wp1-reports",
+  "check": "schema validator",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "wp1",
+    "path": [
+     "wp1 -records-> decision-register",
+     "decision-register -reads-> exp-framework",
+     "exp-framework -authors-> exp-verifiers"
+    ]
+   }
+  ],
+  "evidence": "exp-framework.md",
+  "id": "J7 exp-framework's validator on wp1's measurement records",
+  "judge": "exp-verifiers",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "wp1"
+ },
+ {
+  "artifact": "wp1-proposals",
+  "check": "TLC and Python model check",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "wp1",
+    "path": [
+     "wp1 -records-> decision-register",
+     "decision-register -reads-> formal"
+    ]
+   }
+  ],
+  "evidence": "architecture/spec/wp1-machines/authorization on ws/formal",
+  "id": "J8 Formal model-checks wp1's authorization monitor (AF)",
+  "judge": "formal",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "wp1"
+ },
+ {
+  "artifact": "audit",
+  "check": "primary-source check",
+  "common_causes": {
+   "assumption": [
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "lead",
+    "path": [
+     "lead -authors-> audit",
+     "audit -reads-> prior-art"
+    ]
+   },
+   {
+    "from": "audit",
+    "path": [
+     "audit -reads-> prior-art"
+    ]
+   }
+  ],
+  "evidence": "claims.md NEW-F13F14-01",
+  "id": "J9 prior-art adjudicates the lead's audit claims (F list, B10)",
+  "judge": "prior-art",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "lead"
+ },
+ {
+  "artifact": "ref-impl-code",
+  "check": "independent verifier (prompt role)",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "ref-impl",
+    "path": [
+     "ref-impl -authors-> ref-impl-code",
+     "ref-impl-code -derives-> exp-verifiers"
+    ]
+   },
+   {
+    "from": "ref-impl-code",
+    "path": [
+     "ref-impl-code -derives-> exp-verifiers"
+    ]
+   }
+  ],
+  "evidence": "workstreams/src/04-experimental-framework.md; 03-reference-implementation.md",
+  "id": "J10 exp-framework as ref-impl's independent verifier (designed role)",
+  "judge": "exp-verifiers",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "ref-impl"
+ },
+ {
+  "artifact": "formal-contracts",
+  "check": "model extension and reader review",
+  "common_causes": {
+   "assumption": [
+    "audit",
+    "common-prompt",
+    "design-doc",
+    "harness"
+   ],
+   "authorship": [
+    "model-family"
+   ],
+   "numeric-library": [
+    "env-image"
+   ],
+   "specification": [
+    "audit",
+    "common-prompt",
+    "decision-register",
+    "design-doc"
+   ],
+   "toolchain": [
+    "env-image",
+    "harness"
+   ]
+  },
+  "cycles": [
+   {
+    "from": "formal",
+    "path": [
+     "formal -authors-> formal-contracts",
+     "formal-contracts -derives-> re-models",
+     "re-models -reads-> recursive-evolution"
+    ]
+   },
+   {
+    "from": "formal-contracts",
+    "path": [
+     "formal-contracts -derives-> re-models",
+     "re-models -reads-> recursive-evolution"
+    ]
+   }
+  ],
+  "evidence": "authority-model.md; reader found M2 nearly tautological",
+  "id": "J11 recursive-evolution reviews Formal's lifecycle model",
+  "judge": "recursive-evolution",
+  "per_class": {
+   "assumption": "cycle",
+   "authorship": "cycle",
+   "numeric-library": "cycle",
+   "producer-algorithm": "cycle",
+   "shared-code": "cycle",
+   "shared-data": "cycle",
+   "specification": "cycle",
+   "systematic-hardware": "cycle",
+   "toolchain": "cycle",
+   "transient-hardware": "cycle"
+  },
+  "proposer": "formal"
+ }
+]

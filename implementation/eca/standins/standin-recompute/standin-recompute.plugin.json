@@ -1,0 +1,12 @@
+{
+ "manifest": "eca.plugin",
+ "version": "v0-prototype",
+ "kind": "verifier",
+ "descriptor": "descriptor.json",
+ "binding": {
+  "kind": "python",
+  "file": "verifier.py",
+  "class": "StandinRecomputeVerifier"
+ },
+ "config": {}
+}

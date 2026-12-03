@@ -1,0 +1,16 @@
+# taskset -c 3 env GOMAXPROCS=1 ./xf bench   (go version go1.24.7 linux/amd64, Intel(R) Xeon(R) Processor @ 2.30GHz)
+case    VALUE B      encode ns      decode ns   reps  batch
+S1           67            242            819    301     41
+S2           33            318            762    301     45
+S3          103            456            890    301     34
+V1         8063            993            730    301     20
+V2        16057           1776           2502    301     11
+V3         9057           2915           1769    301     10
+V4         8186            993            730    301     22
+M1      8000069         913757           1098     31      1
+M2      8008258         901522           2336     31      1
+M3     16000066        1762593        1527803     31      1
+M4      9000065        2993247         796708     31      1
+M5      8000105        5326385        4471630     31      1
+R0      8000000         794327         794327     31      1
+HELLO-only stream decode: 422 ns (41 bytes)

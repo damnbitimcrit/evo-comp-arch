@@ -1,0 +1,14 @@
+{
+ "manifest": "eca.plugin",
+ "version": "v0-prototype",
+ "kind": "engine",
+ "descriptor": "ternary.descriptor.json",
+ "binding": {
+  "kind": "python",
+  "file": "engine.py",
+  "class": "TernaryEngine"
+ },
+ "config": {
+  "instance": "ternary"
+ }
+}

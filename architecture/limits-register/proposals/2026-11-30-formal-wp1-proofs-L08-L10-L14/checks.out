@@ -1,0 +1,45 @@
+[ok  ] L08 restore leaves the outside unchanged in every trace  (3905 traces x 2 modes)
+[ok  ] L08 released effect survives abort  (111 traces)
+[ok  ] L08 sidestep HELD: abort leaves no trace outside
+[ok  ] L08 sidestep INTERNAL: restore undoes the target
+[ok  ] L08 sidestep COMPENSABLE restores the target  (6 traces)
+[ok  ] L08 compensation does not restore the observer (L15)
+[ok  ] L10 crash: no (program, recovery) achieves exactly-once  (9207 pairs, V=3, L<=4)
+[ok  ] L10 crash: the failure is always at the crash just before or just after the first command
+[ok  ] L10 crash: atomic act+record admits exactly-once  (22 solutions with L<=2)
+[ok  ] L10 crash: deduplicating receiver admits exactly-once  (3224 solutions)
+[ok  ] L10 crash: truthful status query admits exactly-once  (928 solutions)
+[ok  ] L10 crash: at-most-once (ONCE) achievable
+[ok  ] L10 crash: at-least-once (RESEND) achievable
+[ok  ] L10 loss R=1: no strategy achieves exactly-once with one possible loss (non-deduplicating device)  (2 strategies)
+[ok  ] L10 loss R=1: solvable with no loss
+[ok  ] L10 loss R=2: no strategy achieves exactly-once with one possible loss (non-deduplicating device)  (8 strategies)
+[ok  ] L10 loss R=2: solvable with no loss
+[ok  ] L10 loss R=2: solvable with a deduplicating device  (2 strategies)
+[ok  ] L10 loss R=3: no strategy achieves exactly-once with one possible loss (non-deduplicating device)  (128 strategies)
+[ok  ] L10 loss R=3: solvable with no loss
+[ok  ] L10 loss R=3: solvable with a deduplicating device  (64 strategies)
+[ok  ] L10 loss R=4: no strategy achieves exactly-once with one possible loss (non-deduplicating device)  (32768 strategies)
+[ok  ] L10 loss R=4: solvable with no loss
+[ok  ] L10 loss R=4: solvable with a deduplicating device  (22528 strategies)
+[ok  ] L14 2PC: no inconsistent global state  (23 reachable global states)
+[ok  ] L14 2PC violates Skeen condition (1)  ([('slave0', 'w'), ('slave1', 'w')])
+[ok  ] L14 2PC violates Skeen condition (2)  ([('slave0', 'w'), ('slave1', 'w')])
+[ok  ] L14 3PC: no inconsistent global state  (27 reachable global states)
+[ok  ] L14 3PC satisfies Skeen condition (1)  ([])
+[ok  ] L14 3PC satisfies Skeen condition (2)  ([])
+[ok  ] L14 sync crash-stop n=3 f=1: unsolvable by round 1
+[ok  ] L14 sync crash-stop n=3 f=1: solvable by round 2 (= f+1)
+[ok  ] L14 sync crash-stop n=4 f=2: unsolvable by round 2
+[ok  ] L14 sync crash-stop n=4 f=2: solvable by round 3 (= f+1)
+[ok  ] L14 sync crash-stop n=3 f=2: solvable by round 2 (f = n-1)
+[ok  ] L14 unbounded loss n=2: unsolvable by round 1
+[ok  ] L14 unbounded loss n=2: unsolvable by round 2
+[ok  ] L14 unbounded loss n=2: unsolvable by round 3
+[ok  ] L14 unbounded loss n=2: unsolvable by round 4
+[ok  ] L14 unbounded loss n=2: unsolvable by round 5
+[ok  ] L14 at most 1 loss n=2: unsolvable by round 1
+[ok  ] L14 at most 1 loss n=2: solvable by round 2
+[ok  ] L14 at most 2 losses n=2: solvable by round 3
+
+0 failed

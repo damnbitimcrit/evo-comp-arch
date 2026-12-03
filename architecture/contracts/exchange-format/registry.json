@@ -1,0 +1,621 @@
+{
+ "contract": "eca.xf",
+ "revision": "1.0.0-draft.2",
+ "wire_version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "type_flags": {
+  "bit0": "1 = safe-to-ignore, 0 = must-understand",
+  "bit1": "1 = copy-safe (only meaningful when bit0 = 1)"
+ },
+ "top_level": [
+  "HELLO",
+  "SELECT",
+  "VALUE",
+  "DEFS",
+  "ERROR"
+ ],
+ "record_types": [
+  {
+   "type": 4,
+   "id": 1,
+   "name": "HELLO",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "role:uvarint nonce:bytes16",
+   "children": [
+    "OFFER",
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE",
+    "OFFER"
+   ],
+   "required_groups": [
+    [
+     "OFFER"
+    ]
+   ]
+  },
+  {
+   "type": 8,
+   "id": 2,
+   "name": "SELECT",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "transcript:bytes32",
+   "children": [
+    "CHOICE",
+    "NOTE",
+    "AUTH"
+   ],
+   "repeatable": [
+    "CHOICE",
+    "NOTE"
+   ],
+   "required_groups": [
+    [
+     "CHOICE"
+    ]
+   ]
+  },
+  {
+   "type": 12,
+   "id": 3,
+   "name": "VALUE",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "",
+   "children": [
+    "REPR",
+    "REPR_REF",
+    "BOUND",
+    "PROV",
+    "PROV_REF",
+    "DATA",
+    "DIGEST",
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": [
+    [
+     "REPR",
+     "REPR_REF"
+    ],
+    [
+     "BOUND"
+    ],
+    [
+     "PROV",
+     "PROV_REF"
+    ],
+    [
+     "DATA"
+    ]
+   ]
+  },
+  {
+   "type": 16,
+   "id": 4,
+   "name": "DEFS",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "",
+   "children": [
+    "REPR",
+    "PROV",
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE",
+    "PROV",
+    "REPR"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 20,
+   "id": 5,
+   "name": "ERROR",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "code:uvarint detail:str",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 24,
+   "id": 6,
+   "name": "OFFER",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "contract:str min:uvarint n:uvarint (major:uvarint label:str){n}",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 28,
+   "id": 7,
+   "name": "CHOICE",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "contract:str major:uvarint label:str",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 32,
+   "id": 8,
+   "name": "REPR",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "etype:uvarint rank:uvarint dims:uvarint{rank}",
+   "children": [
+    "NOTE",
+    "AFFINE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 36,
+   "id": 9,
+   "name": "REPR_REF",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "index:uvarint",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 40,
+   "id": 10,
+   "name": "BOUND",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "kind:uvarint sense:uvarint derivation:uvarint [kind not in {exact,unknown}: norm:uvarint gran mtype:uvarint count:uvarint m:mtype{count} [kind in {prob.abs,prob.rel}: delta:f64 scope:uvarint] [kind = dist.moments: family:uvarint corr:uvarint s:mtype{count}]]",
+   "children": [
+    "NOTE",
+    "EVIDENCE"
+   ],
+   "repeatable": [
+    "EVIDENCE",
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 44,
+   "id": 11,
+   "name": "PROV",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "origin:uvarint producer:bytes16 op:str",
+   "children": [
+    "NOTE",
+    "INPUTS",
+    "SEED",
+    "VERIFIED"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 48,
+   "id": 12,
+   "name": "PROV_REF",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "index:uvarint",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 52,
+   "id": 13,
+   "name": "DATA",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "blob",
+   "layout": "blob",
+   "children": [],
+   "repeatable": [],
+   "required_groups": []
+  },
+  {
+   "type": 56,
+   "id": 14,
+   "name": "DIGEST",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "alg:uvarint digest:bytes32",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 63,
+   "id": 15,
+   "name": "NOTE",
+   "must_understand": false,
+   "copy_safe": true,
+   "versions": [
+    1
+   ],
+   "body": "blob",
+   "layout": "blob:utf8",
+   "children": [],
+   "repeatable": [],
+   "required_groups": []
+  },
+  {
+   "type": 64,
+   "id": 16,
+   "name": "AUTH",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "alg:uvarint tag:bytes32",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 68,
+   "id": 17,
+   "name": "AFFINE",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "stype:uvarint gran count:uvarint scales:stype{count}",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 72,
+   "id": 18,
+   "name": "INPUTS",
+   "must_understand": true,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "n:uvarint digests:bytes32{n}",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  },
+  {
+   "type": 77,
+   "id": 19,
+   "name": "EVIDENCE",
+   "must_understand": false,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "blob",
+   "layout": "blob:utf8",
+   "children": [],
+   "repeatable": [],
+   "required_groups": []
+  },
+  {
+   "type": 81,
+   "id": 20,
+   "name": "SEED",
+   "must_understand": false,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "blob",
+   "layout": "blob",
+   "children": [],
+   "repeatable": [],
+   "required_groups": []
+  },
+  {
+   "type": 85,
+   "id": 21,
+   "name": "VERIFIED",
+   "must_understand": false,
+   "copy_safe": false,
+   "versions": [
+    1
+   ],
+   "body": "struct",
+   "layout": "verifier:bytes16 verdict:uvarint",
+   "children": [
+    "NOTE"
+   ],
+   "repeatable": [
+    "NOTE"
+   ],
+   "required_groups": []
+  }
+ ],
+ "codes": {
+  "etype": {
+   "1": {
+    "name": "f64",
+    "size": 8,
+    "class": "float"
+   },
+   "2": {
+    "name": "f32",
+    "size": 4,
+    "class": "float"
+   },
+   "3": {
+    "name": "f16",
+    "size": 2,
+    "class": "float"
+   },
+   "4": {
+    "name": "bf16",
+    "size": 2,
+    "class": "float"
+   },
+   "5": {
+    "name": "i8",
+    "size": 1,
+    "class": "int"
+   },
+   "6": {
+    "name": "i16",
+    "size": 2,
+    "class": "int"
+   },
+   "7": {
+    "name": "i32",
+    "size": 4,
+    "class": "int"
+   },
+   "8": {
+    "name": "i64",
+    "size": 8,
+    "class": "int"
+   },
+   "9": {
+    "name": "u8",
+    "size": 1,
+    "class": "int"
+   },
+   "10": {
+    "name": "u16",
+    "size": 2,
+    "class": "int"
+   },
+   "11": {
+    "name": "u32",
+    "size": 4,
+    "class": "int"
+   },
+   "12": {
+    "name": "u64",
+    "size": 8,
+    "class": "int"
+   },
+   "13": {
+    "name": "trit5",
+    "size": null,
+    "class": "trit"
+   }
+  },
+  "mtype": {
+   "1": "f64",
+   "2": "f32",
+   "3": "f16",
+   "4": "e8"
+  },
+  "stype": {
+   "1": "f64",
+   "2": "f32",
+   "3": "f16"
+  },
+  "kind": {
+   "0": "exact",
+   "1": "abs",
+   "2": "rel",
+   "3": "prob.abs",
+   "4": "prob.rel",
+   "5": "dist.moments",
+   "6": "unknown"
+  },
+  "sense": {
+   "0": "forward",
+   "1": "backward"
+  },
+  "derivation": {
+   "0": "claimed",
+   "1": "modelled",
+   "2": "measured",
+   "3": "certified"
+  },
+  "norm": {
+   "0": "max",
+   "1": "l1",
+   "2": "l2"
+  },
+  "granularity": {
+   "0": "tensor",
+   "1": "element",
+   "2": "block"
+  },
+  "scope": {
+   "0": "joint",
+   "1": "each"
+  },
+  "family": {
+   "0": "any",
+   "1": "gaussian"
+  },
+  "corr": {
+   "0": "any",
+   "1": "independent"
+  },
+  "role": {
+   "0": "initiator",
+   "1": "responder",
+   "2": "file"
+  },
+  "origin": {
+   "0": "program-input",
+   "1": "engine-output",
+   "2": "verifier-output",
+   "3": "fallback-output",
+   "4": "conversion"
+  },
+  "verdict": {
+   "0": "pass",
+   "1": "fail"
+  },
+  "digest_alg": {
+   "1": "sha256"
+  },
+  "auth_alg": {
+   "1": "hmac-sha256"
+  },
+  "error": {
+   "1": "E_TRUNCATED",
+   "2": "E_NONCANONICAL_VARINT",
+   "3": "E_VARINT_OVERFLOW",
+   "4": "E_UNKNOWN_CRITICAL",
+   "5": "E_VERSION",
+   "6": "E_ORDER",
+   "7": "E_DUPLICATE",
+   "8": "E_MISSING",
+   "9": "E_UNEXPECTED",
+   "10": "E_LENGTH",
+   "11": "E_SHAPE",
+   "12": "E_DOMAIN",
+   "13": "E_REF",
+   "14": "E_DIGEST",
+   "15": "E_UTF8",
+   "16": "E_FIRST",
+   "17": "E_NO_COMMON",
+   "18": "E_DOWNGRADE",
+   "19": "E_LIMIT"
+  }
+ },
+ "limits": {
+  "rank": 32,
+  "block_rank": 32,
+  "elements": 281474976710656
+ },
+ "grease": {
+  "rule": "type ids 31 + 64k (k >= 0) are never assigned; sent only with flags 01 or 11"
+ }
+}

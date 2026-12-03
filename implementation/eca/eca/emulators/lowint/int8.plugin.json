@@ -1,0 +1,14 @@
+{
+ "manifest": "eca.plugin",
+ "version": "v0-prototype",
+ "kind": "engine",
+ "descriptor": "int8.descriptor.json",
+ "binding": {
+  "kind": "python",
+  "file": "engine.py",
+  "class": "LowIntEngine"
+ },
+ "config": {
+  "instance": "int8"
+ }
+}

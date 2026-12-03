@@ -1,0 +1,41 @@
+checks.py for 2026-11-30-formal-wp1-proofs-L15-L19-L40.md
+python 3.13.18
+PASS L15.1 no compensator restores a changed observer: 10368 scenarios x 28 compensators; observer changed in 3456
+PASS L15.1 with no interleaved writer, before-image restores exactly the unchanged-observer scenarios: 6912 of 10368
+PASS L15.1 way around: cascading abort of a tracked observer restores every scenario
+PASS L15.1 way around: hold (no observation before commit) restores every scenario
+PASS L15.1 recording observer: changed iff the effect changed the read value: 54 of 81 (effect, state) pairs change it
+PASS L15.2 |T|=2: restoring compensator exists iff K (full brute force over c): 60 of 60 (f, W) cases
+PASS L15.2 |T|=3: restoring compensator exists iff K (brute force over the read cells): 10206 of 10206; a compensator exists in 6318
+PASS L15.2(c) W = all maps on T (|T|=3): K iff f is the identity
+PASS L15.2(b) fixed inverse restores against {id, w} iff f is bijective and commutes with w: 6 bijective x 27 writers; 21 non-injective effects have no fixed inverse
+PASS L15.2(d) before-image compensation restores against {id, w} iff w = id (lost update otherwise)
+PASS L15.2 Sagas airline example: 'subtract one' restores the count against every +k; the stored count does not
+PASS L15.2 deposit (+1) then interest (x2) on Z_12: K fails, so no compensator exists; '-1' is wrong for every t: K fails at t0 = [11]
+PASS L19 model: under write/effect/restore/compensate, time and heat strictly increase, wear never falls, quota never returns; restore leaves outside and ledger untouched: 5460 traces of length 1-6
+PASS L19 model: with a provider refund, consumed quota returns (counterexample to 'never restored')
+PASS L19 model: with an annealing medium, wear returns (counterexample to 'never restored')
+PASS L19 model: no operation returns elapsed time or dissipated heat
+PASS L19 Landauer kT ln 2 at 300 K is about 3 zJ (doc D-4): 2.8710e-21 J
+     floor for erasing one 4 KiB page of full-entropy discarded state: 9.408e-17 J
+     floor for erasing 1 GiB of full-entropy discarded state: 2.466e-11 J
+     Q = 1e-09 J at 300 K: w = 2.414e+11, log10 P(-w)/P(+w) = -1.049e+11
+     Q = 1e-15 J at 300 K: w = 2.414e+05, log10 P(-w)/P(+w) = -1.049e+05
+     Q = 1e-20 J at 300 K: w = 2.414e+00, log10 P(-w)/P(+w) = -1.049e+00
+PASS L19 Crooks: reversing 1 nJ of dissipation at 300 K has relative probability below 10^-1e11: exponent -1.049e+11
+PASS L19 RFC 2697 bucket: the 8 tokens return after 8 updates (1.6 s at CIR = 5/s); the 1.6 s do not
+PASS L40 the independent, comonotone and countermonotone couplings have the given marginals: 784 marginal pairs on {-1,0,1}, masses in sixths
+PASS L40 comonotone attains max E[XY], countermonotone min, over every coupling on the grid: 3003 integer couplings enumerated
+PASS L40 Theorem 40.1: the rule for independent inputs is violated by a coupling with the same marginals iff both inputs are non-degenerate: 625 non-degenerate pairs
+PASS L40 Hoeffding-Frechet part 3: rho_max = 1 iff same type
+PASS L40 Theorem 40.2: for stddev records the worst case sum |c_i| sigma_i is attained (two-point laws)
+PASS L40 Cauchy-Schwarz Cov^2 <= Var Var on 4,000 random exact couplings (so the default rule is sound)
+PASS L40 prob records: R-PROB-IND is exact under independence and violated by disjoint failures with the same marginals: 190 (delta1, delta2) pairs in twentieths
+PASS L40 UN example 4 exact: sd of the mean 0.330 (independent rule 0.100, floor 0.316, default 1.0): 0.33015
+PASS L40 UN example 4 Monte Carlo (seed 4, 20,000 trials of 100 readings; mean known to be 0) agrees: 0.3291
+PASS L40 two inputs with rho = +1: Var(x+y) = 4 > 2 (rule unsafe), Var(x-y) = 0 < 2 (rule safe but loose)
+PASS L40 Prop 40.4: disjoint src under H gives independence (every pair of functions of disjoint sources): 6561 function pairs; with one shared source 4356 of them are dependent
+PASS L40 unlisted common cause: disjoint src, Var(e1+e2) = 6 > 4 = what the independent rule allows
+PASS L40 local noise source omitted from src: union of input sets says disjoint, Var(y1+y2) = 6 > 4; adding the engine's source to both sets makes them overlap
+PASS register blocks parse and satisfy schema.json's entry rules: ids ['L115', 'L119', 'L219', 'L140']
+33 of 33 expectations hold

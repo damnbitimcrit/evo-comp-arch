@@ -1,0 +1,30 @@
+{%- comment -%}
+Breadcrumbs from the site root to the page: each folder links to its README page if it
+has one, otherwise to its entry in the list of all pages. Uses folders and page_title
+from _layouts/default.html.
+{%- endcomment -%}
+{%- assign crumbs = page.url | split: "/" | shift -%}
+{%- assign url_end = page.url | slice: -1 -%}
+{%- assign source_ext = page.path | split: "." | last -%}
+      <header class="site-header">
+        <nav aria-label="Breadcrumb">
+          <ol class="breadcrumb">
+            <li><a href="{{ "/" | relative_url }}"{% if page.url == "/" %} aria-current="page"{% endif %}>{{ site.title }}</a></li>
+{%- assign folder = "" -%}
+{%- for crumb in crumbs -%}
+  {%- assign folder = folder | append: crumb | append: "/" -%}
+  {%- if forloop.last %}
+            <li aria-current="page">{% if url_end == "/" %}{{ crumb }}{% elsif source_ext == "md" %}{{ page.name }}{% else %}{{ page_title | escape_once }}{% endif %}</li>
+  {%- else -%}
+    {%- capture folder_key -%}|/{{ folder }}|{%- endcapture -%}
+    {%- if folders contains folder_key %}
+            <li><a href="{{ "/" | append: folder | relative_url }}">{{ crumb }}</a></li>
+    {%- else %}
+            <li><a href="{{ "/contents.html#" | append: folder | relative_url }}">{{ crumb }}</a></li>
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor %}
+          </ol>
+        </nav>
+        <a class="site-contents" href="{{ "/contents.html" | relative_url }}"{% if page.url == "/contents.html" %} aria-current="page"{% endif %}>All pages</a>
+      </header>

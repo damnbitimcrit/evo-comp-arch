@@ -1,0 +1,362 @@
+{
+ "W1": {
+  "variants": {
+   "default (tag 1)": 5.05,
+   "tag 0": 4.05,
+   "tag 2": 6.05,
+   "rules off": 13.05,
+   "back-refs off": 5.05,
+   "batch 64": 5.61,
+   "batch 8192": 5.02,
+   "back-refs only to records <= 1 KiB": 5.05,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 6.07
+  },
+  "breakdown": {
+   "HELLO": 0.007,
+   "CONTEXT": 0.007,
+   "framing (type, version, length)": 3.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 0.038
+  },
+  "compressed": {
+   "icx+zlib9": 1.78,
+   "icx+lzma": 1.39
+  },
+  "random_access_icx": {
+   "mean": 136.0,
+   "max": 136,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 79.0,
+   "max": 79
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 136.0,
+   "max": 136,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ },
+ "W2": {
+  "variants": {
+   "default (tag 1)": 10.01,
+   "tag 0": 9.01,
+   "tag 2": 11.01,
+   "rules off": 18.01,
+   "back-refs off": 44.67,
+   "batch 64": 10.57,
+   "batch 8192": 9.98,
+   "back-refs only to records <= 1 KiB": 10.01,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 33.77
+  },
+  "breakdown": {
+   "HELLO": 0.007,
+   "CONTEXT": 0.007,
+   "framing (type, version, length)": 3.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "lineage (inputs)": 4.957,
+   "SEAL": 0.038
+  },
+  "compressed": {
+   "icx+zlib9": 6.06,
+   "icx+lzma": 5.66
+  },
+  "random_access_icx": {
+   "mean": 171.5,
+   "max": 174,
+   "max back-ref distance": 9912
+  },
+  "random_access_defs": {
+   "mean": 504468.6,
+   "max": 1009271
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 171.5,
+   "max": 174,
+   "max back-ref distance": 9912
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ },
+ "W3": {
+  "variants": {
+   "default (tag 1)": 5.05,
+   "tag 0": 4.05,
+   "tag 2": 6.05,
+   "rules off": 5.05,
+   "back-refs off": 5.05,
+   "batch 64": 5.61,
+   "batch 8192": 5.02,
+   "back-refs only to records <= 1 KiB": 5.05,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 6.07
+  },
+  "breakdown": {
+   "HELLO": 0.007,
+   "CONTEXT": 0.007,
+   "framing (type, version, length)": 3.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 0.038
+  },
+  "compressed": {
+   "icx+zlib9": 1.65,
+   "icx+lzma": 1.29
+  },
+  "random_access_icx": {
+   "mean": 140.0,
+   "max": 140,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 87.0,
+   "max": 87
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 140.0,
+   "max": 140,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ },
+ "W4": {
+  "variants": {
+   "default (tag 1)": 6.76,
+   "tag 0": 5.76,
+   "tag 2": 7.76,
+   "rules off": 9.05,
+   "back-refs off": 6.76,
+   "batch 64": 7.57,
+   "batch 8192": 6.71,
+   "back-refs only to records <= 1 KiB": 6.76,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 7.84
+  },
+  "breakdown": {
+   "HELLO": 0.007,
+   "CONTEXT": 0.047,
+   "framing (type, version, length)": 3.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "table indices": 1.663,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 0.038,
+   "rule exceptions": 0.002
+  },
+  "compressed": {
+   "icx+zlib9": 3.36,
+   "icx+lzma": 2.92
+  },
+  "random_access_icx": {
+   "mean": 540.0,
+   "max": 540,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 457.3,
+   "max": 458
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 540.0,
+   "max": 540,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   16631,
+   16724
+  ]
+ },
+ "W5": {
+  "variants": {
+   "default (tag 1)": 6.18,
+   "tag 0": 5.18,
+   "tag 2": 7.18,
+   "rules off": 10.17,
+   "back-refs off": 6.18,
+   "batch 64": 6.75,
+   "batch 8192": 6.18,
+   "back-refs only to records <= 1 KiB": 6.18,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 7.18
+  },
+  "breakdown": {
+   "HELLO": 0.066,
+   "CONTEXT": 0.076,
+   "framing (type, version, length)": 4.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 0.038
+  },
+  "compressed": {
+   "icx+zlib9": 5.79,
+   "icx+lzma": 10.54
+  },
+  "random_access_icx": {
+   "mean": 142.0,
+   "max": 142,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 85.0,
+   "max": 85
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 142.0,
+   "max": 142,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ },
+ "W6": {
+  "variants": {
+   "default (tag 1)": 19.82,
+   "tag 0": 18.82,
+   "tag 2": 20.82,
+   "rules off": 1018.63,
+   "back-refs off": 19.8,
+   "batch 64": 20.28,
+   "batch 8192": 19.82,
+   "back-refs only to records <= 1 KiB": 19.82,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 20.82,
+   "declared model (0.02, 1e-4)": 18.79
+  },
+  "breakdown": {
+   "HELLO": 0.66,
+   "CONTEXT": 0.76,
+   "framing (type, version, length)": 4.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 11.0,
+   "rule exceptions": 1.03,
+   "SEAL": 0.37
+  },
+  "compressed": {
+   "icx+zlib9": 13.45,
+   "icx+lzma": 9.2
+  },
+  "random_access_icx": {
+   "mean": 142.0,
+   "max": 142,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 2472.0,
+   "max": 4848
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 142.0,
+   "max": 142,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ },
+ "W7": {
+  "variants": {
+   "default (tag 1)": 23.28,
+   "tag 0": 22.28,
+   "tag 2": 24.28,
+   "rules off": 23.28,
+   "back-refs off": 54.6,
+   "batch 64": 23.28,
+   "batch 8192": 23.28,
+   "back-refs only to records <= 1 KiB": 54.64,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 55.64
+  },
+  "breakdown": {
+   "HELLO": 1.32,
+   "CONTEXT": 3.22,
+   "framing (type, version, length)": 4.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "table indices": 0.02,
+   "lineage (inputs)": 3.98,
+   "per-value magnitudes": 8.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 0.74
+  },
+  "compressed": {
+   "icx+zlib9": 12.2,
+   "icx+lzma": -104.72
+  },
+  "random_access_icx": {
+   "mean": 8084.6,
+   "max": 8245,
+   "max back-ref distance": 1
+  },
+  "random_access_defs": {
+   "mean": 3533.0,
+   "max": 6914
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 227.0,
+   "max": 227,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   1,
+   2
+  ]
+ },
+ "W8": {
+  "variants": {
+   "default (tag 1)": 182.0,
+   "tag 0": 181.0,
+   "tag 2": 183.0,
+   "rules off": 182.0,
+   "back-refs off": 180.0,
+   "batch 64": 182.0,
+   "batch 8192": 182.0,
+   "back-refs only to records <= 1 KiB": 182.0,
+   "archival profile (tag 2, ref_max 1 KiB, reset every 4 batches)": 183.0
+  },
+  "breakdown": {
+   "HELLO": 66.0,
+   "CONTEXT": 71.0,
+   "framing (type, version, length)": 6.0,
+   "tag": 1.0,
+   "flags": 1.0,
+   "children (SEED, VERIFIED, ...)": 0.0,
+   "SEAL": 37.0
+  },
+  "compressed": {
+   "icx+zlib9": 256.0,
+   "icx+lzma": -56.0
+  },
+  "random_access_icx": {
+   "mean": 137.0,
+   "max": 137,
+   "max back-ref distance": 0
+  },
+  "random_access_defs": {
+   "mean": 87.0,
+   "max": 87
+  },
+  "random_access_icx_refmax1k": {
+   "mean": 137.0,
+   "max": 137,
+   "max back-ref distance": 0
+  },
+  "index_bytes_ctx_vs_prev": [
+   0,
+   0
+  ]
+ }
+}

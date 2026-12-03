@@ -1,0 +1,5 @@
+648 parameter sets (TwoRequests' ranges): MI1-MI3 violated in 0; a request commits after its wall-clock deadline in 44
+e.g. C = 5, B = (3, 4), CERT = 0: DL0 via admit1 -> step1 -> release1 -> step1 -> commit1 -> admit0 -> fallback0; commit times [5, 2], own spend S = [3, 2]
+original explore_multi with three requests, 2500 parameter sets (C 0..9, budgets 0..4, CERT 0..1): MI1-MI3, deadlock or cycle in 0
+misses with both requests admitted at t = 0 (both reserves held): 31 parameter sets
+e.g. C = 6, B = (3, 3), CERT = 0: DL0 via admit0 -> admit1 -> fallback1 -> fallback0; commit times [6, 3], own spend S = [3, 3]

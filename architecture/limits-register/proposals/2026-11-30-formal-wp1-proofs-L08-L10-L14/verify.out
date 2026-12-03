@@ -1,0 +1,33 @@
+[ok  ] V0 checks.py exits 0
+[ok  ] V0 checks.py output equals checks.out byte for byte
+[ok  ] V0 checks.py has 43 passing expectations  (43)
+[ok  ] V0 sha256(checks.py) matches the file's header  (aadbb2d898a662bd)
+[ok  ] V1 L10 crash (independent encoding): no exactly-once protocol  (364 programs x 16 recoveries, V=2, L<=5, recovery<=3)
+[ok  ] V2 L10 randomized: best worst-case success over the grid is 1/2  (at P(K=0), P(K=1) = (Fraction(1, 2), Fraction(1, 2)))
+[ok  ] V2 L10 randomized: the protocol 'issue once; recovery issues 0 or 1 command with probability 1/2 each' has worst-case failure exactly 1/2, so the bound is tight
+[ok  ] V3 L10 dedup, device acts then records, device may crash: some run acts twice  ([1, 2])
+[ok  ] V3 L10 dedup, device records then acts, device may crash: some run acts zero times  ([0, 1])
+[ok  ] V3 L10 dedup with act and record atomic at the device: exactly once in every run  ([1])
+[ok  ] V4 L10 F4: status query without fencing can act twice  ([1, 2])
+[ok  ] V4 L10 F4: query + fence + fresh id for the re-issue: exactly once  ([1])
+[ok  ] V4 L10 F4: query + fence re-issuing under the same id can act zero times  ([0, 1])
+[ok  ] V4 L10 F4: a fence purged before the last late copy can act twice  ([1, 2])
+[ok  ] V5 L14 n=2: one bound-oblivious protocol decides by round 1 with AC1, AC3, AC4 under every pattern of at most 0 losses  (4 runs)
+[ok  ] V5 L14 n=2: one bound-oblivious protocol decides by round 2 with AC1, AC3, AC4 under every pattern of at most 1 losses  (20 runs)
+[ok  ] V5 L14 n=2: one bound-oblivious protocol decides by round 3 with AC1, AC3, AC4 under every pattern of at most 2 losses  (88 runs)
+[ok  ] V5 L14 n=2: one bound-oblivious protocol decides by round 4 with AC1, AC3, AC4 under every pattern of at most 3 losses  (372 runs)
+[ok  ] V5 L14 n=2: one bound-oblivious protocol decides by round 5 with AC1, AC3, AC4 under every pattern of at most 4 losses  (1544 runs)
+[ok  ] V5 L14 n=3: one bound-oblivious protocol decides by round 1 with AC1, AC3, AC4 under every pattern of at most 0 losses  (8 runs)
+[ok  ] V5 L14 n=3: one bound-oblivious protocol decides by round 2 with AC1, AC3, AC4 under every pattern of at most 1 losses  (104 runs)
+[ok  ] V5 L14 n=3: one bound-oblivious protocol decides by round 3 with AC1, AC3, AC4 under every pattern of at most 2 losses  (1376 runs)
+[ok  ] V5 L14: in the all-lost run P* never decides, for n = 2, 3 and R = 1..50 (blocked in BHG's sense: it awaits the repair of the failure)
+[ok  ] V6 L14 2PC: no inconsistent global state
+[ok  ] V6 L14 2PC: Skeen conditions violated  (cond1 [('S0', 'w'), ('S1', 'w')], cond2 [('S0', 'w'), ('S1', 'w')])
+[ok  ] V6 L14 3PC: no inconsistent global state
+[ok  ] V6 L14 3PC: Skeen conditions satisfied  (cond1 [], cond2 [])
+[ok  ] V6 L14 3PC-noack: no inconsistent global state
+[ok  ] V6 L14 3PC-noack: Skeen conditions violated  (cond1 [('S0', 'w'), ('S1', 'w')], cond2 [('S0', 'w'), ('S1', 'w')])
+[ok  ] V7 D-5: a recall sent at c over 1000 km overtakes an effect in fibre (v = 2c/3) if issued within d(1/v - 1/c) of the release  (window = 1.6678 ms)
+[ok  ] V7 D-5: no overtaking window for an effect that travels at c
+
+0 failed

@@ -1,0 +1,5 @@
+{%- comment -%}
+The folders the site publishes as pages (those with a README.md), as "|/url/|/url/|".
+Included with include_cached: computed once per build, not once per page.
+{%- endcomment -%}
+|{%- for p in site.pages -%}{%- if p.name == "README.md" -%}{{ p.url }}|{%- endif -%}{%- endfor -%}

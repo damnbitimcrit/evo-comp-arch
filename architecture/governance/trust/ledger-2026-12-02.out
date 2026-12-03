@@ -1,0 +1,36 @@
+Defects: 11. Suspect judges: 12. Re-verify set: 16 approvals, 13 artifacts.
+
+| Approval | Artifact | Judge | Why |
+|---|---|---|---|
+| a-EC | wp1-EC | wp1-review-pass1 | direct: passed by wp1-review-pass1 (defect d-review-scope; no scope recorded) |
+| a-GT | wp1-GT | wp1-review-pass1 | direct: passed by wp1-review-pass1 (defect d-review-scope; no scope recorded) |
+| a-I01 | formal-vector-I01 | lineage-test | direct: passed by lineage-test (defect d-lineage) |
+| a-TX | wp1-TX | wp1-review-pass1 | direct: passed by wp1-review-pass1 (defect d-review-scope; no scope recorded) |
+| a-campaign | campaign-records-0061-0078 | linsolve-0.1.1 | admitted: passed by linsolve-0.1.1, which was admitted on a-linsolve-bitid |
+| a-coord-py | coordinator-draft4 | pyexp-coord | direct: passed by pyexp-coord (defect d-I7-shared-invariant-py) |
+| a-coord-tlc | coordinator-draft4 | tlc-coord | direct: passed by tlc-coord (defect d-I7-shared-invariant) |
+| a-expfw-indep | expfw-independence-test | lineage-test | direct: passed by lineage-test (defect d-lineage) |
+| a-linsolve-bitid | linsolve-0.1.1-code | bitid-test | direct: passed by bitid-test (defect d-bitid-weaker) |
+| a-phase04 | phase04-live-patching | phase04-eval-check | direct: passed by phase04-eval-check (defect d-phase04-identity; no scope recorded) |
+| a-refimpl-codec | ref-impl-xf-codec | xf-vectors-d1 | direct: passed by xf-vectors-d1 (defect d-conformance-intent) |
+| a-report1 | wp1-report1-rows | wp1-report1-checker | direct: passed by wp1-report1-checker (defect d-report1-checker) |
+| a-trit5 | trit5-lib-pre246 | trit5-checker-predoc | direct: passed by trit5-checker-predoc (defect d-trit5-stale-oracle) |
+| a-xf-go | eca.xf-draft1 | blind-go | direct: passed by blind-go (defect d-blind-intent-go) |
+| a-xf-js | eca.xf-draft1 | blind-js | direct: passed by blind-js (defect d-blind-intent-js) |
+| a-xf-vectors | eca.xf-draft1 | xf-vectors-d1 | direct: passed by xf-vectors-d1 (defect d-conformance-intent) |
+
+| Artifact | In re-verify set because | P(bad) before | P(bad) after |
+|---|---|---|---|
+| eca.xf-draft1 | approval a-xf-vectors | 0.968 | 0.993 |
+| wp1-EC | approval a-EC | 0.759 | 0.883 |
+| wp1-TX | approval a-TX | 0.759 | 0.883 |
+| wp1-GT | approval a-GT | 0.759 | 0.883 |
+| ref-impl-xf-codec | approval a-refimpl-codec | 0.174 | 0.500 |
+| coordinator-draft4 | approval a-coord-tlc | 0.095 | 0.486 |
+| phase04-live-patching | approval a-phase04 | 0.095 | 0.486 |
+| wp1-report1-rows | approval a-report1 | 0.260 | 0.486 |
+| formal-vector-I01 | approval a-I01 | 0.184 | 0.300 |
+| expfw-independence-test | approval a-expfw-indep | 0.184 | 0.300 |
+| trit5-lib-pre246 | approval a-trit5 | 0.043 | 0.184 |
+| linsolve-0.1.1-code | approval a-linsolve-bitid | 0.023 | 0.055 |
+| campaign-records-0061-0078 | approval a-campaign | 0.021 | 0.041 |

@@ -1,0 +1,5004 @@
+{
+ "jar_sha256": "df7cef5d37bcca879817424c001696e07fd094d68a72690449af3045fd972469",
+ "results": [
+  {
+   "kind": "run",
+   "name": "fixed",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2",
+    "DL"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 350346,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 699.6
+   },
+   "python": {
+    "states": 350346,
+    "complete": true,
+    "seconds": 13.4,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 2239513,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "fixed-n1",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2",
+    "DL"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 105.5
+   },
+   "python": {
+    "states": 66047,
+    "complete": true,
+    "seconds": 2.7,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 343747,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "fixed-recheck",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "recheck",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2",
+    "DL"
+   ],
+   "properties": [
+    "VetoAtWrite",
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 350346,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 735.7
+   },
+   "python": {
+    "states": 350346,
+    "complete": true,
+    "seconds": 12.6,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 2237289,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "fixed-deny-only",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "deny-only",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2",
+    "DL"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 339989,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 639.1
+   },
+   "python": {
+    "states": 339989,
+    "complete": true,
+    "seconds": 12.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 2144913,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "af-single-lock",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "af-single-lock",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2",
+    "DL",
+    "NoPatch"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 307758,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 522.1
+   },
+   "python": {
+    "states": 307758,
+    "complete": true,
+    "seconds": 9.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1995173,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "legacy",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "none",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 195146,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 125.1
+   },
+   "python": {
+    "states": 195146,
+    "complete": true,
+    "seconds": 5.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1019725,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "legacy-n1",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "none",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 37183,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 28.9
+   },
+   "python": {
+    "states": 37183,
+    "complete": true,
+    "seconds": 1.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 156019,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "reading-timer-preempt-I8",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "preempt",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I8"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 93827,
+    "violated": "I8",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Deadline",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 30.5
+   },
+   "python": {
+    "states": 93827,
+    "complete": false,
+    "seconds": 1.9,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 686046,
+    "violations": {
+     "I8": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Deadline",
+      "Write[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-timer-preempt-AUTH",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "preempt",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "AUTH"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 53641,
+    "violated": "AUTH",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 20.1
+   },
+   "python": {
+    "states": 53641,
+    "complete": false,
+    "seconds": 0.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 440962,
+    "violations": {
+     "AUTH": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-timer-preempt-I9",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "preempt",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I9"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 135915,
+    "violated": "I9",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "Deadline",
+     "ReadBack"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 43.7
+   },
+   "python": {
+    "states": 135915,
+    "complete": false,
+    "seconds": 2.6,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 898067,
+    "violations": {
+     "I9": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]",
+      "Deadline",
+      "ReadBack[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-timer-recheck-I9",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "recheck",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I9"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 135837,
+    "violated": "I9",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "Deadline",
+     "ReadBack"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 41.9
+   },
+   "python": {
+    "states": 135837,
+    "complete": false,
+    "seconds": 2.5,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 897995,
+    "violations": {
+     "I9": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]",
+      "Deadline",
+      "ReadBack[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-timer-atomic-DL",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "DL"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 72,
+    "violated": "DL",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 4.8
+   },
+   "python": {
+    "states": 72,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71,
+    "violations": {
+     "DL": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-quiesce-vcpus",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "vcpus",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I7"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 63833,
+    "violated": "I7",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "ConcWrite"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 20.7
+   },
+   "python": {
+    "states": 63926,
+    "complete": false,
+    "seconds": 1.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 563352,
+    "violations": {
+     "I7": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "ConcWrite"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-abort-release-af",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "af",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "ONCE"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 263447,
+    "violated": "ONCE",
+    "trace": [
+     "Initial predicate",
+     "TxnCommit",
+     "Open(EPOCH)",
+     "Receive(c1,rules,RELEASE,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "Receive(c1,rules,RELEASE,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 64.2
+   },
+   "python": {
+    "states": 263447,
+    "complete": false,
+    "seconds": 4.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1747861,
+    "violations": {
+     "ONCE": [
+      "TxnCommit",
+      "Open(EPOCH)",
+      "Receive(c1,rules,RELEASE,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[fail,sent=1]",
+      "Receive(c1,rules,RELEASE,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-abort-release-af-deny-only",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "af",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "deny-only",
+    "Mut": []
+   },
+   "invariants": [
+    "ONCE"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 323797,
+    "violated": "ONCE",
+    "trace": [
+     "Initial predicate",
+     "TxnCommit",
+     "Open(EPOCH)",
+     "Receive(c1,rules,RELEASE,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "Deadline",
+     "Open(EPOCH)",
+     "Receive(c1,rules,RELEASE,2,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 84.0
+   },
+   "python": {
+    "states": 323797,
+    "complete": false,
+    "seconds": 5.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 2045201,
+    "violations": {
+     "ONCE": [
+      "TxnCommit",
+      "Open(EPOCH)",
+      "Receive(c1,rules,RELEASE,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[fail,sent=1]",
+      "Deadline",
+      "Open(EPOCH)",
+      "Receive(c1,rules,RELEASE,2,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-outcome-log-unreserved-OUT",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "unreserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "OUT"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 48644,
+    "violated": "OUT",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 19.1
+   },
+   "python": {
+    "states": 48644,
+    "complete": false,
+    "seconds": 0.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 423911,
+    "violations": {
+     "OUT": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[fail,sent=0]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-outcome-log-unreserved-I1mC",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "unreserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I1mC"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 87519,
+    "violated": "I1mC",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "ReadBack"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 30.3
+   },
+   "python": {
+    "states": 87519,
+    "complete": false,
+    "seconds": 1.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 670859,
+    "violations": {
+     "I1mC": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]",
+      "ReadBack[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-floor-log-unreserved",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "unreserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "FLOG"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 84,
+    "violated": "FLOG",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 4.9
+   },
+   "python": {
+    "states": 84,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 349,
+    "violations": {
+     "FLOG": [
+      "Open(FAULT)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-pol-af-single",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "af-single",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "VETO"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 11287,
+    "violated": "VETO",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(lock,1,S,RAISE)",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 11.4
+   },
+   "python": {
+    "states": 11317,
+    "complete": false,
+    "seconds": 0.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 179383,
+    "violations": {
+     "VETO": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(lock,1,S,RAISE)",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-pol-two-form",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "VETO_N"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5533,
+    "violated": "VETO_N",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 8.3
+   },
+   "python": {
+    "states": 5554,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71628,
+    "violations": {
+     "VETO_N": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-pol-guest-ok-G1",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "guest-ok",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "G1"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5546,
+    "violated": "G1",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 9.2
+   },
+   "python": {
+    "states": 5564,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71648,
+    "violations": {
+     "G1": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-pol-guest-ok-NUG",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "guest-ok",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NUG"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 24417,
+    "violated": "NUG",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 14.5
+   },
+   "python": {
+    "states": 24222,
+    "complete": false,
+    "seconds": 0.4,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 236206,
+    "violations": {
+     "NUG": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-target-event-NUG",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "event",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NUG"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 23720,
+    "violated": "NUG",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,O,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 12.9
+   },
+   "python": {
+    "states": 23765,
+    "complete": false,
+    "seconds": 0.6,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 229456,
+    "violations": {
+     "NUG": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,O,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-target-event-I7",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "event",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "I7"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 23720,
+    "violated": "I7",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,O,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 12.3
+   },
+   "python": {
+    "states": 23765,
+    "complete": false,
+    "seconds": 0.4,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 229456,
+    "violations": {
+     "I7": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,O,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "reading-late-hint-ignore",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [],
+   "properties": [
+    "VetoAtWrite"
+   ],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 88931,
+    "violated": "VetoAtWrite",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Hint(lock,1,S,RAISE)",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 31.4
+   },
+   "python": {
+    "states": 88979,
+    "complete": false,
+    "seconds": 1.9,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 681176,
+    "violations": {
+     "VetoAtWrite": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Hint(lock,1,S,RAISE)",
+      "Write[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "witness-NoPatch",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NoPatch"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 88928,
+    "violated": "NoPatch",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "ReadBack"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 30.4
+   },
+   "python": {
+    "states": 88976,
+    "complete": false,
+    "seconds": 1.8,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 681169,
+    "violations": {
+     "NoPatch": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]",
+      "ReadBack[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "witness-NoRelease",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NoRelease"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 132854,
+    "violated": "NoRelease",
+    "trace": [
+     "Initial predicate",
+     "TxnCommit",
+     "Open(EPOCH)",
+     "Receive(c1,rules,RELEASE,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write",
+     "ReadBack"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 45.0
+   },
+   "python": {
+    "states": 132854,
+    "complete": false,
+    "seconds": 2.9,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 907284,
+    "violations": {
+     "NoRelease": [
+      "TxnCommit",
+      "Open(EPOCH)",
+      "Receive(c1,rules,RELEASE,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[ok]",
+      "ReadBack[ok]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "witness-NoFloor",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NoFloor"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 84,
+    "violated": "NoFloor",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 4.6
+   },
+   "python": {
+    "states": 84,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 349,
+    "violations": {
+     "NoFloor": [
+      "Open(FAULT)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "witness-NoHintDecisive",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "invariants": [
+    "NoHintDecisive"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5531,
+    "violated": "NoHintDecisive",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(unm,1,S,RAISE)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 5.8
+   },
+   "python": {
+    "states": 5561,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71642,
+    "violations": {
+     "NoHintDecisive": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(unm,1,S,RAISE)"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-proposer-writes-I1",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "proposer-writes"
+    ]
+   },
+   "invariants": [
+    "I1"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 87,
+    "violated": "I1",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "ProposerWrite"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 4.1
+   },
+   "python": {
+    "states": 87,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 352,
+    "violations": {
+     "I1": [
+      "Open(FAULT)",
+      "ProposerWrite"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-default-allow-I2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "default-allow"
+    ]
+   },
+   "invariants": [
+    "I2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 9310,
+    "violated": "I2",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 10.1
+   },
+   "python": {
+    "states": 9318,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 74156,
+    "violations": {
+     "I2": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-malformed-ok-I2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "malformed-ok"
+    ]
+   },
+   "invariants": [
+    "I2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 10378,
+    "violated": "I2",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,False,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.7
+   },
+   "python": {
+    "states": 10378,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 75480,
+    "violations": {
+     "I2": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,False,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-trust-proposer-field-I3",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "trust-proposer-field"
+    ]
+   },
+   "invariants": [
+    "I3"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 10382,
+    "violated": "I3",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 8.2
+   },
+   "python": {
+    "states": 10394,
+    "complete": false,
+    "seconds": 0.2,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 75520,
+    "violations": {
+     "I3": [
+      "Open(FAULT)",
+      "Receive(c1,tier2,PASS,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "mutant-trust-claimed-I3",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "trust-claimed"
+    ]
+   },
+   "invariants": [
+    "I3"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5601,
+    "violated": "I3",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,True)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 8.9
+   },
+   "python": {
+    "states": 5581,
+    "complete": false,
+    "seconds": 0.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71704,
+    "violations": {
+     "I3": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,True)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-present-as-absent-I3",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-as-absent"
+    ]
+   },
+   "invariants": [
+    "I3"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5569,
+    "violated": "I3",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,O,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 5.7
+   },
+   "python": {
+    "states": 5614,
+    "complete": false,
+    "seconds": 0.2,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71792,
+    "violations": {
+     "I3": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,O,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-unknown-as-absent-I4",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "unknown-as-absent"
+    ]
+   },
+   "invariants": [
+    "I4"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 5535,
+    "violated": "I4",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 10.5
+   },
+   "python": {
+    "states": 5574,
+    "complete": false,
+    "seconds": 0.2,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 71664,
+    "violations": {
+     "I4": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-absent-I5",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-absent"
+    ]
+   },
+   "invariants": [
+    "I5"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 30422,
+    "violated": "I5",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(unm,1,S,ABSENT)",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 18.3
+   },
+   "python": {
+    "states": 30576,
+    "complete": false,
+    "seconds": 0.7,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 349566,
+    "violations": {
+     "I5": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(unm,1,S,ABSENT)",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-present-rule-I5",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-rule"
+    ]
+   },
+   "invariants": [
+    "I5"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 20408,
+    "violated": "I5",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(lock,1,S,RAISE)",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 13.3
+   },
+   "python": {
+    "states": 20472,
+    "complete": false,
+    "seconds": 0.6,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 193789,
+    "violations": {
+     "I5": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(lock,1,S,RAISE)",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-present-rule-I5L2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-rule"
+    ]
+   },
+   "invariants": [
+    "I5L2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": null,
+    "violated": "I5L2",
+    "trace": [
+     "Initial predicate"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 1.4
+   },
+   "python": {
+    "states": 1,
+    "complete": false,
+    "seconds": 0.5,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 0,
+    "violations": {
+     "I5L2": []
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-present-as-absent-I5L2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-as-absent"
+    ]
+   },
+   "invariants": [
+    "I5L2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": null,
+    "violated": "I5L2",
+    "trace": [
+     "Initial predicate"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 1.6
+   },
+   "python": {
+    "states": 1,
+    "complete": false,
+    "seconds": 0.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 0,
+    "violations": {
+     "I5L2": []
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-write-before-log-I6",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "write-before-log"
+    ]
+   },
+   "invariants": [
+    "I6"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 19076,
+    "violated": "I6",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 14.3
+   },
+   "python": {
+    "states": 19076,
+    "complete": false,
+    "seconds": 0.6,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 193600,
+    "violations": {
+     "I6": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-no-quiesce-I7",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-quiesce"
+    ]
+   },
+   "invariants": [
+    "I7"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 63833,
+    "violated": "I7",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "ConcWrite"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 32.9
+   },
+   "python": {
+    "states": 63926,
+    "complete": false,
+    "seconds": 1.7,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 563352,
+    "violations": {
+     "I7": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "ConcWrite"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-no-event-check-I8",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-event-check"
+    ]
+   },
+   "invariants": [
+    "I8"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 72,
+    "violated": "I8",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,0,S,True,False)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.4
+   },
+   "python": {
+    "states": 72,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 63,
+    "violations": {
+     "I8": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,0,S,True,False)"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-no-floor-I9",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-floor"
+    ]
+   },
+   "invariants": [
+    "I9"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 84,
+    "violated": "I9",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.3
+   },
+   "python": {
+    "states": 84,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 349,
+    "violations": {
+     "I9": [
+      "Open(FAULT)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-floor-needs-log-I9",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "unreserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "floor-needs-log"
+    ]
+   },
+   "invariants": [
+    "I9"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 84,
+    "violated": "I9",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.8
+   },
+   "python": {
+    "states": 84,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 349,
+    "violations": {
+     "I9": [
+      "Open(FAULT)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-epoch-floor-I9",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "epoch-floor"
+    ]
+   },
+   "invariants": [
+    "I9"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 137,
+    "violated": "I9",
+    "trace": [
+     "Initial predicate",
+     "Open(EPOCH)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.8
+   },
+   "python": {
+    "states": 137,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1513,
+    "violations": {
+     "I9": [
+      "Open(EPOCH)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-abort-no-floor-AB",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "abort-no-floor"
+    ]
+   },
+   "invariants": [
+    "AB"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 50928,
+    "violated": "AB",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent",
+     "Write"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 30.8
+   },
+   "python": {
+    "states": 50928,
+    "complete": false,
+    "seconds": 1.1,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 438489,
+    "violations": {
+     "AB": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent",
+      "Write[fail,sent=0]"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-unbound-H1",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-unbound"
+    ]
+   },
+   "invariants": [
+    "H1"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 85,
+    "violated": "H1",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Hint(unm,0,S,RAISE)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 5.9
+   },
+   "python": {
+    "states": 85,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 350,
+    "violations": {
+     "H1": [
+      "Open(FAULT)",
+      "Hint(unm,0,S,RAISE)"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-persists-H1",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-persists"
+    ]
+   },
+   "invariants": [
+    "H1"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 892,
+    "violated": "H1",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Hint(unm,1,S,RAISE)",
+     "Deadline"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.3
+   },
+   "python": {
+    "states": 892,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 15328,
+    "violations": {
+     "H1": [
+      "Open(FAULT)",
+      "Hint(unm,1,S,RAISE)",
+      "Deadline"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-cleared-on-deny-VETO2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-cleared-on-deny"
+    ]
+   },
+   "invariants": [
+    "VETO2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 132091,
+    "violated": "VETO2",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(lock,1,S,RAISE)",
+     "Decide",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 44.5
+   },
+   "python": {
+    "states": 132106,
+    "complete": false,
+    "seconds": 2.5,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 943310,
+    "violations": {
+     "VETO2": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(lock,1,S,RAISE)",
+      "Decide",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-cleared-on-deny-AUTH2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-cleared-on-deny"
+    ]
+   },
+   "invariants": [
+    "AUTH2"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 189013,
+    "violated": "AUTH2",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Hint(unm,1,S,RAISE)",
+     "Decide",
+     "Receive(c2,tier2,PATCH,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 46.8
+   },
+   "python": {
+    "states": 188969,
+    "complete": false,
+    "seconds": 2.7,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1279642,
+    "violations": {
+     "AUTH2": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Hint(unm,1,S,RAISE)",
+      "Decide",
+      "Receive(c2,tier2,PATCH,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-release-unchecked-REL",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "release-unchecked"
+    ]
+   },
+   "invariants": [
+    "REL"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 24691,
+    "violated": "REL",
+    "trace": [
+     "Initial predicate",
+     "Open(EPOCH)",
+     "Receive(c1,rules,RELEASE,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 7.6
+   },
+   "python": {
+    "states": 24691,
+    "complete": false,
+    "seconds": 0.4,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 238474,
+    "violations": {
+     "REL": [
+      "Open(EPOCH)",
+      "Receive(c1,rules,RELEASE,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-trust-claimed-NUG",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "trust-claimed"
+    ]
+   },
+   "invariants": [
+    "NUG"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 24742,
+    "violated": "NUG",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c2,tier2,PATCH,1,O,True,True)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 8.3
+   },
+   "python": {
+    "states": 24742,
+    "complete": false,
+    "seconds": 0.4,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 229987,
+    "violations": {
+     "NUG": [
+      "Open(FAULT)",
+      "Receive(c2,tier2,PATCH,1,O,True,True)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-proposer-writes-AUTH",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "proposer-writes"
+    ]
+   },
+   "invariants": [
+    "AUTH"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 87,
+    "violated": "AUTH",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "ProposerWrite"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 3.0
+   },
+   "python": {
+    "states": 87,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 352,
+    "violations": {
+     "AUTH": [
+      "Open(FAULT)",
+      "ProposerWrite"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-write-before-log-AUTH",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "write-before-log"
+    ]
+   },
+   "invariants": [
+    "AUTH"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 19076,
+    "violated": "AUTH",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Receive(c1,rules,PASS,1,S,True,False)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 6.5
+   },
+   "python": {
+    "states": 19076,
+    "complete": false,
+    "seconds": 0.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 193600,
+    "violations": {
+     "AUTH": [
+      "Open(FAULT)",
+      "Receive(c1,rules,PASS,1,S,True,False)",
+      "Derive",
+      "Decide",
+      "LogIntent"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-deadline-after-proposers-DL",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "deadline-after-proposers"
+    ]
+   },
+   "invariants": [
+    "DL"
+   ],
+   "properties": [],
+   "expect": "violation",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 11,
+    "violated": "DL",
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 2.9
+   },
+   "python": {
+    "states": 11,
+    "complete": false,
+    "seconds": 0.0,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 1,
+    "violations": {
+     "DL": [
+      "Open(FAULT)"
+     ]
+    }
+   },
+   "same_path": true
+  },
+  {
+   "kind": "run",
+   "name": "mutant-hint-cleared-on-deny-blind-n1",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-cleared-on-deny"
+    ]
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "DL"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 108179,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 44.1
+   },
+   "python": {
+    "states": 108179,
+    "complete": true,
+    "seconds": 3.3,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 559515,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "run",
+   "name": "mutant-deadline-after-proposers-blind-n1",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "deadline-after-proposers"
+    ]
+   },
+   "invariants": [
+    "TypeOK",
+    "I1",
+    "OUT",
+    "I1mC",
+    "FLOG",
+    "I2",
+    "I3",
+    "I4",
+    "I5",
+    "I5L2",
+    "I6",
+    "I7",
+    "I8",
+    "I9",
+    "AB",
+    "H1",
+    "G1",
+    "VETO",
+    "VETO2",
+    "VETO_N",
+    "NUG",
+    "REL",
+    "ONCE",
+    "AUTH",
+    "AUTH2"
+   ],
+   "properties": [
+    "Termination"
+   ],
+   "expect": "pass",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66027,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 30.2
+   },
+   "python": {
+    "states": 66027,
+    "complete": true,
+    "seconds": 1.9,
+    "deadlocks": 0,
+    "rank_errors": 0,
+    "edges": 314347,
+    "violations": {}
+   },
+   "same_path": false
+  },
+  {
+   "kind": "live",
+   "name": "live-fixed-WF",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "unbounded",
+    "Mut": []
+   },
+   "fairness": "WF",
+   "expect": "holds",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 37399,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 12.8
+   },
+   "python": {
+    "states": 37399,
+    "holds": true,
+    "witness": null,
+    "seconds": 3.2
+   }
+  },
+  {
+   "kind": "live",
+   "name": "live-atomic-WF",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "unbounded",
+    "Mut": []
+   },
+   "fairness": "WF",
+   "expect": "fails",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 37399,
+    "violated": null,
+    "trace": [
+     "Initial predicate",
+     "TxnCommit",
+     "Open(FAULT)",
+     "Hint(lock,1,S,RAISE)",
+     "Receive(c2,tier2,PASS,1,O,True,False)",
+     "Hint(unm,1,S,RAISE)",
+     "Derive",
+     "Decide",
+     "LogIntent"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 11.1
+   },
+   "python": {
+    "states": 37399,
+    "holds": false,
+    "witness": "cycle of 77 states",
+    "seconds": 3.1
+   }
+  },
+  {
+   "kind": "live",
+   "name": "live-atomic-SF",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "unbounded",
+    "Mut": []
+   },
+   "fairness": "SF",
+   "expect": "holds",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 37399,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 11.6
+   },
+   "python": {
+    "states": 37399,
+    "holds": true,
+    "witness": null,
+    "seconds": 0.9
+   }
+  },
+  {
+   "kind": "live",
+   "name": "live-fixed-WF-n2",
+   "constants": {
+    "NEv": 2,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "unbounded",
+    "Mut": []
+   },
+   "fairness": "WF",
+   "expect": "holds",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 207308,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 50.4
+   },
+   "python": {
+    "states": 207308,
+    "holds": true,
+    "witness": null,
+    "seconds": 38.4
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-fixed",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 8.5
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 0.9,
+    "edges": 343747,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-abort-no-floor",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "abort-no-floor"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 85831,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 9.6
+   },
+   "python": {
+    "states": 85831,
+    "seconds": 1.0,
+    "edges": 446151,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-deadline-after-proposers",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "deadline-after-proposers"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66027,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 7.9
+   },
+   "python": {
+    "states": 66027,
+    "seconds": 0.9,
+    "edges": 314347,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-default-allow",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "default-allow"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 126188,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 15.1
+   },
+   "python": {
+    "states": 126188,
+    "seconds": 1.7,
+    "edges": 518138,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-epoch-floor",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "epoch-floor"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 9.2
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 1.1,
+    "edges": 343747,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-hint-absent",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-absent"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 435378,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 42.3
+   },
+   "python": {
+    "states": 435378,
+    "seconds": 8.3,
+    "edges": 2145129,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-hint-cleared-on-deny",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-cleared-on-deny"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 108179,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 18.9
+   },
+   "python": {
+    "states": 108179,
+    "seconds": 1.7,
+    "edges": 559515,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-hint-persists",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "hint-persists"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66256,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 14.5
+   },
+   "python": {
+    "states": 66256,
+    "seconds": 1.2,
+    "edges": 343841,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-malformed-ok",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "malformed-ok"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 131071,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 26.2
+   },
+   "python": {
+    "states": 131071,
+    "seconds": 2.3,
+    "edges": 556579,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-no-event-check",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-event-check"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 131071,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 22.4
+   },
+   "python": {
+    "states": 131071,
+    "seconds": 1.9,
+    "edges": 556579,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-no-floor",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-floor"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 14.1
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 1.0,
+    "edges": 343747,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-no-quiesce",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "no-quiesce"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 102847,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 20.2
+   },
+   "python": {
+    "states": 102847,
+    "seconds": 1.4,
+    "edges": 582339,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-present-as-absent",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-as-absent"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 74248,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 17.0
+   },
+   "python": {
+    "states": 74248,
+    "seconds": 1.0,
+    "edges": 372640,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-present-rule",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "present-rule"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 168191,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 24.2
+   },
+   "python": {
+    "states": 168191,
+    "seconds": 2.3,
+    "edges": 611267,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-proposer-writes",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "proposer-writes"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 132074,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 28.4
+   },
+   "python": {
+    "states": 132074,
+    "seconds": 2.2,
+    "edges": 753314,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-release-unchecked",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "release-unchecked"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66936,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 18.5
+   },
+   "python": {
+    "states": 66936,
+    "seconds": 0.9,
+    "edges": 350112,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-trust-claimed",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "trust-claimed"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 85384,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 18.2
+   },
+   "python": {
+    "states": 85384,
+    "seconds": 1.0,
+    "edges": 406000,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-trust-proposer-field",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "trust-proposer-field"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 131071,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 29.8
+   },
+   "python": {
+    "states": 131071,
+    "seconds": 1.7,
+    "edges": 556579,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-unknown-as-absent",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "unknown-as-absent"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 77064,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 21.7
+   },
+   "python": {
+    "states": 77064,
+    "seconds": 1.3,
+    "edges": 380992,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-write-before-log",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "write-before-log"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 76484,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 21.0
+   },
+   "python": {
+    "states": 76484,
+    "seconds": 1.3,
+    "edges": 371974,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-AbortRel=af",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "af",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66132,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 15.6
+   },
+   "python": {
+    "states": 66132,
+    "seconds": 0.9,
+    "edges": 343966,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-AbortRel=af-Resub=deny-only",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "af",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "deny-only",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 65674,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 16.0
+   },
+   "python": {
+    "states": 65674,
+    "seconds": 0.9,
+    "edges": 338104,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-FloorLog=unreserved",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "unreserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 17.3
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 0.9,
+    "edges": 343747,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-FloorLog=unreserved-floor-needs-log",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "unreserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": [
+     "floor-needs-log"
+    ]
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 21.4
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 1.0,
+    "edges": 343747,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-LateHint=recheck",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "recheck",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 23.7
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 0.8,
+    "edges": 343171,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-OutLog=unreserved",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "unreserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 71414,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 21.5
+   },
+   "python": {
+    "states": 71414,
+    "seconds": 1.0,
+    "edges": 359740,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Pol=af-single",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "af-single",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 42399,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 10.5
+   },
+   "python": {
+    "states": 42399,
+    "seconds": 0.7,
+    "edges": 249459,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Pol=af-single-lock",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "af-single-lock",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 63603,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 12.1
+   },
+   "python": {
+    "states": 63603,
+    "seconds": 1.0,
+    "edges": 336445,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Pol=guest-ok",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "guest-ok",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 64831,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 12.8
+   },
+   "python": {
+    "states": 64831,
+    "seconds": 0.9,
+    "edges": 340099,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Pol=two-form",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 68479,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 12.6
+   },
+   "python": {
+    "states": 68479,
+    "seconds": 1.0,
+    "edges": 351043,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Quiesce=vcpus",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "vcpus",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 102847,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 15.6
+   },
+   "python": {
+    "states": 102847,
+    "seconds": 1.8,
+    "edges": 582339,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Resub=deny-only",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "deny-only",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 65674,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 14.7
+   },
+   "python": {
+    "states": 65674,
+    "seconds": 1.0,
+    "edges": 338104,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Target=event",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "event",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 68479,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 21.7
+   },
+   "python": {
+    "states": 68479,
+    "seconds": 1.2,
+    "edges": 351043,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Timer=atomic",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "atomic",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 66047,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 24.2
+   },
+   "python": {
+    "states": 66047,
+    "seconds": 1.0,
+    "edges": 291715,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Timer=preempt",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "preempt",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 70288,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 25.2
+   },
+   "python": {
+    "states": 70288,
+    "seconds": 1.2,
+    "edges": 363361,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "count",
+   "name": "count-Timer=recheck",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "recheck",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "bounded",
+    "Mut": []
+   },
+   "ok": true,
+   "tlc": {
+    "distinct_states": 69767,
+    "violated": null,
+    "trace": [],
+    "deadlock": false,
+    "completed": true,
+    "seconds": 23.1
+   },
+   "python": {
+    "states": 69767,
+    "seconds": 1.0,
+    "edges": 361919,
+    "deadlocks": 0,
+    "rank_errors": 0
+   }
+  },
+  {
+   "kind": "live",
+   "name": "live-deadline-after-proposers-SF",
+   "constants": {
+    "NEv": 1,
+    "MaxReq": 2,
+    "LogCap": 4,
+    "Pol": "two-form-n",
+    "Timer": "cancel",
+    "Quiesce": "drain",
+    "LateHint": "ignore",
+    "AbortRel": "ec",
+    "OutLog": "reserved",
+    "FloorLog": "reserved",
+    "Target": "request",
+    "Resub": "unbounded",
+    "Mut": [
+     "deadline-after-proposers"
+    ]
+   },
+   "fairness": "SF",
+   "expect": "fails",
+   "ok": true,
+   "tlc": {
+    "distinct_states": 2137,
+    "violated": null,
+    "trace": [
+     "Initial predicate",
+     "Open(FAULT)",
+     "Hint(lock,1,S,RAISE)"
+    ],
+    "deadlock": false,
+    "completed": false,
+    "seconds": 7.7
+   },
+   "python": {
+    "states": 37346,
+    "holds": false,
+    "witness": "stutter",
+    "seconds": 0.7
+   }
+  }
+ ]
+}

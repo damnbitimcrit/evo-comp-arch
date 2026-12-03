@@ -1,0 +1,12 @@
+release=normal  : 181819 states; I1b, I6, I7, J hold; DL (S <= B) violated in 160 of 720 parameter sets (2883 states), 32 of them with A = 0 (no probabilistic candidate at all)
+    first: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+    first with A = 0: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+release=det-only: 143663 states; I1b, I6, I7, J hold; DL (S <= B) violated in 160 of 720 parameter sets (2116 states), 32 of them with A = 0 (no probabilistic candidate at all)
+    first: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+    first with A = 0: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+release=none    : 64122 states; I1b, I6, I7, J hold; DL (S <= B) violated in 160 of 720 parameter sets (1152 states), 32 of them with A = 0 (no probabilistic candidate at all)
+    first: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+    first with A = 0: {'B': 6, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 1}: (defective lineage) -> admit -> engine(c=1,claim=0,corrupt) -> check:accept -> fallback(seed=0)  S = 8 > B = 6, committed UNMET
+release=normal  , DDEF = 0 only: DL violated in 64 of 360 parameter sets; e.g. {'B': 6, 'costs': (1,), 'cv': 1, 'A': 1, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,prob1,FAILS) -> check:accept -> fallback(seed=0)
+release=det-only, DDEF = 0 only: DL violated in 64 of 360 parameter sets; e.g. {'B': 6, 'costs': (1,), 'cv': 1, 'A': 1, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,prob1,FAILS) -> check:accept -> fallback(seed=0)
+release=none    , DDEF = 0 only: DL violated in 64 of 360 parameter sets; e.g. {'B': 6, 'costs': (1,), 'cv': 1, 'A': 1, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,prob1,FAILS) -> check:accept -> fallback(seed=0)

@@ -1,0 +1,50 @@
+# L-stbrk: limit L-S10: reader whose policy admits broken SS2 is fooled
+# module RPStored, scope stbrk, mutant none
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/L-stbrk.cfg RPStored.tla
+Error: Invariant SG10au is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ written = {}
+/\ rkeys = {}
+/\ net = {}
+/\ ev = {}
+/\ seen = [R1 |-> [ids |-> {}, hi |-> <<>>], R2 |-> [ids |-> {}, hi |-> <<>>]]
+
+State 2: <Read("R1") line 105, col 3 to line 132, col 38 of module RPStored>
+/\ written = {}
+/\ rkeys = {}
+/\ net = {}
+/\ ev = { [ rd |-> "R1",
+    c |->
+        [ w |-> "W",
+          aud |-> {"R1"},
+          ssid |-> "x4",
+          ep |-> 1,
+          s |-> "SS2",
+          no |-> 2,
+          purp |-> "stored" ],
+    n |-> 0,
+    ty |-> "Read",
+    i |-> 1,
+    m |-> "f",
+    rs |-> <<>>,
+    dup |-> FALSE,
+    phi |-> 0 ],
+  [ rd |-> "R1",
+    c |->
+        [ w |-> "W",
+          aud |-> {"R1"},
+          ssid |-> "x4",
+          ep |-> 1,
+          s |-> "SS2",
+          no |-> 2,
+          purp |-> "stored" ],
+    n |-> 1,
+    ty |-> "ReadSeq",
+    i |-> 0,
+    m |-> "-",
+    rs |-> <<"f">>,
+    dup |-> FALSE,
+    phi |-> 0 ] }
+/\ seen = [R1 |-> [ids |-> {}, hi |-> <<>>], R2 |-> [ids |-> {}, hi |-> <<>>]]
+

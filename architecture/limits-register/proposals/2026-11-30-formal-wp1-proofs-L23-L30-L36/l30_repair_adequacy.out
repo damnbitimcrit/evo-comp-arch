@@ -1,0 +1,18 @@
+== Parts A and B: fault-context indistinguishability; the reduction ==
+  machines enumerated: 2841560 (1 to 4 instructions); halting 153052, certified non-halting 2688508, uncertified 0 (step bound 400)
+PASS A1 all compiled guests share one fault context: distinct fault contexts: 1
+PASS A2 adequacy takes both values on that one fault context
+PASS A3 both fault-context rules (accept / reject) misjudge some guest
+PASS B1 safety reduction: SKIP adequate for G_M iff M does not halt, and liveness reduction: adequate iff M halts: violations 0 over 2841560 certified machines
+PASS B2 every enumerated machine certified (no unknowns)
+  longest halting time by size: 1 instr: 0 steps, 2 instr: 1 steps, 3 instr: 3 steps, 4 instr: 5 steps
+== Part C: bounded checks ==
+PASS C1 for every horizon h in 0..64 a guest passes the h-step check with an inadequate repair (violation at step h+1)
+PASS C2 a horizon of 4 steps misses the slowest 4-instruction machine's violation: machines missed: 132
+== Part D: finite-state guests (registers modulo m) ==
+PASS D1 m=2: exact decision equals the check with horizon N = L*m^2 on all 17778 programs: latest first violation observed: step 3 (N = 12 for 3 instructions)
+PASS D1 m=3: exact decision equals the check with horizon N = L*m^2 on all 17778 programs: latest first violation observed: step 3 (N = 27 for 3 instructions)
+== Part D2: the horizon a finite-state check needs grows with the state space ==
+  m=2: first violation at step 15 of N=28; m=3: first violation at step 32 of N=63; m=4: first violation at step 55 of N=112; m=5: first violation at step 84 of N=175; m=6: first violation at step 119 of N=252; m=7: first violation at step 160 of N=343; m=8: first violation at step 207 of N=448
+PASS D2 the odometer guests violate within N steps; a check with horizon t-1 misses the violation, horizons t and N see it
+== ALL PASS ==

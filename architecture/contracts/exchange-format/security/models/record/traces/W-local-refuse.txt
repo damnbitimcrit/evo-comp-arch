@@ -1,0 +1,152 @@
+# W-local-refuse: both refusal kinds reachable
+# module RPLocal, scope None, mutant none
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/W-local-refuse.cfg RPLocal.tla
+Error: Invariant W_Refuse is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 2: <PreAuth line 67, col 12 to line 68, col 108 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<[x |-> "p1", ty |-> "PreAuth"]>>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 3: <Accept line 69, col 12 to line 70, col 109 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<[x |-> "p1", ty |-> "PreAuth"], [x |-> "-", ty |-> "Accept"]>>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 4: <Deliver line 73, col 3 to line 80, col 91 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<"x1">>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = << [x |-> "p1", ty |-> "PreAuth"],
+   [x |-> "-", ty |-> "Accept"],
+   [x |-> "x1", ty |-> "Deliver"] >>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {"x1"}
+/\ dnend = -1
+
+State 5: <Deliver line 73, col 3 to line 80, col 91 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<"x1", "x2">>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = << [x |-> "p1", ty |-> "PreAuth"],
+   [x |-> "-", ty |-> "Accept"],
+   [x |-> "x1", ty |-> "Deliver"],
+   [x |-> "x2", ty |-> "Deliver"] >>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {"x1"}
+/\ dnend = -1
+
+State 6: <Deliver line 73, col 3 to line 80, col 91 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<"x1", "x2", "y1">>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = << [x |-> "p1", ty |-> "PreAuth"],
+   [x |-> "-", ty |-> "Accept"],
+   [x |-> "x1", ty |-> "Deliver"],
+   [x |-> "x2", ty |-> "Deliver"],
+   [x |-> "y1", ty |-> "Deliver"] >>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {"x1"}
+/\ dnend = -1
+
+State 7: <Deliver line 73, col 3 to line 80, col 91 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<"x1", "x2", "y1", "w2">>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = << [x |-> "p1", ty |-> "PreAuth"],
+   [x |-> "-", ty |-> "Accept"],
+   [x |-> "x1", ty |-> "Deliver"],
+   [x |-> "x2", ty |-> "Deliver"],
+   [x |-> "y1", ty |-> "Deliver"],
+   [x |-> "w2", ty |-> "Deliver"] >>
+/\ pre = {"p1"}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {"x1", "w2"}
+/\ dnend = -1
+

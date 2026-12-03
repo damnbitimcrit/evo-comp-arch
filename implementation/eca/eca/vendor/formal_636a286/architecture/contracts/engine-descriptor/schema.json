@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sq0.invalid/architecture/contracts/engine-descriptor/schema.json",
+  "title": "eca.engine 1.0.0-draft.1: engine descriptor",
+  "description": "Structural schema. Unknown members outside 'advisory' are must-understand (SPEC.md sec 1); readers report E_UNKNOWN_CRITICAL before applying this schema.",
+  "$defs": {
+    "version": {"type": "object", "properties": {"major": {"type": "integer", "minimum": 0}, "label": {"type": "string", "pattern": "^(|draft\\.[1-9][0-9]*)$"}}, "required": ["major", "label"], "additionalProperties": false},
+    "hex16": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "etype": {"enum": ["f64", "f32", "f16", "bf16", "i8", "i16", "i32", "i64", "u8", "u16", "u32", "u64", "trit5"]},
+    "provenanced": {
+      "properties": {"provenance": {"enum": ["claimed", "measured"]}, "evidence": {"type": "array", "items": {"type": "string", "pattern": "^M-[a-z0-9-]+-[0-9]{4,}$"}}},
+      "required": ["provenance"],
+      "if": {"properties": {"provenance": {"const": "measured"}}},
+      "then": {"required": ["evidence"], "properties": {"evidence": {"minItems": 1}}}
+    },
+    "poly": {"type": "object", "properties": {"terms": {"type": "array", "items": {"type": "object", "properties": {
+      "coef": {"type": "number", "minimum": 0}, "pow": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+      "required": ["coef", "pow"], "additionalProperties": false}}}, "required": ["terms"], "additionalProperties": false},
+    "cost_model": {"allOf": [{"$ref": "#/$defs/provenanced"}, {"type": "object", "properties": {
+      "time_ns": {"$ref": "#/$defs/poly"}, "energy_j": {"$ref": "#/$defs/poly"}, "memory_bytes": {"$ref": "#/$defs/poly"},
+      "kind": {"enum": ["upper", "expected"]}, "provenance": true, "evidence": true}, "required": ["kind"], "additionalProperties": false}]},
+    "error_model": {"allOf": [{"$ref": "#/$defs/provenanced"}, {"type": "object", "properties": {
+      "family": {"enum": ["ieee-rn", "bounded", "gaussian-noise", "empirical", "unknown"]},
+      "params": {"type": "object", "additionalProperties": {"type": ["number", "string"]}},
+      "provenance": true, "evidence": true}, "required": ["family"], "additionalProperties": false}]},
+    "port": {"type": "object", "properties": {"name": {"type": "string"}, "reprs": {"type": "array", "items": {"$ref": "#/$defs/etype"}, "minItems": 1, "uniqueItems": true},
+      "max_dims": {"type": "array", "items": {"type": "integer", "minimum": 0}}}, "required": ["name", "reprs"], "additionalProperties": false},
+    "operation": {"type": "object", "properties": {
+      "op": {"type": "string", "pattern": "^(arith\\.add|arith\\.mul|linalg\\.matvec|linalg\\.matmul|linalg\\.solve|convert|x-[a-z0-9-]+\\.[a-z0-9.-]+)$"},
+      "inputs": {"type": "array", "items": {"$ref": "#/$defs/port"}}, "outputs": {"type": "array", "items": {"$ref": "#/$defs/port"}, "minItems": 1},
+      "preconditions": {"type": "array", "items": {"enum": ["square", "nonsingular", "spd"]}, "uniqueItems": true},
+      "error_model": {"$ref": "#/$defs/error_model"}, "cost_model": {"$ref": "#/$defs/cost_model"},
+      "replay": {"enum": ["none", "log-required", "seed+version", "seed"]},
+      "verification_hooks": {"type": "array", "items": {"enum": ["factorization-export", "deterministic-reexecution", "self-check", "attestation"]}, "uniqueItems": true}},
+      "required": ["op", "inputs", "outputs", "error_model", "cost_model", "replay"], "additionalProperties": false}
+  },
+  "type": "object",
+  "properties": {
+    "contract": {"const": "eca.engine"},
+    "version": {"$ref": "#/$defs/version"},
+    "id": {"$ref": "#/$defs/hex16"},
+    "name": {"type": "string"},
+    "implementation": {"type": "object", "properties": {"lineage": {"type": "string", "minLength": 1}, "version": {"type": "string"}, "source": {"type": "string"}}, "required": ["lineage", "version"], "additionalProperties": false},
+    "substrate": {"type": "string"},
+    "emulates": {"$ref": "#/$defs/hex16"},
+    "trust_domain": {"type": "string"},
+    "contracts": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/version"}, "minItems": 1}},
+    "operations": {"type": "array", "items": {"$ref": "#/$defs/operation"}, "minItems": 1},
+    "advisory": {"type": "object"}
+  },
+  "required": ["contract", "version", "id", "name", "implementation", "trust_domain", "contracts", "operations"],
+  "additionalProperties": false
+}

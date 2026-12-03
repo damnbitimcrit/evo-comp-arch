@@ -1,0 +1,12 @@
+{
+  "name": "linsolve-verifier-mutation-dot2",
+  "description": "The mutation campaign of linsolve-mutation.json, for the three dot2-residual methods (x-sq0h.*-dot2): soundness, miss and false-alarm rates on dev instances and 10 mutation classes.",
+  "module": "sq0h.experiments.linsolve_mutation",
+  "grid": {"n": [8, 32], "family": ["dot2"]},
+  "warmup": 0,
+  "reps": 3000,
+  "seed": 20261130,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 0
+}

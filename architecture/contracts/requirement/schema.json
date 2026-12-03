@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sq0.invalid/architecture/contracts/requirement/schema.json",
+  "title": "eca.req 1.0.0-draft.1: requirement and outcome documents",
+  "description": "Structural schema. Semantics, defaults and the satisfaction predicate are in SPEC.md. Unknown members outside 'advisory' are must-understand: a reader reports E_UNKNOWN_CRITICAL before applying this schema (SPEC.md sec 1).",
+  "oneOf": [{"$ref": "#/$defs/requirement"}, {"$ref": "#/$defs/outcome"}],
+  "$defs": {
+    "version": {
+      "type": "object",
+      "properties": {
+        "major": {"type": "integer", "minimum": 0},
+        "label": {"type": "string", "pattern": "^(|draft\\.[1-9][0-9]*)$"}
+      },
+      "required": ["major", "label"],
+      "additionalProperties": false
+    },
+    "derivation": {"enum": ["claimed", "modelled", "measured", "certified"]},
+    "kind": {"enum": ["exact", "abs", "rel", "prob.abs", "prob.rel", "dist.moments", "unknown"]},
+    "gran": {
+      "oneOf": [
+        {"enum": ["tensor", "element"]},
+        {"type": "object", "properties": {"block": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1}},
+         "required": ["block"], "additionalProperties": false}
+      ]
+    },
+    "accuracy": {
+      "oneOf": [
+        {"const": "any"},
+        {
+          "type": "object",
+          "properties": {
+            "mode": {"enum": ["abs", "rel"]},
+            "sense": {"enum": ["forward", "backward"]},
+            "norm": {"enum": ["max", "l1", "l2"]},
+            "gran": {"$ref": "#/$defs/gran"},
+            "eps": {"type": "number", "minimum": 0}
+          },
+          "required": ["mode", "eps"],
+          "additionalProperties": false,
+          "if": {"properties": {"sense": {"const": "backward"}}, "required": ["sense"]},
+          "then": {"properties": {"mode": {"const": "abs"}, "gran": {"const": "tensor"}}}
+        }
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "properties": {
+        "contract": {"const": "eca.req"},
+        "version": {"$ref": "#/$defs/version"},
+        "accuracy": {"$ref": "#/$defs/accuracy"},
+        "reliability": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "min_precision": {"type": "object", "properties": {"bits": {"type": "integer", "minimum": 1}}, "required": ["bits"], "additionalProperties": false},
+        "deadline": {"type": "object", "properties": {"ns": {"type": "integer", "minimum": 1}, "kind": {"enum": ["hard", "soft"]}}, "required": ["ns"], "additionalProperties": false},
+        "energy": {"type": "object", "properties": {"joules": {"type": "number", "exclusiveMinimum": 0}}, "required": ["joules"], "additionalProperties": false},
+        "determinism": {"enum": ["none", "replayable", "run-to-run", "portable"]},
+        "integrity": {"type": "object", "properties": {
+          "level": {"enum": ["none", "lineage", "verified", "redundant"]},
+          "independent": {"type": "boolean"},
+          "k": {"type": "integer", "minimum": 2}}, "required": ["level"], "additionalProperties": false},
+        "confidentiality": {"type": "object", "properties": {"domains": {"type": "array", "items": {"type": "string"}, "uniqueItems": true}}, "required": ["domains"], "additionalProperties": false},
+        "memory": {"type": "object", "properties": {"peak_bytes": {"type": "integer", "minimum": 1}}, "required": ["peak_bytes"], "additionalProperties": false},
+        "acceptable_uncertainty": {"type": "object", "properties": {
+          "min_derivation": {"$ref": "#/$defs/derivation"},
+          "resource_min_derivation": {"$ref": "#/$defs/derivation"},
+          "kinds": {"type": "array", "items": {"$ref": "#/$defs/kind"}, "uniqueItems": true}}, "additionalProperties": false},
+        "on_unmet": {"enum": ["reject", "best_effort_with_bounds"]},
+        "admission": {"oneOf": [
+          {"type": "object", "properties": {"guarantee": {"const": "reserved"}}, "required": ["guarantee"], "additionalProperties": false},
+          {"type": "object", "properties": {"guarantee": {"const": "statistical"}, "p": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}}, "required": ["guarantee", "p"], "additionalProperties": false}]},
+        "min_versions": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "advisory": {"type": "object"}
+      },
+      "required": ["contract", "version", "accuracy", "on_unmet"],
+      "additionalProperties": false
+    },
+    "hi": {
+      "type": "object",
+      "properties": {"hi": {"type": "number", "minimum": 0}, "derivation": {"$ref": "#/$defs/derivation"}},
+      "required": ["hi", "derivation"]
+    },
+    "outcome": {
+      "type": "object",
+      "properties": {
+        "contract": {"const": "eca.req.outcome"},
+        "version": {"$ref": "#/$defs/version"},
+        "status": {"enum": ["met", "unmet", "rejected"]},
+        "unmet": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+        "result": {"type": "object"},
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "delta_fault": {"allOf": [{"$ref": "#/$defs/hi"}, {"properties": {"hi": {"maximum": 1}, "derivation": true}, "additionalProperties": false}]},
+            "elapsed_ns": {"allOf": [{"$ref": "#/$defs/hi"}, {"properties": {"hi": true, "derivation": true}, "additionalProperties": false}]},
+            "energy_j": {"allOf": [{"$ref": "#/$defs/hi"}, {"properties": {"hi": true, "derivation": true, "accounting": {"type": "string"}}, "required": ["accounting"], "additionalProperties": false}]},
+            "peak_bytes": {"allOf": [{"$ref": "#/$defs/hi"}, {"properties": {"hi": true, "derivation": true}, "additionalProperties": false}]},
+            "determinism": {"type": "object", "properties": {"level": {"enum": ["none", "replayable", "run-to-run", "portable"]}, "derivation": {"$ref": "#/$defs/derivation"}}, "required": ["level", "derivation"], "additionalProperties": false},
+            "integrity": {"type": "object", "properties": {"level": {"enum": ["none", "lineage", "verified", "redundant"]}, "independent": {"type": "boolean"}, "k": {"type": "integer", "minimum": 1}}, "required": ["level"], "additionalProperties": false},
+            "domains_used": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+            "versions_used": {"type": "object", "additionalProperties": {"type": "array", "items": {"$ref": "#/$defs/version"}, "minItems": 1}},
+            "guarantee": {"type": "object", "properties": {"kind": {"enum": ["reserved", "statistical"]}, "p": {"type": "number"}}, "required": ["kind"], "additionalProperties": false}
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": ["contract", "version", "status", "unmet", "evidence"],
+      "additionalProperties": false
+    }
+  }
+}

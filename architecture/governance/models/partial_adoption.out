@@ -1,0 +1,80 @@
+TLC jar sha256 71c10e61d3ffe3b55549a9915142f5e2da106449d83119ee5418524ac719aae7
+Vendored encodings (ws/formal @ 09f4922):
+8920807921768a1c83c34ddaab4f177c4af3668a8124ec278e84a4e203092a15  explore_lifecycle.py
+ca67e83749f3a4d20c4fd02cbac764d069e0b44a309f7f0d13a40b8cc5e5300e  Lifecycle.tla
+
+64 subsets checked in 264.2 s
+
+| Adopted parts | States (Python) | States (TLC) | Invariants that fail | Encodings agree | Expressible (of 4) |
+|---|---|---|---|---|---|
+| - | 121 | 121 | none | True | 0 |
+| R | 151 | 505 | M5a, M6 | True | 1 |
+| U | 121 | 121 | none | True | 0 |
+| D | 121 | 121 | none | True | 0 |
+| S | 121 | 121 | none | True | 0 |
+| F | 142 | 142 | none | True | 1 |
+| V | 253 | 253 | none | True | 1 |
+| RU | 127 | 457 | none | True | 1 |
+| RD | 151 | 505 | M5a, M6 | True | 1 |
+| RS | 145 | 493 | M5a, M6 | True | 1 |
+| RF | 172 | 544 | M5a, M6 | True | 2 |
+| RV | 565 | 1537 | M5a, M6 | True | 3 |
+| UD | 121 | 121 | none | True | 0 |
+| US | 121 | 121 | none | True | 0 |
+| UF | 142 | 142 | none | True | 1 |
+| UV | 253 | 253 | none | True | 1 |
+| DS | 121 | 121 | none | True | 0 |
+| DF | 142 | 142 | none | True | 1 |
+| DV | 253 | 253 | none | True | 1 |
+| SF | 142 | 142 | none | True | 1 |
+| SV | 253 | 253 | none | True | 1 |
+| FV | 280 | 280 | none | True | 2 |
+| RUD | 127 | 457 | none | True | 1 |
+| RUS | 127 | 457 | none | True | 1 |
+| RUF | 148 | 496 | none | True | 2 |
+| RUV | 469 | 1345 | none | True | 3 |
+| RDS | 145 | 493 | M5a, M6 | True | 1 |
+| RDF | 172 | 544 | M5a, M6 | True | 2 |
+| RDV | 565 | 1537 | M5a, M6 | True | 3 |
+| RSF | 166 | 532 | M5a, M6 | True | 2 |
+| RSV | 541 | 1489 | M5a, M6 | True | 3 |
+| RFV | 604 | 1600 | M5a, M6 | True | 4 |
+| UDS | 121 | 121 | none | True | 0 |
+| UDF | 142 | 142 | none | True | 1 |
+| UDV | 253 | 253 | none | True | 1 |
+| USF | 142 | 142 | none | True | 1 |
+| USV | 253 | 253 | none | True | 1 |
+| UFV | 280 | 280 | none | True | 2 |
+| DSF | 142 | 142 | none | True | 1 |
+| DSV | 253 | 253 | none | True | 1 |
+| DFV | 280 | 280 | none | True | 2 |
+| SFV | 280 | 280 | none | True | 2 |
+| RUDS | 127 | 457 | none | True | 1 |
+| RUDF | 148 | 496 | none | True | 2 |
+| RUDV | 469 | 1345 | none | True | 3 |
+| RUSF | 148 | 496 | none | True | 2 |
+| RUSV | 469 | 1345 | none | True | 3 |
+| RUFV | 508 | 1408 | none | True | 4 |
+| RDSF | 166 | 532 | M5a, M6 | True | 2 |
+| RDSV | 541 | 1489 | M5a, M6 | True | 3 |
+| RDFV | 604 | 1600 | M5a, M6 | True | 4 |
+| RSFV | 580 | 1552 | M5a, M6 | True | 4 |
+| UDSF | 142 | 142 | none | True | 1 |
+| UDSV | 253 | 253 | none | True | 1 |
+| UDFV | 280 | 280 | none | True | 2 |
+| USFV | 280 | 280 | none | True | 2 |
+| DSFV | 280 | 280 | none | True | 2 |
+| RUDSF | 148 | 496 | none | True | 2 |
+| RUDSV | 469 | 1345 | none | True | 3 |
+| RUDFV | 508 | 1408 | none | True | 4 |
+| RUSFV | 508 | 1408 | none | True | 4 |
+| RDSFV | 580 | 1552 | M5a, M6 | True | 4 |
+| UDSFV | 280 | 280 | none | True | 2 |
+| RUDSFV | 508 | 1408 | none | True | 4 |
+
+Subsets that break an invariant: 16 of 64. Subsets that keep every invariant and express all four situations: 4 of 64.
+main today (baseline + R): fails ['M5a', 'M6']; shortest traces:
+  M5a: verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)
+  M6: verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)
+Full bundle: fails nothing; expressible 4/4.
+exit 0

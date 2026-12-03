@@ -1,0 +1,70 @@
+{
+ "about": "Real approvals in the Square 0 sessions and the judge defects later found in them, as of 2026-12-02. Branch commits: ws/formal 09f4922, ws/wp1 289ffce, ws/ref-impl 19915b4, ws/exp-framework 59bee8c, lead/step0 ea390d4. Priors (prior_bad) are illustrative, set from wp1's base rate (14 of 15 reviews found at least one defect in the artifact), and miss rates are Beta priors, not measurements. The set computations do not use them.",
+ "judges": [
+  {"id": "xf-vectors-d1", "miss": {"a": 1, "b": 4}},
+  {"id": "blind-go", "miss": {"a": 1, "b": 4}},
+  {"id": "blind-js", "miss": {"a": 1, "b": 4}},
+  {"id": "xf-adversarial-review", "miss": {"a": 1, "b": 4}},
+  {"id": "tlc-coord", "miss": {"a": 1, "b": 9}},
+  {"id": "pyexp-coord", "miss": {"a": 1, "b": 9}},
+  {"id": "trit5-checker-predoc", "miss": {"a": 1, "b": 9}},
+  {"id": "phase04-eval-check", "miss": {"a": 1, "b": 9}},
+  {"id": "lineage-test", "miss": {"a": 1, "b": 1}},
+  {"id": "wp1-review-pass1", "miss": {"a": 1, "b": 2}},
+  {"id": "wp1-report1-checker", "miss": {"a": 1, "b": 2}},
+  {"id": "linsolve-0.1.0", "miss": {"a": 1, "b": 20}},
+  {"id": "linsolve-0.1.1", "as_artifact": "linsolve-0.1.1-code", "admitted_by": ["a-linsolve-bitid"], "miss": {"a": 1, "b": 20}},
+  {"id": "bitid-test", "miss": {"a": 1, "b": 4}}
+ ],
+ "artifacts": [
+  {"id": "eca.xf-draft1", "prior_bad": 0.9},
+  {"id": "ref-impl-xf-codec", "prior_bad": 0.5, "derived_from": ["eca.xf-draft1"]},
+  {"id": "coordinator-draft4", "prior_bad": 0.5},
+  {"id": "trit5-lib-pre246", "prior_bad": 0.3},
+  {"id": "phase04-live-patching", "prior_bad": 0.5},
+  {"id": "formal-vector-I01", "prior_bad": 0.3},
+  {"id": "expfw-independence-test", "prior_bad": 0.3, "derived_from": ["formal-vector-I01"]},
+  {"id": "wp1-EC", "prior_bad": 0.9},
+  {"id": "wp1-TX", "prior_bad": 0.9},
+  {"id": "wp1-GT", "prior_bad": 0.9},
+  {"id": "wp1-report1-rows", "prior_bad": 0.5},
+  {"id": "linsolve-0.1.1-code", "prior_bad": 0.1},
+  {"id": "campaign-records-0061-0078", "prior_bad": 0.3}
+ ],
+ "approvals": [
+  {"id": "a-xf-vectors", "artifact": "eca.xf-draft1", "judge": "xf-vectors-d1", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "formal.md: two blind implementations passed all 78 eca.xf draft.1 vectors"},
+  {"id": "a-xf-go", "artifact": "eca.xf-draft1", "judge": "blind-go", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "formal.md"},
+  {"id": "a-xf-js", "artifact": "eca.xf-draft1", "judge": "blind-js", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "formal.md"},
+  {"id": "a-xf-review", "artifact": "eca.xf-draft1", "judge": "xf-adversarial-review", "date": "2026-11-30", "scope": ["specification", "assumption"], "outcome": "fail", "evidence": "review triage: 89 defects including blocker RS-1"},
+  {"id": "a-refimpl-codec", "artifact": "ref-impl-xf-codec", "judge": "xf-vectors-d1", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "ref-impl reader: codec passes formal's conformance vectors (unverified WIP)"},
+  {"id": "a-coord-tlc", "artifact": "coordinator-draft4", "judge": "tlc-coord", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "coordinator-protocol.md:123 'both checkers explored 1,457,983 states without error'"},
+  {"id": "a-coord-py", "artifact": "coordinator-draft4", "judge": "pyexp-coord", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "same"},
+  {"id": "a-trit5", "artifact": "trit5-lib-pre246", "judge": "trit5-checker-predoc", "date": "2026-11-30", "scope": ["specification"], "outcome": "pass", "evidence": "wp1.md: 10,982,969 of 10,982,969 checks, M-wp1-0024..0030"},
+  {"id": "a-phase04", "artifact": "phase04-live-patching", "judge": "phase04-eval-check", "date": "2026-11-29", "scope": [], "outcome": "pass", "evidence": "audit A3/A4 (details of an unresolved upstream issue are kept in the project's private repository)"},
+  {"id": "a-I01", "artifact": "formal-vector-I01", "judge": "lineage-test", "date": "2026-11-30", "scope": ["authorship"], "outcome": "pass", "evidence": "eca.verifier SPEC.md:72; vector I01 uses exp-framework's lineage as the example of 'independent'"},
+  {"id": "a-expfw-indep", "artifact": "expfw-independence-test", "judge": "lineage-test", "date": "2026-11-30", "scope": ["authorship"], "outcome": "pass", "evidence": "exp-framework reader: the verifier's own test still asserts lineage independence"},
+  {"id": "a-EC", "artifact": "wp1-EC", "judge": "wp1-review-pass1", "date": "2026-11-30", "scope": [], "outcome": "pass", "evidence": "wp1.md: first review marked it acceptable after 17 changes"},
+  {"id": "a-TX", "artifact": "wp1-TX", "judge": "wp1-review-pass1", "date": "2026-11-30", "scope": [], "outcome": "pass", "evidence": "wp1.md"},
+  {"id": "a-GT", "artifact": "wp1-GT", "judge": "wp1-review-pass1", "date": "2026-11-30", "scope": [], "outcome": "pass", "evidence": "wp1.md"},
+  {"id": "a-report1", "artifact": "wp1-report1-rows", "judge": "wp1-report1-checker", "date": "2026-11-30", "scope": ["assumption"], "outcome": "pass", "evidence": "wp1 reader: checker returned ok=True and left A1, A2, A3, A5 under 'Resolved and verified'"},
+  {"id": "a-linsolve-bitid", "artifact": "linsolve-0.1.1-code", "judge": "bitid-test", "date": "2026-11-30", "scope": ["shared-code"], "outcome": "pass", "evidence": "exp-framework.md: 'a layout-only change, with a bit-identity test against the old formulas'"},
+  {"id": "a-campaign", "artifact": "campaign-records-0061-0078", "judge": "linsolve-0.1.1", "date": "2026-11-30", "scope": ["producer-algorithm"], "outcome": "pass", "evidence": "M-exp-framework-0061..0078"}
+ ],
+ "defects": [
+  {"id": "d-conformance-intent", "judge": "xf-vectors-d1", "classes": ["specification", "assumption"], "since": null, "found": "2026-11-30", "miss_after": 0.95, "evidence": "formal.md: 'The vectors encode the author's intent, so they cannot catch an intent that is wrong'"},
+  {"id": "d-blind-intent-go", "judge": "blind-go", "classes": ["specification"], "since": null, "found": "2026-11-30", "miss_after": 0.95, "evidence": "same entry: 'Every one of its findings is a behaviour the implementations reproduced faithfully'"},
+  {"id": "d-blind-intent-js", "judge": "blind-js", "classes": ["specification"], "since": null, "found": "2026-11-30", "miss_after": 0.95, "evidence": "same"},
+  {"id": "d-I7-shared-invariant", "judge": "tlc-coord", "classes": ["specification"], "since": null, "found": "2026-11-30", "miss_after": 0.9, "evidence": "coordinator-protocol.md:123, mutant launder-on-check"},
+  {"id": "d-I7-shared-invariant-py", "judge": "pyexp-coord", "classes": ["specification"], "since": null, "found": "2026-11-30", "miss_after": 0.9, "evidence": "same"},
+  {"id": "d-trit5-stale-oracle", "judge": "trit5-checker-predoc", "classes": ["specification"], "since": null, "found": "2026-11-30", "miss_after": 0.5, "evidence": "wp1.md: checker built from an incomplete copy of the governing text; 34,862 of 34,864 after the doc-mandated edit"},
+  {"id": "d-phase04-identity", "judge": "phase04-eval-check", "classes": ["assumption"], "since": null, "found": "2026-11-30", "miss_after": 0.9, "evidence": "audit A3 (details of an unresolved upstream issue are kept in the project's private repository)"},
+  {"id": "d-lineage", "judge": "lineage-test", "classes": ["authorship"], "since": null, "found": "2026-11-30", "miss_after": 0.95, "evidence": "owner decision D-ref-impl-01"},
+  {"id": "d-review-scope", "judge": "wp1-review-pass1", "classes": ["specification", "assumption"], "since": null, "found": "2026-11-30", "miss_after": 0.8, "evidence": "wp1.md: 3 of 3 re-reviewed texts had further defects"},
+  {"id": "d-report1-checker", "judge": "wp1-report1-checker", "classes": ["assumption"], "since": null, "found": "2026-11-30", "miss_after": 0.9, "evidence": "owner caught it; decision D24"},
+  {"id": "d-bitid-weaker", "judge": "bitid-test", "classes": ["shared-code"], "since": null, "found": "2026-12-02", "miss_after": 0.5, "evidence": "exp-framework reader: the test compares the current functions under two layouts, not 0.1.0 against 0.1.1 (the reader's own re-run found the rg and ai routes bit-identical on 60 cases)"}
+ ],
+ "common_cause": [
+  {"judges": ["xf-vectors-d1", "blind-go", "blind-js"], "classes": ["authorship", "specification"], "evidence": "same author family and the same SPEC; formal.md"},
+  {"judges": ["tlc-coord", "pyexp-coord"], "classes": ["specification"], "evidence": "both encoded the same invariant I7"}
+ ]
+}

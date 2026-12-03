@@ -1,0 +1,364 @@
+{
+ "contract": "eca.engine",
+ "version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "id": "b2795f723dcaebac5dce128302cc7d60",
+ "name": "ternary",
+ "implementation": {
+  "lineage": "sq0-ref-impl",
+  "version": "0.1.0+numpy2.5.3"
+ },
+ "substrate": "emulator:ternary",
+ "trust_domain": "local",
+ "contracts": {
+  "eca.xf": [
+   {
+    "major": 1,
+    "label": "draft.2"
+   }
+  ],
+  "eca.engine": [
+   {
+    "major": 1,
+    "label": "draft.1"
+   }
+  ]
+ },
+ "operations": [
+  {
+   "op": "convert",
+   "inputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "trit5"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 3000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.36e-11,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 384.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "linalg.matvec",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "trit5"
+     ]
+    },
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 40000.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 1500.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.8851562500000003e-12,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 2.1800000000000002e-11,
+       "pow": {
+        "m": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 10000.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "linalg.matmul",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "trit5"
+     ]
+    },
+    {
+     "name": "B",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "C",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 40000.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 800.0,
+       "pow": {
+        "k": 1,
+        "m": 1
+       }
+      },
+      {
+       "coef": 100.0,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.8851562500000003e-12,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 2.1800000000000002e-11,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 5000.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 128.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 128.0,
+       "pow": {
+        "k": 1,
+        "m": 1
+       }
+      },
+      {
+       "coef": 40.0,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  }
+ ],
+ "advisory": {
+  "format": {
+   "name": "ternary-absmean",
+   "weights": [
+    -1,
+    0,
+    1
+   ],
+   "scale_etype": "f16",
+   "block": [
+    1,
+    256
+   ],
+   "quantization": "absmean: s = mean|W| per block, q = clip(round(W / f16(s)), -1, 1), ties to even"
+  },
+  "weight_memory": "llama.cpp TQ1_0 block layout: 54 bytes per 256 weights (qs 48, qh 4, fp16 d)",
+  "carrier": "values travel as eca.xf trit5 + AFFINE (stype f16, block (1, 256))",
+  "convert": "matrices only; its local error is data-dependent (clipping): error_model unknown, run-time BA64 bound attached to the value; params {'bound_gran': 'block'|'element'|'tensor'}",
+  "matvec/matmul inputs": "A's scale must be constant within each (row, 256-column) block and a binary16 number (TQ1_0 stores one fp16 scale per block); other AFFINEs are refused; a trit5 A without AFFINE is read with scale 1",
+  "energy": "energy PROXY (ref-impl eca/energy.py; constants [unverified])",
+  "cost_models": "time_ns and memory_bytes: generous upper bounds for the Python prototype, uncalibrated (provenance claimed); energy_j: PROXY event counts x constants"
+ }
+}

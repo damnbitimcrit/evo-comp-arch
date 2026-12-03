@@ -1,0 +1,100 @@
+# W-local-c9: a commit that needs s2's END is reachable
+# module RPLocal, scope None, mutant none
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/W-local-c9.cfg RPLocal.tla
+Error: Invariant W_Commit9 is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 2: <Deliver2 line 88, col 13 to line 90, col 118 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<"z1">>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 3: <Deliver2 line 88, col 13 to line 90, col 118 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<"z1", "z2">>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 4: <Complete2 line 94, col 14 to line 96, col 112 of module RPLocal>
+/\ cmp2 = TRUE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 2
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<"z1", "z2">>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 5: <Commit("op9") line 119, col 3 to line 121, col 97 of module RPLocal>
+/\ cmp2 = TRUE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 2
+/\ st = "hs"
+/\ committed = {"op9"}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<"z1", "z2">>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+

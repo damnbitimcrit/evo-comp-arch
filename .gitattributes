@@ -1,0 +1,90 @@
+# Linguist overrides: which files GitHub counts in the repository's language bar.
+#
+# The bar should show the languages of ECA's implementation:
+# - the RISC-V bring-up build and boot scripts (implementation/supervisor/bringup);
+# - the trit5 C library (implementation/trit5/include, src);
+# - the Python ECA prototype: coordinator, emulated engines, exchange boundary,
+#   contracts and verifier interface (implementation/eca/eca), its stand-in
+#   verifier plug-in, and the eca.verifier methods for linalg.solve and the
+#   sampler with their bound arithmetic (implementation/harness/sq0h/verifiers,
+#   ba64.py, stats.py, plugins/), which the coordinator loads.
+#
+# Supporting code is taken out of the statistics only. It stays in the repository,
+# in code search and in diffs. Rules name paths, never languages: a C test and a
+# Python engine are judged by what they do, not by the language they are written in.
+#
+# Attributes:
+# - linguist-detectable=false removes a path from the statistics without calling it
+#   something else. Used for tests, fixtures, benchmarks, experiments, evidence tools
+#   and executable specifications.
+# - linguist-vendored is used only for copies of other workstreams' code, and
+#   linguist-documentation only for the documentation site's templates.
+#
+# To see the effect locally: github-linguist --breakdown (in a clone, after committing).
+
+# --- Tests and fixtures ------------------------------------------------------
+implementation/eca/tests/** linguist-detectable=false
+implementation/harness/tests/** linguist-detectable=false
+implementation/trit5/tests/** linguist-detectable=false
+# trit5's Python reference is the test oracle for the C library; the script fetches
+# the upstream llama.cpp sources that the TQ1_0 interoperability tests compare with.
+implementation/trit5/ref/** linguist-detectable=false
+implementation/trit5/scripts/** linguist-detectable=false
+# Gate 1 fault-injection harness: the gdbstub injector, its bare-metal stand-in target
+# (C, assembly, linker script) and the patch-policy conformance suite.
+implementation/harness/sq0h/gate1/** linguist-detectable=false
+
+# --- Benchmarks and experiments ----------------------------------------------
+implementation/eca/bench/** linguist-detectable=false
+implementation/eca/experiments/** linguist-detectable=false
+implementation/harness/experiments/** linguist-detectable=false
+implementation/harness/sq0h/experiments/** linguist-detectable=false
+# Benchmark runner, host description for measurement records, workload generators
+# and held-out set commitments, and a compiled copy of BA64 that exists to measure
+# the cost of the Python vehicle (D-exp-framework-04); only tests and benchmarks load it.
+implementation/harness/sq0h/run.py linguist-detectable=false
+implementation/harness/sq0h/hostinfo.py linguist-detectable=false
+implementation/harness/sq0h/workloads/** linguist-detectable=false
+implementation/harness/sq0h/native/** linguist-detectable=false
+implementation/supervisor/bringup/boot_measure.py linguist-detectable=false
+# Informal cost probes (wall time and memory of an engine or verifier against its
+# descriptor's cost bounds). They sit next to the code they time; the code stays counted.
+implementation/eca/**/cost_probe.py linguist-detectable=false
+
+# --- Evidence-processing utilities -------------------------------------------
+# Prior-art tools, audits, encoding studies, and the blind Go and JavaScript
+# implementations of eca.xf written to test its specification.
+evidence/** linguist-detectable=false
+# Measurement-log reader, validator and query tools (eca.mlog runs the validator from a
+# separate exp-framework worktree; the coordinator does not import them), and the
+# scripts behind the harness's challenge and review reports.
+implementation/harness/sq0h/mlog/** linguist-detectable=false
+implementation/harness/docs/** linguist-detectable=false
+
+# --- Specifications and their checks -----------------------------------------
+# Executable specifications and reference codecs (used as test oracles), conformance-
+# vector generators, TLA+ models, ProVerif model generators and their runners, proof
+# checks for the limits register, and governance analyses. They accompany the
+# architecture documents; ECA's own implementation of the contracts is
+# implementation/eca/eca.
+architecture/** linguist-detectable=false
+
+# --- Generated artifacts and vendored code -----------------------------------
+# Copies of exp-framework's verifier and Formal's references, kept byte for byte
+# (SHA256SUMS). Linguist already treats vendor/ folders as vendored; stated here so
+# the rule does not depend on that default.
+implementation/eca/eca/vendor/** linguist-vendored
+# Generated sources (sq0_build_ids.h, as_vectors.h, the Xvisor platform header) are
+# written at build time and not committed. Committed generated results and vectors are
+# Markdown or JSON, which Linguist does not count. Mark any generated code that is
+# committed later with linguist-generated.
+
+# --- Documentation and publishing --------------------------------------------
+# Templates and pages of the GitHub Pages documentation site, and the Search Console
+# verification file.
+_includes/** linguist-documentation
+_layouts/** linguist-documentation
+_pages/** linguist-documentation
+/google*.html linguist-documentation
+# The Pages check script (Linguist already leaves .github out; stated for clarity).
+.github/** linguist-detectable=false

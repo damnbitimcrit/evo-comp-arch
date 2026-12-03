@@ -1,0 +1,648 @@
+{
+ "contract": "eca.engine",
+ "version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "id": "a2ed14e447eaa5361874b22649454106",
+ "name": "digital64",
+ "implementation": {
+  "lineage": "sq0-ref-impl",
+  "version": "0.1.0+numpy2.5.3"
+ },
+ "substrate": "cpu",
+ "trust_domain": "local",
+ "contracts": {
+  "eca.xf": [
+   {
+    "major": 1,
+    "label": "draft.2"
+   }
+  ],
+  "eca.engine": [
+   {
+    "major": 1,
+    "label": "draft.1"
+   }
+  ]
+ },
+ "operations": [
+  {
+   "op": "arith.add",
+   "inputs": [
+    {
+     "name": "a",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    },
+    {
+     "name": "b",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 1000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.8000000000000002e-12,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "arith.mul",
+   "inputs": [
+    {
+     "name": "a",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    },
+    {
+     "name": "b",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 1000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.0000000000000002e-11,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "linalg.matvec",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    },
+    {
+     "name": "x",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 20000.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 100000.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 500.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.1800000000000002e-11,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 192.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "linalg.matmul",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    },
+    {
+     "name": "B",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "C",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 1.1102230246251565e-16,
+     "eta": 5e-324,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200000.0,
+       "pow": {
+        "k": 1
+       }
+      },
+      {
+       "coef": 100.0,
+       "pow": {
+        "k": 1,
+        "m": 1
+       }
+      },
+      {
+       "coef": 100.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 100.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 100.0,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.1800000000000002e-11,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 128.0,
+       "pow": {
+        "k": 1,
+        "m": 1
+       }
+      },
+      {
+       "coef": 128.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  },
+  {
+   "op": "linalg.solve",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    },
+    {
+     "name": "b",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "preconditions": [
+    "square",
+    "nonsingular"
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200000.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "n": 2
+       }
+      },
+      {
+       "coef": 20.0,
+       "pow": {
+        "n": 3
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 7.266666666666667e-12,
+       "pow": {
+        "n": 3
+       }
+      },
+      {
+       "coef": 2.0900000000000003e-11,
+       "pow": {
+        "n": 2
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 96.0,
+       "pow": {
+        "n": 2
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "factorization-export",
+    "deterministic-reexecution"
+   ]
+  },
+  {
+   "op": "convert",
+   "inputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64",
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f32",
+      "f16",
+      "bf16"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "ieee-rn",
+    "params": {
+     "u": 0.00390625,
+     "eta": 2.9802322387695312e-08,
+     "subnormals": "gradual"
+    },
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.8000000000000002e-12,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 1000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version"
+  }
+ ],
+ "advisory": {
+  "arithmetic": "IEEE 754 binary64, round to nearest even, gradual underflow (checked at start-up by eca.core.ba64); matvec/matmul: each product rounded, then summed left to right over the inner index (no BLAS, no FMA)",
+  "eta": "binary64 eta = 2^-1075 is stated as RU(eta) = 2^-1074 (friction-lowbit.md F-LB7)",
+  "convert": {
+   "params": "{'to': 'f32' | 'f16' | 'bf16'} (required)",
+   "error_model": "the entry states the componentwise largest (u, eta) over the targets; each output's bound uses its target's own constants",
+   "per_target": {
+    "f32": {
+     "u": 5.960464477539063e-08,
+     "eta": 7.006492321624085e-46
+    },
+    "f16": {
+     "u": 0.00048828125,
+     "eta": 2.9802322387695312e-08
+    },
+    "bf16": {
+     "u": 0.00390625,
+     "eta": 4.591774807899561e-41
+    }
+   }
+  },
+  "bound_gran": "params {'bound_gran': 'tensor' (default) | 'element'} selects the output bound's granularity (norm max)",
+  "linalg.solve": "LU with partial pivoting in binary64 and triangular solves. The cost model assumes a factorization-cache miss (O(n^3)); a repeated A costs O(n^2) (eca.engine E-O1). params {'export_factors': true} adds outputs L, U (f64) and perm (i32) with (P A) = A[perm] = L U; their bound is unknown (friction-lowbit.md F-LB6)",
+  "cost_models": "time_ns and memory_bytes: deliberately generous upper bounds for the Python prototype, uncalibrated (provenance claimed; calibration comes later); energy_j: energy PROXY (ref-impl eca/energy.py; constants [unverified])",
+  "replay": "seed+version: every op is computed in a fixed order from elementwise IEEE binary64 operations (no BLAS), so the bits depend only on the inputs and the NumPy version named in implementation.version, not on the host's BLAS kernel or thread count (friction-digital64.md F-D3)"
+ }
+}

@@ -1,0 +1,5 @@
+full model: 508 states, invariant violations 0
+A. states with a Retired version and no Adopted version: 24; shortest: verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> retire(v1) -> rollback(v2)  => v1 Retired, v2 Experimental, default None
+B. mutant unread-rejected: 469 states, model invariant violations 0; states holding an abandoned (once Experimental) version that is no longer readable: 177
+C. states whose default is revoked while another Adopted version is not: 18; shortest: verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> revoke(v2)  => (('Adopted', True, False, 0), ('Adopted', True, True, 0), 1)
+D. Python full model with TLC's ghost `rolled` added: 1408 states (TLC: 1,408)

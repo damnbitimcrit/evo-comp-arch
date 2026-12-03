@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ECA limits register entry list",
+  "type": "object",
+  "properties": {
+    "register": {"const": "eca.limits"},
+    "revision": {"type": "string"},
+    "entries": {"type": "array", "items": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^(D-[0-9]+|L[0-9]+)$"},
+        "title": {"type": "string"},
+        "category": {"enum": ["physical-limit", "mathematical-impossibility", "mathematical-result", "engineering-constraint", "open-question"]},
+        "rules_out": {"type": "string"},
+        "rests_on": {"type": "string"},
+        "stays_open": {"type": "string"},
+        "evidence": {"type": "array", "items": {"type": "string"}},
+        "status": {"enum": ["in-doc", "proposed", "adopted", "re-categorized", "retired"]},
+        "origin": {"type": "string"}
+      },
+      "required": ["id", "title", "category", "rules_out", "rests_on", "stays_open", "status", "origin"],
+      "additionalProperties": false
+    }}
+  },
+  "required": ["register", "revision", "entries"],
+  "additionalProperties": false
+}

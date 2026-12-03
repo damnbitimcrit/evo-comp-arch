@@ -1,0 +1,130 @@
+{
+  "contract": "eca.verifier",
+  "version": {
+    "major": 1,
+    "label": "draft.1"
+  },
+  "id": "385176a9151c50217ed503ed475f3897",
+  "name": "sq0h-linsolve-f64",
+  "implementation": {
+    "lineage": "sq0-harness-verifiers",
+    "version": "0.1.1",
+    "source": "implementation/harness/sq0h/verifiers/linsolve.py"
+  },
+  "trust_domain": "local",
+  "checks": [
+    {
+      "op": "linalg.solve",
+      "certifies": {
+        "sense": "backward",
+        "kind": "abs",
+        "norm": "max",
+        "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-rigal-gaches",
+      "precision": {
+        "etype": "f64",
+        "u": 1.1102230246251565e-16
+      },
+      "needs": [
+        "inputs"
+      ],
+      "cost_model": {
+        "time_ns": {
+          "terms": [
+            {
+              "coef": 200,
+              "pow": {
+                "n": 2
+              }
+            },
+            {
+              "coef": 2000000,
+              "pow": {}
+            }
+          ]
+        },
+        "kind": "upper",
+        "provenance": "claimed"
+      }
+    },
+    {
+      "op": "linalg.solve",
+      "certifies": {
+        "sense": "forward",
+        "kind": "abs",
+        "norm": "max",
+        "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+        "etype": "f64",
+        "u": 1.1102230246251565e-16
+      },
+      "needs": [
+        "inputs"
+      ],
+      "cost_model": {
+        "time_ns": {
+          "terms": [
+            {
+              "coef": 200,
+              "pow": {
+                "n": 3
+              }
+            },
+            {
+              "coef": 2000000,
+              "pow": {}
+            }
+          ]
+        },
+        "kind": "upper",
+        "provenance": "claimed"
+      }
+    },
+    {
+      "op": "linalg.solve",
+      "certifies": {
+        "sense": "forward",
+        "kind": "abs",
+        "norm": "max",
+        "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+        "etype": "f64",
+        "u": 1.1102230246251565e-16
+      },
+      "needs": [
+        "inputs",
+        "factorization"
+      ],
+      "cost_model": {
+        "time_ns": {
+          "terms": [
+            {
+              "coef": 200,
+              "pow": {
+                "n": 2
+              }
+            },
+            {
+              "coef": 2000000,
+              "pow": {}
+            }
+          ]
+        },
+        "kind": "upper",
+        "provenance": "claimed"
+      }
+    }
+  ],
+  "advisory": {
+    "norm_note": "norm 'max' with sense 'backward' is read as the vector inf-norm and its induced matrix norm (max row sum)",
+    "delta_defect": "see evidence/measurement-log/exp-framework.jsonl, mutation campaign records"
+  }
+}

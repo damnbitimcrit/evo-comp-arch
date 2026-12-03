@@ -1,0 +1,62 @@
+# W-local-relay: relay forwards an end
+# module RPLocal, scope None, mutant none
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/W-local-relay.cfg RPLocal.tla
+Error: Invariant W_RelayEnd is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 2: <UpEnd line 129, col 12 to line 130, col 108 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "done"
+/\ dl2 = <<>>
+/\ upc = TRUE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 3: <FwdEnd line 135, col 12 to line 138, col 110 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "done"
+/\ dl2 = <<>>
+/\ upc = TRUE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = 0
+

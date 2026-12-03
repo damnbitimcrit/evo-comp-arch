@@ -1,0 +1,2846 @@
+{
+ "contract": "eca.xf",
+ "revision": "1.0.0-draft.2",
+ "generated_by": "architecture/contracts/exchange-format/ref/gen_vectors.py",
+ "comparison": "Decoded forms compare as JSON with numbers compared as IEEE binary64 values; the string \"inf\" denotes +infinity. Error vectors compare only the error code.",
+ "vectors": [
+  {
+   "id": "V01",
+   "category": "valid",
+   "description": "Minimal file stream: HELLO only",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e32",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V02",
+   "category": "valid",
+   "description": "Scalar f64 program input with an exact bound",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c012b20010201002801030000032c01120000000000000000000000000000000000003401089a9999999999b93f",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "program-input",
+       "producer": "00000000000000000000000000000000",
+       "op": ""
+      },
+      "bound": {
+       "kind": "exact",
+       "sense": "forward",
+       "derivation": "certified"
+      },
+      "data": "9a9999999999b93f"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V03",
+   "category": "valid",
+   "description": "Scalar f64 engine output, certified abs bound, with digest",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0164200102010028010f01000300000101000000000000a03c2c011b01111111111111111111111111111111110961726974682e616464340108343333333333d33f380121015dc8469e6d92b2597e12450f6e575aa3730cfe4447c8fe78c7caaf88fa2b45e2",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1.1102230246251565e-16
+       ]
+      },
+      "data": "343333333333d33f",
+      "digest": {
+       "alg": "sha256",
+       "hex": "5dc8469e6d92b2597e12450f6e575aa3730cfe4447c8fe78c7caaf88fa2b45e2"
+      }
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V04",
+   "category": "valid",
+   "description": "f32 vector[5], element rel bound in f32 magnitudes, modelled",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c015920010302010528011b0200010001020500008035000080350000803500008035000080352c011b01111111111111111111111111111111110961726974682e6164643401140000803f0000004000004040000080400000a040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f32",
+       "dims": [
+        5
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "rel",
+       "sense": "forward",
+       "derivation": "modelled",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f32",
+       "eps": [
+        9.5367431640625e-07,
+        9.5367431640625e-07,
+        9.5367431640625e-07,
+        9.5367431640625e-07,
+        9.5367431640625e-07
+       ]
+      },
+      "data": "0000803f0000004000004040000080400000a040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V05",
+   "category": "valid",
+   "description": "f64 matrix[3,4], abs bound per 2x2 block in l2 norm, e8 magnitudes (4 granules)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01a9012001040102030428011e010002020202020204045758595a4d010d4d2d666f726d616c2d303030312c011b01111111111111111111111111111111110961726974682e6164643401600000000000000000000000000000f03f000000000000004000000000000008400000000000001040000000000000144000000000000018400000000000001c400000000000002040000000000000224000000000000024400000000000002640",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        3,
+        4
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "measured",
+       "norm": "l2",
+       "gran": "block",
+       "block": [
+        2,
+        2
+       ],
+       "mtype": "e8",
+       "eps": [
+        9.094947017729282e-13,
+        1.8189894035458565e-12,
+        3.637978807091713e-12,
+        7.275957614183426e-12
+       ],
+       "evidence": [
+        "M-formal-0001"
+       ]
+      },
+      "data": "0000000000000000000000000000f03f000000000000004000000000000008400000000000001040000000000000144000000000000018400000000000001c400000000000002040000000000000224000000000000024400000000000002640"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V06",
+   "category": "valid",
+   "description": "prob.abs, joint scope, tensor l2, delta 1e-9",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0162200103010104280118030001020001018dedb5a0f7c6b03e95d626e80b2e113e002c011b01111111111111111111111111111111110961726974682e616464340120000000000000f03f000000000000004000000000000008400000000000001040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        4
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "prob.abs",
+       "sense": "forward",
+       "derivation": "modelled",
+       "norm": "l2",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-06
+       ],
+       "delta": 1e-09,
+       "scope": "joint"
+      },
+      "data": "000000000000f03f000000000000004000000000000008400000000000001040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V07",
+   "category": "valid",
+   "description": "prob.rel, each scope, element granularity",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014a200103020102280118040002000102026f12833a6f12033b7b14ae47e17a843f012c011b01111111111111111111111111111111110961726974682e6164643401080000a0400000c040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f32",
+       "dims": [
+        2
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "prob.rel",
+       "sense": "forward",
+       "derivation": "measured",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f32",
+       "eps": [
+        0.0010000000474974513,
+        0.0020000000949949026
+       ],
+       "delta": 0.01,
+       "scope": "each"
+      },
+      "data": "0000a0400000c040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V08",
+   "category": "valid",
+   "description": "dist.moments, gaussian, independent elements, f16 magnitudes",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014b200103020103280115050001000103030000000000000101002c003000342c011b01111111111111111111111111111111110961726974682e61646434010c0000803f0000803f0000803f",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f32",
+       "dims": [
+        3
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "dist.moments",
+       "sense": "forward",
+       "derivation": "modelled",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f16",
+       "family": "gaussian",
+       "corr": "independent",
+       "mu": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "sigma": [
+        0.0625,
+        0.125,
+        0.25
+       ]
+      },
+      "data": "0000803f0000803f0000803f"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V09",
+   "category": "valid",
+   "description": "unknown bound",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013420010201002801030600002c011b01111111111111111111111111111111110961726974682e6164643401080000000000004540",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "unknown",
+       "sense": "forward",
+       "derivation": "claimed"
+      },
+      "data": "0000000000004540"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V10",
+   "category": "valid",
+   "description": "Backward-sense bound on a linalg.solve output: [eps_A, eps_b], tensor, induced inf-norm",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c019801200103010102280117010103000001021656e79eaf03d23c1656e79eaf03e23c2c016202111111111111111111111111111111110c6c696e616c672e736f6c766548014102559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d340110000000000000f03f000000000000f0bf",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        2
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "verifier-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "linalg.solve",
+       "inputs": {
+        "digests": [
+         "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+         "3e23e8160039594a33894f6564e1b1348bbd7a0088d42c4acb73eeaed59c009d"
+        ]
+       }
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "backward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-15,
+        2e-15
+       ]
+      },
+      "data": "000000000000f03f000000000000f0bf"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V11",
+   "category": "valid",
+   "description": "DEFS then two VALUEs by reference (REPR_REF, PROV_REF)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e3210012320010201002c011b01111111111111111111111111111111110961726974682e6d756c0c011e24010100280108010003000004014d3001010034010800000000000018400c013d24010100280103000003300101003401080000000000001c4038012101fe610ab477e54e292d91c1a9eef7f008d7bc7cef82c4fd42f39113918e54412a",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "DEFS",
+      "defs": [
+       {
+        "t": "REPR",
+        "etype": "f64",
+        "dims": []
+       },
+       {
+        "t": "PROV",
+        "origin": "engine-output",
+        "producer": "11111111111111111111111111111111",
+        "op": "arith.mul"
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr_ref": {
+       "index": 0
+      },
+      "prov_ref": {
+       "index": 0
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "e8",
+       "eps": [
+        8.881784197001252e-16
+       ]
+      },
+      "data": "0000000000001840"
+     },
+     {
+      "t": "VALUE",
+      "repr_ref": {
+       "index": 0
+      },
+      "prov_ref": {
+       "index": 0
+      },
+      "bound": {
+       "kind": "exact",
+       "sense": "forward",
+       "derivation": "certified"
+      },
+      "data": "0000000000001c40",
+      "digest": {
+       "alg": "sha256",
+       "hex": "fe610ab477e54e292d91c1a9eef7f008d7bc7cef82c4fd42f39113918e54412a"
+      }
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V12",
+   "category": "valid",
+   "description": "trit5 vector[7] with a tensor f32 affine scale",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013920010d0d01074401070200010000003f2801030000032c011b01111111111111111111111111111111110961726974682e61646434010234af",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "trit5",
+       "dims": [
+        7
+       ],
+       "affine": {
+        "stype": "f32",
+        "gran": "tensor",
+        "scales": [
+         0.5
+        ]
+       }
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "exact",
+       "sense": "forward",
+       "derivation": "certified"
+      },
+      "data": "34af"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V13",
+   "category": "valid",
+   "description": "i8 matrix[2,3] with per-row f16 affine scales (block 1x3)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01512001110502020344010a03020201030200340038280113010003000103060030003000300034003400342c011b01111111111111111111111111111111110961726974682e616464340106010203fffefd",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "i8",
+       "dims": [
+        2,
+        3
+       ],
+       "affine": {
+        "stype": "f16",
+        "gran": "block",
+        "scales": [
+         0.25,
+         0.5
+        ],
+        "block": [
+         1,
+         3
+        ]
+       }
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f16",
+       "eps": [
+        0.125,
+        0.125,
+        0.125,
+        0.25,
+        0.25,
+        0.25
+       ]
+      },
+      "data": "010203fffefd"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V14",
+   "category": "valid",
+   "description": "Empty tensor dims [0]: no data, zero element granules",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0131200103010100280107010003000101002c011b01111111111111111111111111111111110961726974682e616464340100",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        0
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f64",
+       "eps": []
+      },
+      "data": ""
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V15",
+   "category": "valid",
+   "description": "PROV with SEED and VERIFIED, BOUND with EVIDENCE, NOTE children",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01a40120010e01003f010972657072206e6f74652801360100020000010195d626e80b2e113e4d010d4d2d666f726d616c2d303030324d01144d2d6578702d6672616d65776f726b2d303030312c013c01111111111111111111111111111111110b73616d706c652e6d65616e510108010203040506070855011122222222222222222222222222222222003401086e861bf0f92109403f010568656c6c6f3f0105776f726c64",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [],
+       "notes": [
+        "repr note"
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "sample.mean",
+       "seed": "0102030405060708",
+       "verified": {
+        "verifier": "22222222222222222222222222222222",
+        "verdict": "pass"
+       }
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "measured",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-09
+       ],
+       "evidence": [
+        "M-formal-0002",
+        "M-exp-framework-0001"
+       ]
+      },
+      "data": "6e861bf0f9210940",
+      "notes": [
+       "hello",
+       "world"
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V16",
+   "category": "valid",
+   "description": "Element bound with a +inf magnitude (no statement about that element)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01512001030101022801170100030001010211ea2d819997713d000000000000f07f2c011b01111111111111111111111111111111110961726974682e616464340110000000000000f03f000000000000f07f",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        2
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "element",
+       "mtype": "f64",
+       "eps": [
+        1e-12,
+        "inf"
+       ]
+      },
+      "data": "000000000000f03f000000000000f07f"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V17",
+   "category": "valid",
+   "description": "100-element vector: multi-byte length varints",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01de062001030101642801130100030002010a040a525252525252525252522c011b01111111111111111111111111111111110961726974682e6164643401a0060000000000000000922449922449c23f922449922449d23fdbb66ddbb66ddb3f922449922449e23fb76ddbb66ddbe63fdbb66ddbb66deb3f000000000000f03f922449922449f23f254992244992f43fb76ddbb66ddbf63f499224499224f93fdbb66ddbb66dfb3f6edbb66ddbb6fd3f000000000000004049922449922401409224499224490240dbb66ddbb66d034025499224499204406edbb66ddbb60540b76ddbb66ddb0640000000000000084049922449922409409224499224490a40dbb66ddbb66d0b402549922449920c406edbb66ddbb60d40b76ddbb66ddb0e400000000000001040254992244992104049922449922411406edbb66ddbb611409224499224491240b76ddbb66ddb1240dbb66ddbb66d13400000000000001440254992244992144049922449922415406edbb66ddbb615409224499224491640b76ddbb66ddb1640dbb66ddbb66d17400000000000001840254992244992184049922449922419406edbb66ddbb619409224499224491a40b76ddbb66ddb1a40dbb66ddbb66d1b400000000000001c402549922449921c404992244992241d406edbb66ddbb61d409224499224491e40b76ddbb66ddb1e40dbb66ddbb66d1f40000000000000204092244992244920402549922449922040b76ddbb66ddb20404992244992242140dbb66ddbb66d21406edbb66ddbb62140000000000000224092244992244922402549922449922240b76ddbb66ddb22404992244992242340dbb66ddbb66d23406edbb66ddbb62340000000000000244092244992244924402549922449922440b76ddbb66ddb24404992244992242540dbb66ddbb66d25406edbb66ddbb62540000000000000264092244992244926402549922449922640b76ddbb66ddb26404992244992242740dbb66ddbb66d27406edbb66ddbb62740000000000000284092244992244928402549922449922840b76ddbb66ddb28404992244992242940dbb66ddbb66d29406edbb66ddbb629400000000000002a409224499224492a402549922449922a40b76ddbb66ddb2a404992244992242b40dbb66ddbb66d2b406edbb66ddbb62b400000000000002c409224499224492c40",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        100
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "block",
+       "block": [
+        10
+       ],
+       "mtype": "e8",
+       "eps": [
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14,
+        2.842170943040401e-14
+       ]
+      },
+      "data": "0000000000000000922449922449c23f922449922449d23fdbb66ddbb66ddb3f922449922449e23fb76ddbb66ddbe63fdbb66ddbb66deb3f000000000000f03f922449922449f23f254992244992f43fb76ddbb66ddbf63f499224499224f93fdbb66ddbb66dfb3f6edbb66ddbb6fd3f000000000000004049922449922401409224499224490240dbb66ddbb66d034025499224499204406edbb66ddbb60540b76ddbb66ddb0640000000000000084049922449922409409224499224490a40dbb66ddbb66d0b402549922449920c406edbb66ddbb60d40b76ddbb66ddb0e400000000000001040254992244992104049922449922411406edbb66ddbb611409224499224491240b76ddbb66ddb1240dbb66ddbb66d13400000000000001440254992244992144049922449922415406edbb66ddbb615409224499224491640b76ddbb66ddb1640dbb66ddbb66d17400000000000001840254992244992184049922449922419406edbb66ddbb619409224499224491a40b76ddbb66ddb1a40dbb66ddbb66d1b400000000000001c402549922449921c404992244992241d406edbb66ddbb61d409224499224491e40b76ddbb66ddb1e40dbb66ddbb66d1f40000000000000204092244992244920402549922449922040b76ddbb66ddb20404992244992242140dbb66ddbb66d21406edbb66ddbb62140000000000000224092244992244922402549922449922240b76ddbb66ddb22404992244992242340dbb66ddbb66d23406edbb66ddbb62340000000000000244092244992244924402549922449922440b76ddbb66ddb24404992244992242540dbb66ddbb66d25406edbb66ddbb62540000000000000264092244992244926402549922449922640b76ddbb66ddb26404992244992242740dbb66ddbb66d27406edbb66ddbb62740000000000000284092244992244928402549922449922840b76ddbb66ddb28404992244992242940dbb66ddbb66d29406edbb66ddbb629400000000000002a409224499224492a402549922449922a40b76ddbb66ddb2a404992244992242b40dbb66ddbb66d2b406edbb66ddbb62b400000000000002c409224499224492c40"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V18",
+   "category": "valid",
+   "description": "ERROR message after HELLO",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e321401190417756e6b6e6f776e20637269746963616c207265636f7264",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "ERROR",
+      "code": 4,
+      "detail": "unknown critical record"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V19",
+   "category": "valid",
+   "description": "Session stream (initiator): HELLO, SELECT echo, VALUE",
+   "hex": "04013c00abababababababababababababababab180113076563612e7265710101010764726166742e32180112066563612e78660101010764726166742e32080147cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd1c0111076563612e726571010764726166742e311c0110066563612e7866010764726166742e320c013420010201002801030000032c011b01111111111111111111111111111111110961726974682e616464340108000000000000f03f",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "initiator",
+      "nonce": "abababababababababababababababab",
+      "offers": [
+       {
+        "contract": "eca.req",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       },
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "SELECT",
+      "transcript": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd",
+      "choices": [
+       {
+        "contract": "eca.req",
+        "major": 1,
+        "label": "draft.1"
+       },
+       {
+        "contract": "eca.xf",
+        "major": 1,
+        "label": "draft.2"
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "exact",
+       "sense": "forward",
+       "derivation": "certified"
+      },
+      "data": "000000000000f03f"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U01",
+   "category": "unknown-field",
+   "description": "Unknown safe-to-ignore, copy-safe child (type 0x7F) in VALUE: skipped and preserved",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0144200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000407f01012a",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "unknown": [
+       {
+        "t": 127,
+        "v": 1,
+        "body": "2a"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U02",
+   "category": "unknown-field",
+   "description": "Unknown safe-to-ignore, not copy-safe child (type 0x7D) in BOUND",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0144200102010028011301000300000101bc89d897b2d29c3c7d01012a2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ],
+       "unknown": [
+        {
+         "t": 125,
+         "v": 1,
+         "body": "2a"
+        }
+       ]
+      },
+      "data": "0000000000000040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U03",
+   "category": "unknown-field",
+   "description": "Same unknown ignorable type twice (repeats are allowed for unknown types)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0148200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000407f0101617f010162",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "unknown": [
+       {
+        "t": 127,
+        "v": 1,
+        "body": "61"
+       },
+       {
+        "t": 127,
+        "v": 1,
+        "body": "62"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U04",
+   "category": "unknown-field",
+   "description": "Unknown ignorable child with a two-byte type number (0x2001), last in order",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0145200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040814001012a",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "unknown": [
+       {
+        "t": 8193,
+        "v": 1,
+        "body": "2a"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U05",
+   "category": "unknown-field",
+   "description": "Unknown must-understand child (type 0x7C) in VALUE",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0144200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000407c010101",
+   "expect": {
+    "ok": false,
+    "error": "E_UNKNOWN_CRITICAL"
+   }
+  },
+  {
+   "id": "U06",
+   "category": "unknown-field",
+   "description": "Unknown must-understand top-level message (type 0x80)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e3280010100",
+   "expect": {
+    "ok": false,
+    "error": "E_UNKNOWN_CRITICAL"
+   }
+  },
+  {
+   "id": "U07",
+   "category": "unknown-field",
+   "description": "Unknown safe-to-ignore top-level message (type 0x81): skipped",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e32810101020001",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": 129,
+      "v": 1,
+      "body": "0001"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U08",
+   "category": "unknown-field",
+   "description": "Unknown must-understand child in REPR (e.g. a future scale field)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014420010601007801010128010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_UNKNOWN_CRITICAL"
+   }
+  },
+  {
+   "id": "U09",
+   "category": "unknown-field",
+   "description": "Known safe-to-ignore type in an unexpected place (EVIDENCE in VALUE): ignored",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0144200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000404d010178",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "unknown": [
+       {
+        "t": 77,
+        "v": 1,
+        "body": "78"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U10",
+   "category": "unknown-field",
+   "description": "Known must-understand type in an unexpected place (DATA inside BOUND)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0144200102010028011301000300000101bc89d897b2d29c3c340101002c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "M01",
+   "category": "version-mismatch",
+   "description": "VALUE record version 2 (must-understand): reject",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0240200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_VERSION"
+   }
+  },
+  {
+   "id": "M02",
+   "category": "version-mismatch",
+   "description": "BOUND record version 2: reject",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0140200102010028020f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_VERSION"
+   }
+  },
+  {
+   "id": "M03",
+   "category": "version-mismatch",
+   "description": "NOTE record version 2 (safe-to-ignore): skipped and preserved",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0149200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000403f0206667574757265",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "notes": [
+       {
+        "t": 63,
+        "v": 2,
+        "body": "667574757265"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "M04",
+   "category": "version-mismatch",
+   "description": "File stream declares eca.xf 2: a 1-draft.2 reader cannot read it",
+   "hex": "04011f020000000000000000000000000000000018010b066563612e786602010200",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "M05",
+   "category": "version-mismatch",
+   "description": "File stream declares eca.xf 1-draft.3, a draft this reader does not know",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e33",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "M06",
+   "category": "version-mismatch",
+   "description": "Version label not of the form draft.N",
+   "hex": "0401260200000000000000000000000000000000180112066563612e786601010107626574612e3032",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "N01",
+   "category": "negotiation",
+   "description": "Common versions {1, 2}: select 2",
+   "hello_i": "04012100a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010d066563612e7866010201000200",
+   "hello_r": "04012101b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010d066563612e7866010201000200",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 2,
+      "label": ""
+     }
+    ],
+    "transcript": "cd97ac6a2091088deb2e661f12fea9783622e26335124d96e21e15e14d6c582f",
+    "select_check": "ok"
+   },
+   "select": "08012ccd97ac6a2091088deb2e661f12fea9783622e26335124d96e21e15e14d6c582f1c0109066563612e78660200"
+  },
+  {
+   "id": "N02",
+   "category": "negotiation",
+   "description": "Initiator offers {1, 2}, responder {1}: select 1",
+   "hello_i": "04012100a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010d066563612e7866010201000200",
+   "hello_r": "04011f01b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010b066563612e786601010100",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 1,
+      "label": ""
+     }
+    ],
+    "transcript": "07ec2860551b7de88828e5f4f81400e528d107fdb20277623b5717de371a6f07",
+    "select_check": "ok"
+   },
+   "select": "08012c07ec2860551b7de88828e5f4f81400e528d107fdb20277623b5717de371a6f071c0109066563612e78660100"
+  },
+  {
+   "id": "N03",
+   "category": "negotiation",
+   "description": "No common version: initiator {2}, responder {1}",
+   "hello_i": "04011f00a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010b066563612e786601010200",
+   "hello_r": "04011f01b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010b066563612e786601010100",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "N04",
+   "category": "negotiation",
+   "description": "Floor: initiator requires min 2 (from a requirement), responder only has 1",
+   "hello_i": "04012100a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010d066563612e7866020201000200",
+   "hello_r": "04011f01b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010b066563612e786601010100",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "N05",
+   "category": "negotiation",
+   "description": "Adopted version beats a draft of the same major",
+   "hello_i": "04012800a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180114066563612e78660102010764726166742e310100",
+   "hello_r": "04012801b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2180114066563612e78660102010764726166742e310100",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 1,
+      "label": ""
+     }
+    ],
+    "transcript": "ac785253d381d4bbc30f0b53d817b7d8d154d36be118118f95ce43df3e4840cf",
+    "select_check": "ok"
+   },
+   "select": "08012cac785253d381d4bbc30f0b53d817b7d8d154d36be118118f95ce43df3e4840cf1c0109066563612e78660100"
+  },
+  {
+   "id": "N06",
+   "category": "negotiation",
+   "description": "Different drafts never match",
+   "hello_i": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e31",
+   "hello_r": "04012601b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2180112066563612e78660101010764726166742e32",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "N07",
+   "category": "negotiation",
+   "description": "Drafts ordered numerically: draft.10 beats draft.9",
+   "hello_i": "04013000a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118011c066563612e78660102010764726166742e39010864726166742e3130",
+   "hello_r": "04013001b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218011c066563612e78660102010764726166742e39010864726166742e3130",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 1,
+      "label": "draft.10"
+     }
+    ],
+    "transcript": "1e344d4df975acbf69f88883eb333e300f7a339fb700795e6786ae41f72c6a36",
+    "select_check": "ok"
+   },
+   "select": "0801341e344d4df975acbf69f88883eb333e300f7a339fb700795e6786ae41f72c6a361c0111066563612e7866010864726166742e3130"
+  },
+  {
+   "id": "N08",
+   "category": "negotiation",
+   "description": "Two contracts negotiated independently",
+   "hello_i": "04013700a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180113076563612e7265710101010764726166742e3118010d066563612e7866010201000200",
+   "hello_r": "04013501b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2180113076563612e7265710101010764726166742e3118010b066563612e786601010200",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.req",
+      "major": 1,
+      "label": "draft.1"
+     },
+     {
+      "contract": "eca.xf",
+      "major": 2,
+      "label": ""
+     }
+    ],
+    "transcript": "5a24b3f9dcfe6669cbbf39eea0e3ba304904dfc4655eef20da63d1cd8b513212",
+    "select_check": "ok"
+   },
+   "select": "0801405a24b3f9dcfe6669cbbf39eea0e3ba304904dfc4655eef20da63d1cd8b5132121c0111076563612e726571010764726166742e311c0109066563612e78660200"
+  },
+  {
+   "id": "N11",
+   "category": "negotiation",
+   "description": "One of two contracts has no common version: the whole negotiation fails",
+   "hello_i": "04012e00a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010c076563612e7265710101020018010b066563612e786601010100",
+   "hello_r": "04012e01b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010c076563612e7265710101010018010b066563612e786601010100",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "N09",
+   "category": "negotiation",
+   "description": "Downgrade: responder's SELECT picks 1 although 2 is common",
+   "hello_i": "04012100a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010d066563612e7866010201000200",
+   "hello_r": "04012101b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010d066563612e7866010201000200",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 2,
+      "label": ""
+     }
+    ],
+    "transcript": "cd97ac6a2091088deb2e661f12fea9783622e26335124d96e21e15e14d6c582f",
+    "select_check": "E_DOWNGRADE"
+   },
+   "select": "08012ccd97ac6a2091088deb2e661f12fea9783622e26335124d96e21e15e14d6c582f1c0109066563612e78660100"
+  },
+  {
+   "id": "N10",
+   "category": "negotiation",
+   "description": "Transcript mismatch (initiator's HELLO altered in transit)",
+   "hello_i": "04012100a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a118010d066563612e7866010201000200",
+   "hello_r": "04012101b2b2b2b2b2b2b2b2b2b2b2b2b2b2b2b218010d066563612e7866010201000200",
+   "expect": {
+    "ok": true,
+    "choices": [
+     {
+      "contract": "eca.xf",
+      "major": 2,
+      "label": ""
+     }
+    ],
+    "transcript": "cd97ac6a2091088deb2e661f12fea9783622e26335124d96e21e15e14d6c582f",
+    "select_check": "E_DOWNGRADE"
+   },
+   "select": "08012cd9298a10d1b0735837dc4bd85dac641b0f3cef27a47e5d53a54f2f3f5b2fcffa1c0109066563612e78660200"
+  },
+  {
+   "id": "X01",
+   "category": "invalid",
+   "description": "Record length runs past the end of the stream",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01c80100",
+   "expect": {
+    "ok": false,
+    "error": "E_TRUNCATED"
+   }
+  },
+  {
+   "id": "X02",
+   "category": "invalid",
+   "description": "Stream ends inside a uvarint",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e328c",
+   "expect": {
+    "ok": false,
+    "error": "E_TRUNCATED"
+   }
+  },
+  {
+   "id": "X03",
+   "category": "invalid",
+   "description": "Non-minimal uvarint in a type (0x8C 0x00)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e328c000100",
+   "expect": {
+    "ok": false,
+    "error": "E_NONCANONICAL_VARINT"
+   }
+  },
+  {
+   "id": "X04",
+   "category": "invalid",
+   "description": "Non-minimal uvarint in a length (0 encoded as 0x80 0x00)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e328101018000",
+   "expect": {
+    "ok": false,
+    "error": "E_NONCANONICAL_VARINT"
+   }
+  },
+  {
+   "id": "X05",
+   "category": "invalid",
+   "description": "uvarint longer than 10 bytes",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e32ffffffffffffffffffff01",
+   "expect": {
+    "ok": false,
+    "error": "E_VARINT_OVERFLOW"
+   }
+  },
+  {
+   "id": "X06",
+   "category": "invalid",
+   "description": "uvarint of 10 bytes exceeding 2^64-1",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e32ffffffffffffffffff02",
+   "expect": {
+    "ok": false,
+    "error": "E_VARINT_OVERFLOW"
+   }
+  },
+  {
+   "id": "X07",
+   "category": "invalid",
+   "description": "Children out of order (BOUND before REPR)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014028010f01000300000101bc89d897b2d29c3c20010201002c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_ORDER"
+   }
+  },
+  {
+   "id": "X08",
+   "category": "invalid",
+   "description": "Duplicate BOUND",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0152200102010028010f01000300000101bc89d897b2d29c3c28010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DUPLICATE"
+   }
+  },
+  {
+   "id": "X09",
+   "category": "invalid",
+   "description": "Missing BOUND",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c012e20010201002c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_MISSING"
+   }
+  },
+  {
+   "id": "X10",
+   "category": "invalid",
+   "description": "Both REPR and REPR_REF",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e3210010520010201000c014420010201002401010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DUPLICATE"
+   }
+  },
+  {
+   "id": "X11",
+   "category": "invalid",
+   "description": "DATA length does not match REPR (f64 scalar with 4 bytes)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013c200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010400000000",
+   "expect": {
+    "ok": false,
+    "error": "E_LENGTH"
+   }
+  },
+  {
+   "id": "X12",
+   "category": "invalid",
+   "description": "Bound magnitude count does not match element granularity (3 for 4 elements)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c016920010301010428011f0100030001010395d626e80b2e113e95d626e80b2e113e95d626e80b2e113e2c011b01111111111111111111111111111111110961726974682e616464340120000000000000f03f000000000000004000000000000008400000000000001040",
+   "expect": {
+    "ok": false,
+    "error": "E_SHAPE"
+   }
+  },
+  {
+   "id": "X13",
+   "category": "invalid",
+   "description": "Negative magnitude",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0140200102010028010f0100030000010195d626e80b2e11be2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X14",
+   "category": "invalid",
+   "description": "NaN magnitude",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0140200102010028010f01000300000101000000000000f87f2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X15",
+   "category": "invalid",
+   "description": "Negative zero magnitude",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0140200102010028010f0100030000010100000000000000802c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X16",
+   "category": "invalid",
+   "description": "delta greater than 1",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014920010201002801180300010000010195d626e80b2e113e000000000000f83f002c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X17",
+   "category": "invalid",
+   "description": "Unknown bound kind code 7",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013420010201002801030700032c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X18",
+   "category": "invalid",
+   "description": "trit5 data byte 243 (a control code, not data)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c012e2001030d01052801030000032c011b01111111111111111111111111111111110961726974682e616464340101f3",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X19",
+   "category": "invalid",
+   "description": "trit5 padding trits not zero (2 trits, last byte pads with -1)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c012e2001030d01022801030000032c011b01111111111111111111111111111111110961726974682e61646434010100",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X20",
+   "category": "invalid",
+   "description": "REPR_REF index out of range",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013f2401010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_REF"
+   }
+  },
+  {
+   "id": "X21",
+   "category": "invalid",
+   "description": "Digest does not match REPR and DATA",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c015820010201002801030000032c011b01111111111111111111111111111111110961726974682e616464340108000000000000f03f3801210138a6671881ad6ec4866cb93f082528fc456e28c176701aa77d30cad50e52cd16",
+   "expect": {
+    "ok": false,
+    "error": "E_DIGEST"
+   }
+  },
+  {
+   "id": "X22",
+   "category": "invalid",
+   "description": "Stream starts with VALUE, not HELLO",
+   "hex": "0c0140200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_FIRST"
+   }
+  },
+  {
+   "id": "X23",
+   "category": "invalid",
+   "description": "Invalid UTF-8 in PROV op",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0139200102010028010f01000300000101bc89d897b2d29c3c2c0114011111111111111111111111111111111102c3283401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_UTF8"
+   }
+  },
+  {
+   "id": "X24",
+   "category": "invalid",
+   "description": "Backward sense on an operation other than linalg.solve",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0151200103010102280117010103000001021656e79eaf03d23c1656e79eaf03d23c2c011b01111111111111111111111111111111110961726974682e616464340110000000000000f03f0000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X25",
+   "category": "invalid",
+   "description": "AFFINE on a float element type",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c014a20010c01004401070200010000003f28010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X26",
+   "category": "invalid",
+   "description": "Block dimension 0",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c015b200103010104280111010003000201000101000000000000f03f2c011b01111111111111111111111111111111110961726974682e6164643401200000000000000000000000000000000000000000000000000000000000000000",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X27",
+   "category": "invalid",
+   "description": "Second HELLO in a file stream",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320401260200000000000000000000000000000000180112066563612e78660101010764726166742e32",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "X28",
+   "category": "invalid",
+   "description": "Trailing byte after BOUND's fixed part does not form a record",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0141200102010028011001000300000101bc89d897b2d29c3c052c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_TRUNCATED"
+   }
+  },
+  {
+   "id": "X29",
+   "category": "invalid",
+   "description": "Session stream: VALUE before SELECT fixes the version",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e320c0140200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "X30",
+   "category": "invalid",
+   "description": "Session stream: SELECT chooses an eca.xf version this decoder does not read",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e3208012c00000000000000000000000000000000000000000000000000000000000000001c0109066563612e78660200",
+   "expect": {
+    "ok": false,
+    "error": "E_NO_COMMON"
+   }
+  },
+  {
+   "id": "X31",
+   "category": "invalid",
+   "description": "OFFER versions not in increasing order (initiator HELLO, so no file rule applies)",
+   "hex": "04012f000000000000000000000000000000000018011b066563612e78660102010764726166742e32010764726166742e31",
+   "expect": {
+    "ok": false,
+    "error": "E_ORDER"
+   }
+  },
+  {
+   "id": "X32",
+   "category": "invalid",
+   "description": "Unknown element type code 99",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0140200102630028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X33",
+   "category": "invalid",
+   "description": "Empty stream (draft.2 sec 7: E_FIRST)",
+   "hex": "",
+   "expect": {
+    "ok": false,
+    "error": "E_FIRST"
+   }
+  },
+  {
+   "id": "X34",
+   "category": "invalid",
+   "description": "Second HELLO in a session stream (draft.2: one HELLO per stream)",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e3204012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e32",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "X35",
+   "category": "invalid",
+   "description": "SELECT in a file stream",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e3208013300000000000000000000000000000000000000000000000000000000000000001c0110066563612e7866010764726166742e32",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "X36",
+   "category": "invalid",
+   "description": "Second SELECT in a session stream",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e3208013300000000000000000000000000000000000000000000000000000000000000001c0110066563612e7866010764726166742e3208013300000000000000000000000000000000000000000000000000000000000000001c0110066563612e7866010764726166742e32",
+   "expect": {
+    "ok": false,
+    "error": "E_UNEXPECTED"
+   }
+  },
+  {
+   "id": "X37",
+   "category": "invalid",
+   "description": "Bound count 1000 with one (negative) magnitude present: count pre-check gives E_TRUNCATED",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01412001020100280110010003000001e807000000000000f0bf2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_TRUNCATED"
+   }
+  },
+  {
+   "id": "X38",
+   "category": "invalid",
+   "description": "Child out of order that is also unknown must-understand: E_ORDER wins",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0146200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000407f01004c0100",
+   "expect": {
+    "ok": false,
+    "error": "E_ORDER"
+   }
+  },
+  {
+   "id": "X39",
+   "category": "invalid",
+   "description": "Backward sense with block granularity of the wrong rank: the backward checks come first (E_DOMAIN)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c015720010301010228011a010103000202010101021656e79eaf03d23c1656e79eaf03d23c2c011e02111111111111111111111111111111110c6c696e616c672e736f6c7665340110000000000000f03f0000000000000040",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X40",
+   "category": "invalid",
+   "description": "AFFINE with element granularity: E_DOMAIN as the field is read",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013d20011105010244010b0201020000803f0000803f2801030000032c011b01111111111111111111111111111111110961726974682e6164643401020102",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X41",
+   "category": "invalid",
+   "description": "CHOICE label not of the form draft.N",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e3208013000000000000000000000000000000000000000000000000000000000000000001c010d066563612e7866010462657461",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "X42",
+   "category": "invalid",
+   "description": "CHOICEs not in increasing contract order",
+   "hex": "04012600a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1180112066563612e78660101010764726166742e3208014700000000000000000000000000000000000000000000000000000000000000001c0110066563612e7866010764726166742e321c0111076563612e726571010764726166742e31",
+   "expect": {
+    "ok": false,
+    "error": "E_ORDER"
+   }
+  },
+  {
+   "id": "U11",
+   "category": "unknown-field",
+   "description": "NOTE v2 before NOTE v1 in one VALUE: both kept, in wire order",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0148200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000403f0201783f010161",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "notes": [
+       {
+        "t": 63,
+        "v": 2,
+        "body": "78"
+       },
+       "a"
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U12",
+   "category": "unknown-field",
+   "description": "NOTE with invalid UTF-8: skipped like an unknown record (readers that know NOTE and readers that do not agree)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0145200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000403f0102c328",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "notes": [
+       {
+        "t": 63,
+        "v": 1,
+        "body": "c328"
+       }
+      ]
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U13",
+   "category": "unknown-field",
+   "description": "VERIFIED with an unknown verdict code inside PROV: skipped, not an error",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0154200102010028010f01000300000101bc89d897b2d29c3c2c012f01111111111111111111111111111111110961726974682e61646455011122222222222222222222222222222222093401080000000000000040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add",
+       "unknown": [
+        {
+         "t": 85,
+         "v": 1,
+         "body": "2222222222222222222222222222222209"
+        }
+       ]
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U14",
+   "category": "unknown-field",
+   "description": "GREASE record (type id 31+64k, safe-to-ignore) inside VALUE and at top level: skipped",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c0145200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e61646434010800000000000000407f01029e1ffd020100",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040",
+      "unknown": [
+       {
+        "t": 127,
+        "v": 1,
+        "body": "9e1f"
+       }
+      ]
+     },
+     {
+      "t": 381,
+      "v": 1,
+      "body": ""
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V20",
+   "category": "valid",
+   "description": "DIGEST over a REPR with NOTE children at two depths: the notes are excluded from the digest",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01772001270501023f010972657072206e6f74654401150200010000003f3f010b616666696e65206e6f74652801030000032c011b01111111111111111111111111111111110961726974682e61646434010201023801210179b1fde98143f7c810b898fc2bea219aa1e5dce67b04e0d4c9741e3f2c007d4a",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "i8",
+       "dims": [
+        2
+       ],
+       "affine": {
+        "stype": "f32",
+        "gran": "tensor",
+        "scales": [
+         0.5
+        ],
+        "notes": [
+         "affine note"
+        ]
+       },
+       "notes": [
+        "repr note"
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "exact",
+       "sense": "forward",
+       "derivation": "certified"
+      },
+      "data": "0102",
+      "digest": {
+       "alg": "sha256",
+       "hex": "79b1fde98143f7c810b898fc2bea219aa1e5dce67b04e0d4c9741e3f2c007d4a"
+      }
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V21",
+   "category": "valid",
+   "description": "A draft.1 file stream stays readable by a draft.2 reader (archival readability, meta-architecture M2)",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e310c0140200102010028010f01000300000101bc89d897b2d29c3c2c011b01111111111111111111111111111111110961726974682e6164643401080000000000000040",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.1"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        1e-16
+       ]
+      },
+      "data": "0000000000000040"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "U15",
+   "category": "unknown-field",
+   "description": "Unknown safe-to-ignore top-level record with type 2^61+1: its type appears as a decimal string",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e328180808080808080200100",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "2305843009213693953",
+      "v": 1,
+      "body": ""
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V22",
+   "category": "valid",
+   "description": "ERROR code 2^60+1: integers above 2^53-1 appear as decimal strings",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e321401168180808080808080100c667574757265206572726f72",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "ERROR",
+      "code": "1152921504606846977",
+      "detail": "future error"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "X43",
+   "category": "invalid",
+   "description": "Draft number above 2^32-1",
+   "hex": "04012f000000000000000000000000000000000018011b066563612e78660101011064726166742e34323934393637323936",
+   "expect": {
+    "ok": false,
+    "error": "E_DOMAIN"
+   }
+  },
+  {
+   "id": "V23",
+   "category": "valid",
+   "description": "Block granularity on a scalar: block rank 0, one granule",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c01412001020100280110010003000200010195d626e80b2e113e2c011b01111111111111111111111111111111110961726974682e616464340108000000000000f03f",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": []
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "max",
+       "gran": "block",
+       "block": [],
+       "mtype": "f64",
+       "eps": [
+        1e-09
+       ]
+      },
+      "data": "000000000000f03f"
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "V24",
+   "category": "valid",
+   "description": "Tensor granularity on an empty tensor: one granule",
+   "hex": "0401260200000000000000000000000000000000180112066563612e78660101010764726166742e320c013a2001040102000328010f0100030200010100000000000000002c011b01111111111111111111111111111111110961726974682e616464340100",
+   "expect": {
+    "ok": true,
+    "decoded": [
+     {
+      "t": "HELLO",
+      "role": "file",
+      "nonce": "00000000000000000000000000000000",
+      "offers": [
+       {
+        "contract": "eca.xf",
+        "min": 1,
+        "versions": [
+         {
+          "major": 1,
+          "label": "draft.2"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "t": "VALUE",
+      "repr": {
+       "t": "REPR",
+       "etype": "f64",
+       "dims": [
+        0,
+        3
+       ]
+      },
+      "prov": {
+       "t": "PROV",
+       "origin": "engine-output",
+       "producer": "11111111111111111111111111111111",
+       "op": "arith.add"
+      },
+      "bound": {
+       "kind": "abs",
+       "sense": "forward",
+       "derivation": "certified",
+       "norm": "l2",
+       "gran": "tensor",
+       "mtype": "f64",
+       "eps": [
+        0.0
+       ]
+      },
+      "data": ""
+     }
+    ],
+    "reencode_identical": true
+   }
+  },
+  {
+   "id": "R01",
+   "category": "relay",
+   "description": "After transforming a VALUE (e.g. re-encoding f64 as f32), keep unknown copy-safe children (0x7F) and drop unknown not-copy-safe ones (0x7D, 0x79)",
+   "unknown_types": [
+    121,
+    125,
+    127
+   ],
+   "expect": {
+    "keep": [
+     127
+    ]
+   }
+  }
+ ]
+}

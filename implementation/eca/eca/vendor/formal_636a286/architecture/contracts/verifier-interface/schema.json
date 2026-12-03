@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sq0.invalid/architecture/contracts/verifier-interface/schema.json",
+  "title": "eca.verifier 1.0.0-draft.1: verifier descriptor",
+  "description": "Structural schema. Unknown members outside 'advisory' are must-understand (SPEC.md sec 2).",
+  "$defs": {
+    "version": {"type": "object", "properties": {"major": {"type": "integer", "minimum": 0}, "label": {"type": "string", "pattern": "^(|draft\\.[1-9][0-9]*)$"}}, "required": ["major", "label"], "additionalProperties": false},
+    "poly": {"type": "object", "properties": {"terms": {"type": "array", "items": {"type": "object", "properties": {
+      "coef": {"type": "number", "minimum": 0}, "pow": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}},
+      "required": ["coef", "pow"], "additionalProperties": false}}}, "required": ["terms"], "additionalProperties": false},
+    "check": {"type": "object", "properties": {
+      "op": {"type": "string"},
+      "certifies": {"type": "object", "properties": {
+        "sense": {"enum": ["forward", "backward"]}, "kind": {"enum": ["exact", "abs", "rel", "prob.abs", "prob.rel", "dist.moments", "unknown"]},
+        "norm": {"enum": ["max", "l1", "l2"]}, "gran": {"oneOf": [{"enum": ["tensor", "element"]}, {"type": "object", "properties": {"block": {"type": "array", "items": {"type": "integer", "minimum": 1}}}, "required": ["block"], "additionalProperties": false}]}},
+        "required": ["sense", "kind", "norm", "gran"], "additionalProperties": false},
+      "derivation": {"enum": ["claimed", "modelled", "measured", "certified"]},
+      "method": {"type": "string", "pattern": "^(residual-rigal-gaches|residual-approx-inverse|residual-condition-estimate|exact-recompute|redundant-execution|patch-policy|x-[a-z0-9-]+\\.[a-z0-9.-]+)$"},
+      "precision": {"type": "object", "properties": {"etype": {"type": "string"}, "u": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}}, "required": ["u"], "additionalProperties": false},
+      "needs": {"type": "array", "items": {"enum": ["inputs", "factorization", "reexecution", "seed"]}, "uniqueItems": true},
+      "cost_model": {"type": "object", "properties": {"time_ns": {"$ref": "#/$defs/poly"}, "energy_j": {"$ref": "#/$defs/poly"}, "memory_bytes": {"$ref": "#/$defs/poly"},
+        "kind": {"enum": ["upper", "expected"]}, "provenance": {"enum": ["claimed", "measured"]}, "evidence": {"type": "array", "items": {"type": "string"}}},
+        "required": ["kind", "provenance"], "additionalProperties": false}},
+      "required": ["op", "certifies", "derivation", "method", "precision", "needs", "cost_model"], "additionalProperties": false}
+  },
+  "type": "object",
+  "properties": {
+    "contract": {"const": "eca.verifier"},
+    "version": {"$ref": "#/$defs/version"},
+    "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "name": {"type": "string"},
+    "implementation": {"type": "object", "properties": {"lineage": {"type": "string", "minLength": 1}, "version": {"type": "string"}, "source": {"type": "string"}}, "required": ["lineage", "version"], "additionalProperties": false},
+    "trust_domain": {"type": "string"},
+    "checks": {"type": "array", "items": {"$ref": "#/$defs/check"}, "minItems": 1},
+    "advisory": {"type": "object"}
+  },
+  "required": ["contract", "version", "id", "name", "implementation", "trust_domain", "checks"],
+  "additionalProperties": false
+}

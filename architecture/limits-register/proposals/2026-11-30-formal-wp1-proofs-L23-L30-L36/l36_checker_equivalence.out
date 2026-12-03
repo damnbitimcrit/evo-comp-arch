@@ -1,0 +1,29 @@
+== Part A: clocked checkers against the reject-all checker ==
+PASS A1 D_M differs from reject-all first at input length t (M halts at t), and nowhere up to length 12 when M provably never halts: 2841560 machines (1 to 4 instructions), 0 uncertified
+  inequivalent pairs (D_M, reject-all) by length of the shortest distinguishing input: 0: 69560, 1: 50836, 2: 24728, 3: 6992, 4: 804, 5: 132
+  a test suite of every input shorter than 1 misses 83492 inequivalent pairs
+  a test suite of every input shorter than 2 misses 32656 inequivalent pairs
+  a test suite of every input shorter than 3 misses 7928 inequivalent pairs
+  a test suite of every input shorter than 4 misses 936 inequivalent pairs
+  a test suite of every input shorter than 5 misses 132 inequivalent pairs
+PASS A2 every inequivalent pair is refuted by some finite input (differential testing refutes; it never confirms the equivalent ones)
+== Part B: finite domain {eps} without totality ==
+  step budget 0: 83492 wrong verdicts
+  step budget 1: 32656 wrong verdicts
+  step budget 2: 7928 wrong verdicts
+  step budget 3: 936 wrong verdicts
+  step budget 4: 132 wrong verdicts
+  step budget 5: 0 wrong verdicts
+PASS B1 a budgeted exhaustive comparison errs exactly on machines halting after the budget
+== Part C: DFA equivalence ==
+  DFAs enumerated: {1: 2, 2: 64, 3: 5832}; distinct languages by minimal size: {1: 2, 2: 24, 3: 1028}
+PASS C1 distinct languages (<= 3 states) differ on a string of length <= m + n - 2: 554931 language pairs
+  longest shortest-distinguishing string by (m, n): (1, 1): 0 (bound 0), (1, 2): 1 (bound 1), (1, 3): 2 (bound 2), (2, 2): 2 (bound 2), (2, 3): 3 (bound 3), (3, 3): 4 (bound 4)
+PASS C2 the bound m + n - 2 is attained for every (m, n) with m, n <= 3
+PASS C3 product decision equals brute-force comparison up to length m + n - 2 (and up to m + n + 3) on all 4356 pairs of DFAs with <= 2 states
+== Part D: EP T1 input domains ==
+  replacement patterns: 2-byte 65536, 4-byte 4294967296
+  equal-length (fault, patch) pairs: 2-byte 4294967296, 4-byte 18446744073709551616
+  at an assumed 1e9 comparisons per second, 2^64 pairs take 584.5 years
+PASS D1 arithmetic
+== ALL PASS ==

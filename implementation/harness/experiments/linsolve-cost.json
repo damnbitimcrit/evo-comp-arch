@@ -1,0 +1,12 @@
+{
+  "name": "linsolve-verifier-cost",
+  "description": "Wall time of each linear-solve verifier route against the numpy/LAPACK solve it checks, paired per repetition.",
+  "module": "sq0h.experiments.linsolve_cost",
+  "grid": {"cls": ["gaussian"], "n": [32, 128, 512]},
+  "warmup": 2,
+  "reps": 21,
+  "seed": 20261130,
+  "level": 0.95,
+  "env": {"OPENBLAS_NUM_THREADS": "1", "OMP_NUM_THREADS": "1", "MKL_NUM_THREADS": "1"},
+  "keep_samples_up_to": 200
+}

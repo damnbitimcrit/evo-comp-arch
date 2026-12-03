@@ -1,0 +1,381 @@
+{
+ "contract": "eca.verifier",
+ "version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "id": "6f6a0ce1e0e0fd7ef07ec61e872a7ef2",
+ "name": "STANDIN-recompute",
+ "implementation": {
+  "lineage": "sq0-ref-impl",
+  "version": "0.1.0+numpy2.5.3"
+ },
+ "trust_domain": "local",
+ "checks": [
+  {
+   "op": "arith.add",
+   "certifies": {
+    "sense": "forward",
+    "kind": "abs",
+    "norm": "max",
+    "gran": "element"
+   },
+   "derivation": "certified",
+   "method": "exact-recompute",
+   "precision": {
+    "etype": "f64",
+    "u": 1.1102230246251565e-16
+   },
+   "needs": [
+    "inputs"
+   ],
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 10000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.832e-10,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 2048.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   }
+  },
+  {
+   "op": "arith.mul",
+   "certifies": {
+    "sense": "forward",
+    "kind": "abs",
+    "norm": "max",
+    "gran": "element"
+   },
+   "derivation": "certified",
+   "method": "exact-recompute",
+   "precision": {
+    "etype": "f64",
+    "u": 1.1102230246251565e-16
+   },
+   "needs": [
+    "inputs"
+   ],
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 10000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.832e-10,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 2048.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   }
+  },
+  {
+   "op": "linalg.matvec",
+   "certifies": {
+    "sense": "forward",
+    "kind": "abs",
+    "norm": "max",
+    "gran": "element"
+   },
+   "derivation": "certified",
+   "method": "exact-recompute",
+   "precision": {
+    "etype": "f64",
+    "u": 1.1102230246251565e-16
+   },
+   "needs": [
+    "inputs"
+   ],
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 50000.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 10000.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 9.44e-11,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   }
+  },
+  {
+   "op": "linalg.matmul",
+   "certifies": {
+    "sense": "forward",
+    "kind": "abs",
+    "norm": "max",
+    "gran": "element"
+   },
+   "derivation": "certified",
+   "method": "exact-recompute",
+   "precision": {
+    "etype": "f64",
+    "u": 1.1102230246251565e-16
+   },
+   "needs": [
+    "inputs"
+   ],
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 50000.0,
+       "pow": {
+        "k": 1
+       }
+      },
+      {
+       "coef": 50000.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 9.44e-11,
+       "pow": {
+        "k": 1,
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "k": 1,
+        "m": 1
+       }
+      },
+      {
+       "coef": 256.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 512.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   }
+  },
+  {
+   "op": "convert",
+   "certifies": {
+    "sense": "forward",
+    "kind": "abs",
+    "norm": "max",
+    "gran": "element"
+   },
+   "derivation": "certified",
+   "method": "exact-recompute",
+   "precision": {
+    "etype": "f64",
+    "u": 1.1102230246251565e-16
+   },
+   "needs": [
+    "inputs"
+   ],
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 10000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.832e-10,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 2048.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   }
+  }
+ ],
+ "advisory": {
+  "stand-in": "STAND-IN for verifiers no other session provides yet; written by the proposer (ref-impl), same lineage and process as the engines it checks. Its independence is derived per fault model by eca/verifiers/independence.py, never declared.",
+  "statement": "eps_i >= |y_i - f(val(inputs))_i| by exact integer arithmetic (rounded up once), composed with the inputs' bounds by compose.propagate; derivation = min(certified, inputs' derivations)",
+  "paths": "exact up to config exact_max_terms terms, else BA64 interval enclosure (sound, looser; needs inputs that are exactly binary64)",
+  "cost_models": "time_ns and memory_bytes: deliberately generous upper bounds for the Python prototype, uncalibrated (provenance claimed); energy_j: energy PROXY (ref-impl eca/energy.py; constants [unverified]) with an [unverified] per-term multiplier (4 multiplies + 8 adds)"
+ }
+}

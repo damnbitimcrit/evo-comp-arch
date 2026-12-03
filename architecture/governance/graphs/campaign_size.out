@@ -1,0 +1,14 @@
+1. Seeded defects per reviewer for a 95% Wilson interval of half-width h
+   catch rate | h=0.10 | h=0.15
+   0.5        |     93 |     39
+   0.6        |     89 |     38
+   0.7        |     78 |     33
+   0.8        |     60 |     26
+   0.9        |     37 |     17
+2. Defects judged by both reviewers, for 80% power (one-sided alpha 0.05) to detect excess co-miss
+   miss rates m1=m2 | p0 = m1*m2 | p1 (co-miss) | n   | critical k | exact power
+   0.2              | 0.04       | 0.10         | 124 |         10 | 0.805
+   0.2              | 0.04       | 0.15         |  52 |          6 | 0.812
+   0.3              | 0.09       | 0.15         | 199 |         26 | 0.805
+   0.3              | 0.09       | 0.20         |  72 |         12 | 0.801
+   0.4              | 0.16       | 0.25         | 140 |         31 | 0.809

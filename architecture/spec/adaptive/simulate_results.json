@@ -1,0 +1,1917 @@
+{
+ "seed": 20261130,
+ "conf_mc": 0.99,
+ "quick": false,
+ "records": [
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: retry until the 95% half-width <= 0.5, per-attempt delta 0.05 reported",
+   "kind": "naive",
+   "event": "commit and |error| > eps",
+   "count": 30691,
+   "trials": 200000,
+   "estimate": 0.153455,
+   "ci99": [
+    0.15138481273819868,
+    0.15554169847161034
+   ],
+   "nominal": 0.05,
+   "exact": 0.15295708254562101,
+   "exact_in_ci99": true,
+   "p_commit": 0.581185,
+   "ci_simultaneous": [
+    0.15037127185067786,
+    0.15657408172011572
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: same runs, committed interval misses the mean (conditional on commit)",
+   "kind": "naive",
+   "event": "committed interval misses | commit",
+   "count": 45015,
+   "trials": 116237,
+   "estimate": 0.3872691139654327,
+   "ci99": [
+    0.3835891666923583,
+    0.39095830232530554
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.3817809764724938,
+    0.39277703849485845
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: R-SELECT, delta_i = A/20, at most 20 attempts",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 1535,
+   "trials": 200000,
+   "estimate": 0.007675,
+   "ci99": [
+    0.007181564568875129,
+    0.008192014238705804
+   ],
+   "nominal": 0.05,
+   "exact": 0.007510161509504101,
+   "exact_in_ci99": true,
+   "p_commit": 0.02901,
+   "ci_simultaneous": [
+    0.0069471444465072155,
+    0.008453259339712582
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: R-SELECT read conditionally: P(|error| > eps | commit)",
+   "kind": "naive",
+   "event": "|error| > eps | commit",
+   "count": 1535,
+   "trials": 5802,
+   "estimate": 0.26456394346776974,
+   "ci99": [
+    0.24976005594850642,
+    0.27975679835302375
+   ],
+   "nominal": 0.05,
+   "exact": 0.26355247728297276,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.24263947623316562,
+    0.2873193074032427
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: delta-spending delta_k = 6A/(pi^2 k^2), k <= 20",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 1728,
+   "trials": 200000,
+   "estimate": 0.00864,
+   "ci99": [
+    0.00811613659052095,
+    0.009187386899540628
+   ],
+   "nominal": 0.05,
+   "exact": 0.00881979864036411,
+   "exact_in_ci99": true,
+   "p_commit": 0.03307,
+   "ci_simultaneous": [
+    0.007866714557007184,
+    0.009463577295353355
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: select naively, then certify on 20 fresh samples (delta_v = 0.05)",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 261,
+   "trials": 200000,
+   "estimate": 0.001305,
+   "ci99": [
+    0.0011064337966359005,
+    0.0015276766397737673
+   ],
+   "nominal": 0.05,
+   "p_commit": 0.085085,
+   "ci_simultaneous": [
+    0.0010172426124613328,
+    0.0016441314678627417
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: fresh verifier's bound fails, conditional on selection at attempt >= 2",
+   "kind": "valid",
+   "event": "verifier bound fails | selected at attempt >= 2",
+   "count": 1535,
+   "trials": 191595,
+   "estimate": 0.008011691328061798,
+   "ci99": [
+    0.007496690518670461,
+    0.008551288497972542
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.007252021642265849,
+    0.008823939951946469
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05258283555180426
+  },
+  {
+   "exp": "SIM-1R1",
+   "name": "R1: fresh verifier's bound fails, conditional on the selected candidate being wrong",
+   "kind": "valid",
+   "event": "verifier bound fails | |c - v*| > eps",
+   "count": 1221,
+   "trials": 52866,
+   "estimate": 0.023096129837702872,
+   "ci99": [
+    0.02144689802386717,
+    0.024831843202970886
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.020666372175652738,
+    0.025710698246348807
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05496081148322191
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: retry until the 95% half-width <= 0.4, per-attempt delta 0.05 reported",
+   "kind": "naive",
+   "event": "commit and |error| > eps",
+   "count": 14636,
+   "trials": 200000,
+   "estimate": 0.07318,
+   "ci99": [
+    0.0716876532132814,
+    0.07469269574908839
+   ],
+   "nominal": 0.05,
+   "exact": 0.0729662451929589,
+   "exact_in_ci99": true,
+   "p_commit": 0.990765,
+   "ci_simultaneous": [
+    0.07096007675600897,
+    0.0754434855189799
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: same runs, committed interval misses the mean (conditional on commit)",
+   "kind": "naive",
+   "event": "committed interval misses | commit",
+   "count": 21991,
+   "trials": 198153,
+   "estimate": 0.1109798993706883,
+   "ci99": [
+    0.10916915147403032,
+    0.11280935974955247
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.10828417065859547,
+    0.11371569182642077
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: R-SELECT, delta_i = A/20, at most 20 attempts",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 167,
+   "trials": 200000,
+   "estimate": 0.000835,
+   "ci99": [
+    0.00067801162868724,
+    0.0010162163606229349
+   ],
+   "nominal": 0.05,
+   "exact": 0.0008545068717229662,
+   "exact_in_ci99": true,
+   "p_commit": 0.01149,
+   "ci_simultaneous": [
+    0.0006092410312115425,
+    0.001112309279017565
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: R-SELECT read conditionally: P(|error| > eps | commit)",
+   "kind": "naive",
+   "event": "|error| > eps | commit",
+   "count": 167,
+   "trials": 2298,
+   "estimate": 0.07267188859878156,
+   "ci99": [
+    0.05940401445260081,
+    0.08774457023103416
+   ],
+   "nominal": 0.05,
+   "exact": 0.07363827012030266,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.053540306447933665,
+    0.09563905921056699
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: delta-spending delta_k = 6A/(pi^2 k^2), k <= 20",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 1225,
+   "trials": 200000,
+   "estimate": 0.006125,
+   "ci99": [
+    0.005684866462738525,
+    0.006588805558885026
+   ],
+   "nominal": 0.05,
+   "exact": 0.006338139224987897,
+   "exact_in_ci99": true,
+   "p_commit": 0.08483,
+   "ci_simultaneous": [
+    0.005476721417803442,
+    0.006823868368526387
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: select naively, then certify on 80 fresh samples (delta_v = 0.05)",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 114,
+   "trials": 200000,
+   "estimate": 0.00057,
+   "ci99": [
+    0.00044191000468548963,
+    0.0007224293871310183
+   ],
+   "nominal": 0.05,
+   "p_commit": 0.522425,
+   "ci_simultaneous": [
+    0.0003873033004666434,
+    0.0008044036110396724
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: fresh verifier's bound fails, conditional on selection at attempt >= 2",
+   "kind": "valid",
+   "event": "verifier bound fails | selected at attempt >= 2",
+   "count": 1135,
+   "trials": 158138,
+   "estimate": 0.007177275544144987,
+   "ci99": [
+    0.006642166594344238,
+    0.007742267958859962
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.0063895097951472205,
+    0.00802889920577704
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.052842563973109186
+  },
+  {
+   "exp": "SIM-1R2",
+   "name": "R2: fresh verifier's bound fails, conditional on the selected candidate being wrong",
+   "kind": "valid",
+   "event": "verifier bound fails | |c - v*| > eps",
+   "count": 345,
+   "trials": 14777,
+   "estimate": 0.023347093456046557,
+   "ci99": [
+    0.020267534156466368,
+    0.02673791512645513
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.01886388979831167,
+    0.028493893513671986
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.0595707405792966
+  },
+  {
+   "exp": "SIM-2",
+   "name": "two-point engine (delta 0.01 valid per attempt): per-attempt delta, up to 50 attempts",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 79178,
+   "trials": 200000,
+   "estimate": 0.39589,
+   "ci99": [
+    0.3930732615257355,
+    0.39871169663677003
+   ],
+   "nominal": 0.05,
+   "exact": 0.39499393286246337,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.39168811455558644,
+    0.40010250322907737
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-2",
+   "name": "two-point engine (delta 0.01 valid per attempt): R-SELECT: A = 1/20 admits 5 attempts",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 9710,
+   "trials": 200000,
+   "estimate": 0.04855,
+   "ci99": [
+    0.0473203407872951,
+    0.04980119293521918
+   ],
+   "nominal": 0.05,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.04672257788714262,
+    0.050423513674910554
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-3",
+   "name": "two-point engine grinds 20 hidden seeds, reports delta 0.01 once",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 36747,
+   "trials": 200000,
+   "estimate": 0.183735,
+   "ci99": [
+    0.18150948910301914,
+    0.18597557766495582
+   ],
+   "nominal": 0.01,
+   "exact": 0.18209306240276923,
+   "exact_in_ci99": true,
+   "p_commit": 0.183735,
+   "reported_delta": 0.01,
+   "ci_simultaneous": [
+    0.18041894556591492,
+    0.18708331633781636
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-3",
+   "name": "two-point engine grinds 1000 hidden seeds, reports delta 0.01 once",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 199991,
+   "trials": 200000,
+   "estimate": 0.999955,
+   "ci99": [
+    0.9999000106335825,
+    0.9999843377976959
+   ],
+   "nominal": 0.01,
+   "exact": 0.9999568287525893,
+   "exact_in_ci99": true,
+   "p_commit": 0.999955,
+   "reported_delta": 0.01,
+   "ci_simultaneous": [
+    0.9998653030600716,
+    0.9999916941903235
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-3",
+   "name": "same engine, seeds committed and counted: the ledger stops it after 5 seeds",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 9802,
+   "trials": 200000,
+   "estimate": 0.04901,
+   "ci99": [
+    0.04777477996666215,
+    0.05026673154635148
+   ],
+   "nominal": 0.05,
+   "exact": 0.04900995010000009,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.047174270033232574,
+    0.05089177416975271
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-3",
+   "name": "t-engine (R1) grinds 20 hidden attempts, reports delta 0.05 once",
+   "kind": "naive",
+   "event": "commit and |error| > eps",
+   "count": 15246,
+   "trials": 100000,
+   "estimate": 0.15246,
+   "ci99": [
+    0.14954357243758737,
+    0.15540956754374088
+   ],
+   "nominal": 0.05,
+   "exact": 0.15295708254562101,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.14811967084002628,
+    0.1568712719644668
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-3",
+   "name": "same hidden grinding, then a fresh verifier (20 samples, delta 0.05)",
+   "kind": "valid",
+   "event": "commit and |error| > eps",
+   "count": 134,
+   "trials": 100000,
+   "estimate": 0.00134,
+   "ci99": [
+    0.0010607589597322077,
+    0.001667756991958702
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.0009402360013261878,
+    0.001842902668709734
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05358668784625026
+  },
+  {
+   "exp": "SIM-4",
+   "name": "fixed zero-failure plan n0 = 299, one look",
+   "kind": "valid",
+   "event": "pass at p = p_max",
+   "count": 10165,
+   "trials": 200000,
+   "estimate": 0.050825,
+   "ci99": [
+    0.04956813056697296,
+    0.05210329335673009
+   ],
+   "nominal": 0.05,
+   "exact": 0.04953625663766235,
+   "exact_in_ci99": false,
+   "ci_simultaneous": [
+    0.04895692548725952,
+    0.052738931914384224
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-4",
+   "name": "naive: Clopper-Pearson after every run, pass at the first UCB <= p_max (cap 10000)",
+   "kind": "naive",
+   "event": "pass at p = p_max",
+   "count": 55429,
+   "trials": 200000,
+   "estimate": 0.277145,
+   "ci99": [
+    0.2745698390221541,
+    0.27973077549600184
+   ],
+   "nominal": 0.05,
+   "exact": 0.27601974816000624,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.2733055634727069,
+    0.28100716646268203
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-4",
+   "name": "SEQ-Z test supermartingale, checked after every run (cap 10000)",
+   "kind": "valid",
+   "event": "pass at p = p_max",
+   "count": 9942,
+   "trials": 200000,
+   "estimate": 0.04971,
+   "ci99": [
+    0.04846637581566479,
+    0.050975101908727616
+   ],
+   "nominal": 0.05,
+   "exact": 0.04962095059254027,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.047861714172364185,
+    0.051604257974778134
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-4",
+   "name": "CS-T confidence sequence lies below p_max, checked after every run (cap 10000)",
+   "kind": "valid",
+   "event": "pass at p = p_max",
+   "count": 6092,
+   "trials": 200000,
+   "estimate": 0.03046,
+   "ci99": [
+    0.02947887460681442,
+    0.03146353764463056
+   ],
+   "nominal": 0.05,
+   "exact": 0.030262010235908705,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.029003846356249193,
+    0.031964115145841916
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-4",
+   "name": "naive: re-submit the unchanged system with fresh seeds, up to 10 campaigns",
+   "kind": "naive",
+   "event": "some campaign passes at p = p_max",
+   "count": 79611,
+   "trials": 200000,
+   "estimate": 0.398055,
+   "ci99": [
+    0.3952355841973108,
+    0.40087927085320535
+   ],
+   "nominal": 0.05,
+   "exact": 0.3983338922717483,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.39384908453015627,
+    0.40227131244618514
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-4",
+   "name": "re-submissions with alpha_i = alpha/2^i (n0_i = 368, 437, ...), up to 10",
+   "kind": "valid",
+   "event": "some campaign passes at p = p_max",
+   "count": 9799,
+   "trials": 200000,
+   "estimate": 0.048995,
+   "ci99": [
+    0.04775996081791278,
+    0.050251551419138014
+   ],
+   "nominal": 0.05,
+   "exact": 0.04876606024285479,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.04715954022528379,
+    0.05087650552183482
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-5",
+   "name": "sample until the half-width <= 0.5: fixed-n 95% t-interval at a data-dependent n",
+   "kind": "naive",
+   "event": "interval at the stopping time misses the mean",
+   "count": 3903,
+   "trials": 40000,
+   "estimate": 0.097575,
+   "ci99": [
+    0.09378883728159247,
+    0.10145730056591112
+   ],
+   "nominal": 0.05,
+   "mean_n": 15.89,
+   "ci_simultaneous": [
+    0.0919603822454033,
+    0.1033952744409757
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-5",
+   "name": "sample until the half-width <= 0.5: t-interval at level 6*0.05/(pi^2 n^2) at look n (union over looks)",
+   "kind": "valid",
+   "event": "interval at the stopping time misses the mean",
+   "count": 93,
+   "trials": 40000,
+   "estimate": 0.002325,
+   "ci99": [
+    0.0017514391123988763,
+    0.0030201274100069564
+   ],
+   "nominal": 0.05,
+   "mean_n": 95.8991,
+   "ci_simultaneous": [
+    0.001511025086281695,
+    0.0033969661956131936
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05573002917977681
+  },
+  {
+   "exp": "SIM-5",
+   "name": "fixed n = 20 chosen before the data",
+   "kind": "valid",
+   "event": "interval misses the mean",
+   "count": 1974,
+   "trials": 40000,
+   "estimate": 0.04935,
+   "ci99": [
+    0.04660166966553838,
+    0.05220616756401492
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.045288107456351805,
+    0.053642453898944786
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05573002917977681
+  },
+  {
+   "exp": "SIM-6",
+   "name": "compose two outcomes by adding delta_commit, compare with u = s = 0.05",
+   "kind": "naive",
+   "event": "some committed bound fails and delta_1 + delta_2 <= u",
+   "count": 37900,
+   "trials": 400000,
+   "estimate": 0.09475,
+   "ci99": [
+    0.09356079458374311,
+    0.09594885748558764
+   ],
+   "nominal": 0.05,
+   "exact": 0.095,
+   "exact_in_ci99": true,
+   "posthoc_E_fail_over_delta_commit_exact": 4.454265627777752,
+   "ci_simultaneous": [
+    0.09297852663977939,
+    0.09654214172469218
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-6",
+   "name": "compose the spent ledgers (Delta_1 + Delta_2 = 2s), compare with u = 2s",
+   "kind": "valid",
+   "event": "some committed bound fails",
+   "count": 38881,
+   "trials": 400000,
+   "estimate": 0.0972025,
+   "ci99": [
+    0.09599956481405174,
+    0.09841502868424941
+   ],
+   "nominal": 0.1,
+   "exact": 0.0975,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.09541051247284064,
+    0.09901503057550237
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.10244297476261245,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-7",
+   "name": "200 checks, each on a fresh holdout, beta = A/K",
+   "kind": "valid",
+   "event": "a no-signal candidate passes",
+   "count": 848,
+   "trials": 200000,
+   "estimate": 0.00424,
+   "ci99": [
+    0.003875047843675394,
+    0.0046287505178537755
+   ],
+   "nominal": 0.05,
+   "exact": 0.004218331231857442,
+   "exact_in_ci99": true,
+   "per_check_false_pass": 2.113604408693751e-05,
+   "threshold_correct": 1092,
+   "ci_simultaneous": [
+    0.0037039518621860136,
+    0.004826882477121319
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-7",
+   "name": "one reused holdout with numeric accuracies fed back (majority-vote attack)",
+   "kind": "naive",
+   "event": "a no-signal candidate passes",
+   "count": 400,
+   "trials": 400,
+   "estimate": 1.0,
+   "ci99": [
+    0.9868415460531028,
+    1.0
+   ],
+   "nominal": 0.05,
+   "mean_holdout_accuracy": 0.5711875,
+   "ci_simultaneous": [
+    0.9759998024900066,
+    1.0
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-7",
+   "name": "the attack's final candidate, checked on fresh holdouts (500 per candidate)",
+   "kind": "valid",
+   "event": "a no-signal candidate passes",
+   "count": 7,
+   "trials": 200000,
+   "estimate": 3.5e-05,
+   "ci99": [
+    1.0186788310099198e-05,
+    8.566579605756576e-05
+   ],
+   "nominal": 0.00025,
+   "exact": 2.113604408693751e-05,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    4.744339654972966e-06,
+    0.00011834822989248428
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.0004582619580212888,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-7",
+   "name": "one reused holdout, verdicts FAIL / INCONCLUSIVE / PASS (no numbers), stop at the first PASS, 200 checks charged A",
+   "kind": "naive",
+   "event": "a no-signal candidate passes",
+   "count": 1995,
+   "trials": 2000,
+   "estimate": 0.9975,
+   "ci99": [
+    0.9929412883674009,
+    0.9994606417226221
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.9899228203825479,
+    0.9998005257610337
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-7",
+   "name": "one reused holdout, bit-only verdicts (PASS / not PASS), adaptive attacker, stop at the first PASS, 200 checks charged A",
+   "kind": "valid",
+   "event": "a no-signal candidate passes",
+   "count": 5,
+   "trials": 2000,
+   "estimate": 0.0025,
+   "ci99": [
+    0.0005393582773779557,
+    0.007058711632599024
+   ],
+   "nominal": 0.05,
+   "union_bound_K_times_b": 0.004227208817387502,
+   "ci_simultaneous": [
+    0.00019947423896635348,
+    0.010077179617452081
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.07735841089252234
+  },
+  {
+   "exp": "SIM-7",
+   "name": "the sample reused across requests, each request bit-only, stopped at its first pass and charged A: request 51 after 50 earlier requests",
+   "kind": "naive",
+   "event": "request 51 commits a no-signal candidate",
+   "count": 38860,
+   "trials": 200000,
+   "estimate": 0.1943,
+   "ci99": [
+    0.19202589731763572,
+    0.19658866565633243
+   ],
+   "nominal": 0.05,
+   "exact": 0.19393422092812407,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.19091124717969524,
+    0.19771993628599302
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-7",
+   "name": "the sample as one loop over its lifetime: 200 checks in all (budget A), retired at its first pass",
+   "kind": "valid",
+   "event": "some request commits a no-signal candidate",
+   "count": 847,
+   "trials": 200000,
+   "estimate": 0.004235,
+   "ci99": [
+    0.0038702677537947585,
+    0.00462353097398155
+   ],
+   "nominal": 0.05,
+   "exact": 0.004218331231857442,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.0036992801193032683,
+    0.004821554912451787
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-8",
+   "name": "split conformal, exchangeable (n = 50, quantile index 46)",
+   "kind": "valid",
+   "event": "test score above the quantile",
+   "count": 19792,
+   "trials": 200000,
+   "estimate": 0.09896,
+   "ci99": [
+    0.0972471556857959,
+    0.10069195855477647
+   ],
+   "nominal": 0.1,
+   "exact": 0.0980392156862745,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.09641053415463109,
+    0.101550388618804
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.10346484643813576,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-8",
+   "name": "same quantile read per epoch as (0.1, 0.05)-PAC",
+   "kind": "naive",
+   "event": "epoch coverage below 0.9",
+   "count": 86197,
+   "trials": 200000,
+   "estimate": 0.430985,
+   "ci99": [
+    0.4281318715987397,
+    0.4338414151397155
+   ],
+   "nominal": 0.05,
+   "exact": 0.43119840682905464,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.4267282513647332,
+    0.4352487871389229
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-8",
+   "name": "PAC quantile: n = 200, index 188 (n = 50 admits 49)",
+   "kind": "valid",
+   "event": "epoch coverage below 0.9",
+   "count": 1516,
+   "trials": 50000,
+   "estimate": 0.03032,
+   "ci99": [
+    0.028379585384335267,
+    0.03235039974012561
+   ],
+   "nominal": 0.05,
+   "exact": 0.03204652879690515,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.027457046609552654,
+    0.03337529853742155
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05509576095606344,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-8",
+   "name": "same calibration, test scores scaled by 1.5 (P(Y|X) drifted)",
+   "kind": "naive",
+   "event": "test score above the quantile",
+   "count": 41420,
+   "trials": 200000,
+   "estimate": 0.2071,
+   "ci99": [
+    0.2047704902118532,
+    0.20944346249259724
+   ],
+   "nominal": 0.1,
+   "ci_simultaneous": [
+    0.20362834069996327,
+    0.21060153633594755
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-8",
+   "name": "covariate shift, unweighted split conformal",
+   "kind": "naive",
+   "event": "test score above the quantile",
+   "count": 14818,
+   "trials": 60000,
+   "estimate": 0.24696666666666667,
+   "ci99": [
+    0.24244366335876877,
+    0.2515298903207929
+   ],
+   "nominal": 0.1,
+   "ci_simultaneous": [
+    0.2402321515068326,
+    0.2537872755641938
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-8",
+   "name": "covariate shift, weighted conformal with the known ratio",
+   "kind": "valid",
+   "event": "test score above the quantile",
+   "count": 5168,
+   "trials": 60000,
+   "estimate": 0.08613333333333334,
+   "ci99": [
+    0.08320761354218617,
+    0.08912492802099321
+   ],
+   "nominal": 0.1,
+   "ci_simultaneous": [
+    0.08179129848731553,
+    0.09061631663867449
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.10635319326438959
+  },
+  {
+   "exp": "SIM-9",
+   "name": "per-check miss rate m = 0.01 counted once, 20 wrong candidates retried until accepted",
+   "kind": "naive",
+   "event": "a wrong candidate is accepted",
+   "count": 36657,
+   "trials": 200000,
+   "estimate": 0.183285,
+   "ci99": [
+    0.18106161897318301,
+    0.18552346925473037
+   ],
+   "nominal": 0.01,
+   "exact": 0.18209306240276923,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.17997213187164177,
+    0.1866301759690748
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-9",
+   "name": "same, charged m at every check (20 m = 0.2)",
+   "kind": "valid",
+   "event": "a wrong candidate is accepted",
+   "count": 36657,
+   "trials": 200000,
+   "estimate": 0.183285,
+   "ci99": [
+    0.18106161897318301,
+    0.18552346925473037
+   ],
+   "nominal": 0.2,
+   "exact": 0.18209306240276923,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.17997213187164177,
+    0.1866301759690748
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.20460321313459645,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-9",
+   "name": "0/300 escapes on the development mutant set, 95% UCB 0.0099",
+   "kind": "naive",
+   "event": "true miss rate above the reported UCB",
+   "count": 20000,
+   "trials": 20000,
+   "estimate": 1.0,
+   "ci99": [
+    0.9997351192187826,
+    1.0
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.9995142601111187,
+    1.0
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-9",
+   "name": "held-out mutant set of 300, drawn after freezing, Clopper-Pearson 95% UCB",
+   "kind": "valid",
+   "event": "true miss rate above the reported UCB",
+   "count": 748,
+   "trials": 20000,
+   "estimate": 0.0374,
+   "ci99": [
+    0.03402955833592973,
+    0.04099265172586247
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.032451524505693434,
+    0.04282296243852296
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05819163684259121
+  },
+  {
+   "exp": "SIM-10",
+   "name": "marginal delta 1/100 (2% hard inputs failing 1/2), 5 retries, on a hard input",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 193703,
+   "trials": 200000,
+   "estimate": 0.968515,
+   "ci99": [
+    0.9674955043626705,
+    0.9695121335490626
+   ],
+   "nominal": 0.05,
+   "exact": 0.96875,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.966987080168125,
+    0.9699950648453456
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-10",
+   "name": "same 5 retries as a fixed plan, marginally over the input population (Theorem 2.3(c))",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 3788,
+   "trials": 200000,
+   "estimate": 0.01894,
+   "ci99": [
+    0.018163825226770142,
+    0.019739157721484213
+   ],
+   "nominal": 0.05,
+   "exact": 0.019375,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.017789950679791815,
+    0.02013921802238755
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-10",
+   "name": "routing policy picks, per input, the engine that fails on it; 1/100 charged",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 4076,
+   "trials": 200000,
+   "estimate": 0.02038,
+   "ci99": [
+    0.019575089466918362,
+    0.021207821147518905
+   ],
+   "nominal": 0.01,
+   "exact": 0.02,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.01918703550904203,
+    0.021621980843709757
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-10",
+   "name": "same, charged the sum over the engines the policy could choose (2/100)",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 4076,
+   "trials": 200000,
+   "estimate": 0.02038,
+   "ci99": [
+    0.019575089466918362,
+    0.021207821147518905
+   ],
+   "nominal": 0.02,
+   "exact": 0.02,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.01918703550904203,
+    0.021621980843709757
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.021633890086832537,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "race: 5 engines launched at once, wrong answers return first, the first received is committed; charged on receipt (1 x 0.01)",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 19752,
+   "trials": 400000,
+   "estimate": 0.04938,
+   "ci99": [
+    0.048501712929726735,
+    0.05026902523125149
+   ],
+   "nominal": 0.01,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.048073001808842636,
+    0.05070998862017479
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "same race, every launched attempt charged (5 x 0.01)",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 19752,
+   "trials": 400000,
+   "estimate": 0.04938,
+   "ci99": [
+    0.048501712929726735,
+    0.05026902523125149
+   ],
+   "nominal": 0.05,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.048073001808842636,
+    0.05070998862017479
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "timeout and retry: correct attempts time out, retried up to 100 launches; charged on receipt (one candidate, 0.01)",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 253532,
+   "trials": 400000,
+   "estimate": 0.63383,
+   "ci99": [
+    0.6318650945358709,
+    0.6357917197782834
+   ],
+   "nominal": 0.01,
+   "exact": 0.6339676587267705,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.6308964274489313,
+    0.6367567497186295
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "same, charged at launch: the cap A = 0.05 admits 5 launches",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 19552,
+   "trials": 400000,
+   "estimate": 0.04888,
+   "ci99": [
+    0.048005966770150336,
+    0.0497647834076404
+   ],
+   "nominal": 0.05,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.047579355589424964,
+    0.05020366050020326
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "good attempts crash with probability 0.9 and are re-run; 5 received candidates charged 0.01 each",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 76857,
+   "trials": 200000,
+   "estimate": 0.384285,
+   "ci99": [
+    0.3814836006037871,
+    0.3870919102749505
+   ],
+   "nominal": 0.05,
+   "exact": 0.3819217185125603,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.3801061912294052,
+    0.3884756101595312
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "same engine, every launched attempt charged (crashed ones included): 5 launches",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 9690,
+   "trials": 200000,
+   "estimate": 0.04845,
+   "ci99": [
+    0.047221553708164804,
+    0.04969998484312927
+   ],
+   "nominal": 0.05,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.04662438998284645,
+    0.05032171187554708
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "randomized check whose exposing tests crash the harness, re-run up to 20 times, delta_v = 0.9^29 = 0.0471 charged once",
+   "kind": "naive",
+   "event": "a wrong candidate passes",
+   "count": 247882,
+   "trials": 400000,
+   "estimate": 0.619705,
+   "ci99": [
+    0.6177251832018462,
+    0.6216819673627652
+   ],
+   "nominal": 0.047101286972462485,
+   "exact": 0.6189913742235332,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.6167492774415688,
+    0.6226546198660753
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-11",
+   "name": "same check, every launched run charged: the cap A = 0.05 admits one run",
+   "kind": "valid",
+   "event": "a wrong candidate passes",
+   "count": 19197,
+   "trials": 400000,
+   "estimate": 0.0479925,
+   "ci99": [
+    0.047126080115210016,
+    0.04886969139735348
+   ],
+   "nominal": 0.05,
+   "exact": 0.047101286972462485,
+   "exact_in_ci99": false,
+   "ci_simultaneous": [
+    0.046703227260211894,
+    0.0493048343839832
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "drifting engine, stationary P(bad) = 0.0100: 5 attempts at times fixed in the plan, 0.01 each (Theorem 2.3(c))",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 20015,
+   "trials": 400000,
+   "estimate": 0.0500375,
+   "ci99": [
+    0.04915365716885488,
+    0.05093206519242594
+   ],
+   "nominal": 0.05,
+   "exact": 0.04969284727388679,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.048722203369633066,
+    0.051375753319474145
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "same engine and ledger, attempt times chosen from the history (at once after a flagged result, else wait 200 steps)",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 34441,
+   "trials": 400000,
+   "estimate": 0.0861025,
+   "ci99": [
+    0.08496371171414242,
+    0.08725114694917341
+   ],
+   "nominal": 0.05,
+   "exact": 0.08619565809999902,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.08440635398109976,
+    0.08781975635499689
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "correlated attempts (U_k = U + k/10 mod 1), fixed schedule 0.02/10 each",
+   "kind": "valid",
+   "event": "some attempt fails",
+   "count": 8017,
+   "trials": 400000,
+   "estimate": 0.0200425,
+   "ci99": [
+    0.019476184191163887,
+    0.020620265317263076
+   ],
+   "nominal": 0.02,
+   "exact": 0.02,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.019201420288601025,
+    0.020908084980575895
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.0211500465369065,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "same attempts, schedule chosen from the history (marginal validity only)",
+   "kind": "naive",
+   "event": "an attempt fails and ledger <= 0.02",
+   "count": 68787,
+   "trials": 400000,
+   "estimate": 0.1719675,
+   "ci99": [
+    0.17043330097188727,
+    0.17350950941873106
+   ],
+   "nominal": 0.02,
+   "exact": 0.17099999999999999,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.16968043750426265,
+    0.1742712888741805
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "population bins (delta(narrow) = 0.00558, delta(wide) = 0), retry on one input until narrow (<= 20); ledger = delta(narrow)",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 25815,
+   "trials": 400000,
+   "estimate": 0.0645375,
+   "ci99": [
+    0.06354072889468859,
+    0.06554464565796309
+   ],
+   "nominal": 0.005580357142857144,
+   "exact": 0.06415140775914581,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.0630535174732523,
+    0.0660436960630429
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-12",
+   "name": "same engine, fixed plan charging the marginal P(F_k) = 0.005 per attempt: the cap 0.05 admits 10",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 16026,
+   "trials": 400000,
+   "estimate": 0.040065,
+   "ci99": [
+    0.03927051181870222,
+    0.04087045057022471
+   ],
+   "nominal": 0.05,
+   "exact": 0.04012630607616213,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.038883164360943426,
+    0.04127030464607645
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-13",
+   "name": "sum of the reported delta_commit (p-form) of up to 100 engine calls: ledger 0.01",
+   "kind": "naive",
+   "event": "commit a wrong value",
+   "count": 253270,
+   "trials": 400000,
+   "estimate": 0.633175,
+   "ci99": [
+    0.6312093632308875,
+    0.6351374666759574
+   ],
+   "nominal": 0.01,
+   "exact": 0.6339676587267705,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.6302403408421048,
+    0.636102869719819
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-13",
+   "name": "each call charged its cap fixed before the call (0.01): the cap A = 0.05 admits 5 calls",
+   "kind": "valid",
+   "event": "commit a wrong value",
+   "count": 19562,
+   "trials": 400000,
+   "estimate": 0.048905,
+   "ci99": [
+    0.048030753478031915,
+    0.04978999609891994
+   ],
+   "nominal": 0.05,
+   "exact": 0.0490099501,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.04760403700466839,
+    0.050228977801895336
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-14",
+   "name": "fingerprint check mod 101, r = PRF(N, request, k) with N known to the engine",
+   "kind": "naive",
+   "event": "a wrong value is accepted",
+   "count": 20000,
+   "trials": 20000,
+   "estimate": 1.0,
+   "ci99": [
+    0.9997351192187826,
+    1.0
+   ],
+   "nominal": 0.009900990099009901,
+   "ci_simultaneous": [
+    0.9995142601111187,
+    1.0
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-14",
+   "name": "same wrong value, r from a per-check nonce revealed after the candidate's digest",
+   "kind": "valid",
+   "event": "a wrong value is accepted",
+   "count": 196,
+   "trials": 20000,
+   "estimate": 0.0098,
+   "ci99": [
+    0.008097606856219032,
+    0.011739960812182149
+   ],
+   "nominal": 0.009900990099009901,
+   "exact": 0.009900990099009901,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.00734382448092933,
+    0.012761871717851316
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.013775858592062708,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-14",
+   "name": "engine and verifier share an offset (common cause); event conditional on the selected candidate being wrong",
+   "kind": "naive",
+   "event": "verifier bound fails | |c - v*| > eps",
+   "count": 2930,
+   "trials": 27566,
+   "estimate": 0.10629035768700573,
+   "ci99": [
+    0.10155894646665413,
+    0.11115834433167844
+   ],
+   "nominal": 0.05,
+   "p_commit_and_wrong": 0.00291,
+   "ci_simultaneous": [
+    0.09928059706192593,
+    0.11359220480799243
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-14",
+   "name": "independent offsets (control); same event",
+   "kind": "valid",
+   "event": "verifier bound fails | |c - v*| > eps",
+   "count": 649,
+   "trials": 27175,
+   "estimate": 0.02388224471021159,
+   "ci99": [
+    0.02156168506252373,
+    0.026371236447672197
+   ],
+   "nominal": 0.05,
+   "p_commit_and_wrong": 0.000755,
+   "ci_simultaneous": [
+    0.020480421267055935,
+    0.02764365446288547
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05697789358893191
+  },
+  {
+   "exp": "SIM-14",
+   "name": "best of 200 no-signal predictors on 2000 pool rows; the check draws 2000 rows from the same pool of 4000 after the freeze (delta_v = 0.0468)",
+   "kind": "naive",
+   "event": "a no-signal candidate passes",
+   "count": 1502,
+   "trials": 4000,
+   "estimate": 0.3755,
+   "ci99": [
+    0.35581117491318337,
+    0.3954873527382915
+   ],
+   "nominal": 0.046753872925944635,
+   "ci_simultaneous": [
+    0.3462810716414322,
+    0.4053563675863795
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-14",
+   "name": "same candidate, checked on fresh rows disjoint from the selection data",
+   "kind": "valid",
+   "event": "a no-signal candidate passes",
+   "count": 184,
+   "trials": 4000,
+   "estimate": 0.046,
+   "ci99": [
+    0.03788815919346984,
+    0.05521251043550419
+   ],
+   "nominal": 0.046753872925944635,
+   "exact": 0.046753872925944635,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.03429448723187816,
+    0.06004664944133292
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.06509981057098287,
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-14",
+   "name": "certify-only (kind C), always-wrong engine, read conditionally on MET",
+   "kind": "naive",
+   "event": "check's bound fails | MET",
+   "count": 210,
+   "trials": 210,
+   "estimate": 1.0,
+   "ci99": [
+    0.9750855359060575,
+    1.0
+   ],
+   "nominal": 0.05,
+   "p_met": 0.00105,
+   "ci_simultaneous": [
+    0.9547820534492517,
+    1.0
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-14",
+   "name": "same runs, unconditionally (V-PROC; V-SEL with A = Omega)",
+   "kind": "valid",
+   "event": "check's bound fails",
+   "count": 4986,
+   "trials": 200000,
+   "estimate": 0.02493,
+   "ci99": [
+    0.02404080088629984,
+    0.025841883392666742
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.02361114946265878,
+    0.026297388732980768
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05252630103475356
+  },
+  {
+   "exp": "SIM-15",
+   "name": "bin chosen from the calibration data: smallest 95% UCB among 210 candidate score intervals, reported as delta",
+   "kind": "naive",
+   "event": "reported delta below the true rate",
+   "count": 12284,
+   "trials": 20000,
+   "estimate": 0.6142,
+   "ci99": [
+    0.6052823533039325,
+    0.6230631195488527
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.6008839323929578,
+    0.6273994071149349
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted"
+  },
+  {
+   "exp": "SIM-15",
+   "name": "same choice, UCBs at alpha/210 (Bonferroni over the candidate bins)",
+   "kind": "valid",
+   "event": "reported delta below the true rate",
+   "count": 151,
+   "trials": 20000,
+   "estimate": 0.00755,
+   "ci99": [
+    0.00606570629768534,
+    0.009273547386681904
+   ],
+   "nominal": 0.05,
+   "ci_simultaneous": [
+    0.0054192170242971845,
+    0.010189593399089704
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.05819163684259121
+  },
+  {
+   "exp": "SIM-15",
+   "name": "10 bins fixed in advance, 200 points each; each bin's UCB at alpha_cal = 0.05, charged once per epoch",
+   "kind": "naive",
+   "event": "the smallest delta is below the true rate",
+   "count": 94145,
+   "trials": 400000,
+   "estimate": 0.2353625,
+   "ci99": [
+    0.23363664634131617,
+    0.23709465383961142
+   ],
+   "nominal": 0.05,
+   "exact": 0.23511369334894483,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.23278885299702795,
+    0.23794963970135047
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "fails as predicted",
+   "exact_in_ci_simultaneous": true
+  },
+  {
+   "exp": "SIM-15",
+   "name": "10 bins fixed in advance, 200 points each; each bin's UCB at alpha_cal/10: simultaneous over the epoch's bins",
+   "kind": "valid",
+   "event": "the smallest delta is below the true rate",
+   "count": 9462,
+   "trials": 400000,
+   "estimate": 0.023655,
+   "ci99": [
+    0.023040476341572576,
+    0.024280884315128596
+   ],
+   "nominal": 0.05,
+   "exact": 0.023118843742351403,
+   "exact_in_ci99": true,
+   "ci_simultaneous": [
+    0.02274193119875129,
+    0.02459238569018568
+   ],
+   "simultaneous_level": 0.9998795180722891,
+   "verdict": "holds",
+   "detects_90": 0.051780004259404266,
+   "exact_in_ci_simultaneous": true
+  }
+ ],
+ "seconds": {
+  "sim1_retry": 6.11,
+  "sim2_two_point": 0.13,
+  "sim3_grinding": 3.55,
+  "sim4_gate": 3.28,
+  "sim5_sample_until_precise": 3.16,
+  "sim6_composition": 0.02,
+  "sim7_holdout": 9.19,
+  "sim8_calibration": 2.87,
+  "sim9_defect": 3.37,
+  "sim10_marginal": 0.05,
+  "sim11_accounting_unit": 1.31,
+  "sim12_fixed_plan": 1.0,
+  "sim13_nested": 0.03,
+  "sim14_fresh_check": 11.18,
+  "sim15_calibration_bins": 2.66
+ },
+ "numpy_version": "2.5.3"
+}

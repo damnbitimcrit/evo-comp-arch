@@ -1,0 +1,515 @@
+# Search titles and descriptions of the site's pages, keyed by source path.
+# Read by _includes/seo.html (<title>, meta description, Open Graph, JSON-LD), by the
+# list of all pages (_pages/contents.html) and, for pages whose document has no
+# top-level heading, as the visible h1 (_layouts/default.html). A title is set only
+# where the page would otherwise get no title of its own (no top-level heading, or one
+# below a comment) or share its title with another page; the documents themselves are
+# not changed. Descriptions say what each document contains,
+# keep its own status labels, and are 50 to 160 characters (checked by
+# .github/scripts/check_pages.py). A page without an entry falls back to the site
+# description, which the check reports as a warning.
+ARCHITECTURE.md:
+  description: "Diagrams of the target ECA design: contract waist, six-state lifecycle with seven rules, reserve-first loop, Ring −1 supervisor and three-gate build plan."
+LICENSING.md:
+  description: "MIT for independent ECA components (D17); GPL-2.0-or-later for new Xvisor-derived files where permitted (D-prior-art-02); Xvisor, llm.asm, llama.cpp credits."
+PUBLIC-SNAPSHOT.md:
+  description: "What this public snapshot of Square 0 leaves out and why, how redactions and links to private records are marked, and where the public evidence stops."
+README.md:
+  description: "Square 0 develops the Evolvable Computing Architecture (ECA): experimental contracts and models, a Python prototype, a harness, trit5 and a RISC-V bring-up."
+architecture/README.md:
+  description: "Index of ECA contracts, specifications, decision and limits registers, governance models and proposals, with research direction and Step 0 review links."
+architecture/contracts/README.md:
+  description: "Revision, schema and vector-count table for the experimental eca.xf, eca.req, eca.engine and eca.verifier drafts, and the rules every contract follows."
+architecture/contracts/engine-descriptor/CHANGELOG.md:
+  description: "Revision history of the eca.engine descriptor contract: one entry, 1.0.0-draft.1 (wire label draft.1), the first draft, dated 2026-11-30."
+architecture/contracts/engine-descriptor/SPEC.md:
+  description: "Experimental draft 1.0.0-draft.1 of eca.engine: operations, error and cost models, replay and verification hooks; unmeasured models are capped at claimed."
+architecture/contracts/exchange-format/CHANGELOG.md:
+  description: "eca.xf revisions: draft.1 with 78 vectors; draft.2 fixes a NOTE re-encoding defect, adds rules from blind Go and JavaScript implementations, 100 vectors."
+architecture/contracts/exchange-format/SPEC.md:
+  description: "Experimental draft 1.0.0-draft.2 of eca.xf: records for value, representation, uncertainty bound and provenance; version negotiation; measured overhead."
+architecture/contracts/exchange-format/security/GUARANTEES.md:
+  description: "Proposal: guarantees SG-1 to SG-13 for eca.xf sessions, stored streams and relays, and profile evidence rules. No profile admitted, no finding mitigated."
+architecture/contracts/exchange-format/security/models/record/pv/results.md:
+  description: "ProVerif results for Profile R session mode, unbounded sessions: 12 runs of base and mutant handshake and KCI models, each with its expected outcome."
+architecture/contracts/exchange-format/security/models/record/results.md:
+  description: "Bounded TLC runs of Profile R models RPSession, RPStored and RPLocal: properties pass, witnesses reached, mutants caught as expected, within bounds only."
+architecture/contracts/exchange-format/security/profile-record.md:
+  description: "Proposal for eca.xf Profile R (rp1): Noise XX handshake, AEAD record frames, COSE-signed stored streams. TLC (bounded) and ProVerif checks; not admitted."
+architecture/contracts/exchange-format/security/profile-transport.md:
+  description: "Proposal for eca.xf Profile T (t1): sessions inside mutually authenticated TLS 1.3 with an exporter channel binding. ProVerif and TLC models; not admitted."
+architecture/contracts/requirement/CHANGELOG.md:
+  description: "eca.req revision history: 1.0.0-draft.1 (2026-11-30), requirement and outcome documents, fourteen fields, on_unmet, min_versions, SAT-ACC and 50 vectors."
+architecture/contracts/requirement/SPEC.md:
+  description: "Experimental draft 1.0.0-draft.1 of eca.req: requirement and outcome documents for one result, fourteen fields, and the deterministic SAT-ACC predicate."
+architecture/contracts/verifier-interface/CHANGELOG.md:
+  description: "Revision history of the eca.verifier interface contract: one entry, 1.0.0-draft.1 (wire label draft.1), the first draft, dated 2026-11-30."
+architecture/contracts/verifier-interface/SPEC.md:
+  description: "Minimal experimental draft 1.0.0-draft.1 of eca.verifier: verifier descriptors, bounds a verifier establishes, lineage-based independence, method registry."
+architecture/coordination/README.md:
+  description: "D15 convention for per-workstream coordination files with dated Needs, Offers, Discoveries and Unification opportunities sections; set up by WP1."
+architecture/coordination/exp-framework.md:
+  description: "exp-framework's needs, offers and findings: Gate 1 harness requests, measurement log and linear-solve verifier, and negative results listed first."
+architecture/coordination/formal.md:
+  description: "formal's requests to other workstreams, its experimental contract drafts, and same-family model checks of wp1 state machines, labelled hypotheses."
+architecture/coordination/prior-art.md:
+  description: "prior-art's entries: citation checks, version pins, llm.asm Phase 06 licences, CVA6 H-extension status, patent landscape and D-prior-art-01 to -07 index."
+architecture/coordination/ref-impl.md:
+  description: "ref-impl's needs, offers and findings from Python emulated engines; negative result: the analog seed saved an iteration in 3 of 1,320 paired problems."
+architecture/decisions/D-exp-framework-01-gate1-hypervisor-state-faults.md:
+  description: "Approved: faults injected into hypervisor state (HS mode, hypervisor memory) form a separate resilience investigation, outside the Gate 1 predicate."
+architecture/decisions/D-exp-framework-02-gate1-qemu-gdbstub-injection.md:
+  description: "Approved: Gate 1 may inject faults via QEMU's gdbstub; each report states what injector and system under test share and which fault classes that can hide."
+architecture/decisions/D-exp-framework-03-heldout-secret-custody.md:
+  description: "Approved: custody rules for the secret seed of the held-out set linsys-heldout-v1, which is kept outside the repository. Custody details are not public."
+architecture/decisions/D-exp-framework-04-verification-economics.md:
+  description: "Investigation approved: verifier cost at equivalent guarantees. Python costs are not fundamental limits; reusing producer evidence may reduce independence."
+architecture/decisions/D-exp-framework-05-fault-classification-by-ownership.md:
+  description: "Approved: injected faults are classed by owner of the affected state, not privilege mode. Amendment 1 reports shared and excluded state as coverage gaps."
+architecture/decisions/D-formal-25-gate1-nontrapping-detection-reported.md:
+  description: "Approved G-1: Gate 1 reports non-trapping fault detection coverage (detection_N) with its confidence interval and sets no minimum (θ_N = 0)."
+architecture/decisions/D-formal-26-gate1-statistical-sample-sizes.md:
+  description: "Approved G-2: Gate 1 run counts follow from fault severity, outcome variability and required confidence; results are recorded as confidence intervals."
+architecture/decisions/D-formal-27-gate1-containment-separate-from-recovery.md:
+  description: "Approved G-3: a run expected to HALT passes if it halts cleanly and counts as containment, reported on its own line and never added to recovery."
+architecture/decisions/D-formal-28-evolvable-codes.md:
+  description: "Conditionally approved F-D6: unknowns refused per value, non-critical ones forwarded opaquely, critical ones block dependents, negotiation authenticated."
+architecture/decisions/D-formal-29-one-uncertainty-contract.md:
+  description: "Conditionally approved F-D7: formal's uncertainty kinds absorb wp1's mechanisms into one contract; disjoint src sets alone do not justify independence."
+architecture/decisions/D-formal-30-trit5-codes-inside-the-waist.md:
+  description: "Approved F-D8: the in-band trit5 control codes stay inside the waist as per-slot value states of a trit5c element type in the exchange format."
+architecture/decisions/D-formal-31-waivers-do-not-create-certainty.md:
+  description: "Approved F-D9, modified: a waiver accepts residual risk and yields WAIVED, never REQUIREMENT_MET; verifier defect allowance δ_defect has no zero default."
+architecture/decisions/D-formal-32-control-codes-243-246.md:
+  description: "Resolves wp1 Q5: code 243 needs a stream declaring compatible semantics; code 246 suspends the calibration epoch; dependent results are being investigated."
+architecture/decisions/D-formal-33-exchange-authentication-guarantees.md:
+  description: "Approved: eca.xf authentication covers later messages, replay and negotiated versions, stated as guarantees; finding RS-1 is confirmed, not mitigated."
+architecture/decisions/D-formal-34-adaptive-statistical-validity.md:
+  description: "Investigation approved: uncertainty guarantees under adaptive execution, retries, result selection and optional stopping. Supplies Gate 1's sampling plan."
+architecture/decisions/D-formal-35-economy-without-loss.md:
+  description: "Investigation approved into a more economical eca.xf encoding; it enters draft.3 only if values expand in full and extensibility and authentication hold."
+architecture/decisions/D-formal-36-gate1-classes-prototype-criteria.md:
+  description: "Approved as prototype acceptance criteria, not architectural guarantees: Gate 1 class A p_max 0.01 at 99%, B 0.05 at 95%, C 0.10 at 90% (not gated)."
+architecture/decisions/D-formal-37-critical-failure-blocks-gate.md:
+  description: "Approved: one class-A failure fails the campaign until mitigation and a new re-verification campaign; the default plan uses 528 runs per class-A case."
+architecture/decisions/D-formal-38-seed-service-exp-framework.md:
+  description: "Approved: exp-framework runs the seed service, with an authenticated seed log (an unkeyed digest is not enough), separate from the engines evaluated."
+architecture/decisions/D-formal-39-tier1-confidence-under-retries.md:
+  description: "Approved: formal and wp1 coordinate Tier 1 confidence under retries, which must account for adaptive selection and accumulated failure allowances."
+architecture/decisions/D-formal-40-extensibility-over-compression.md:
+  description: "Approved: eca.xf economy work puts extensibility before compression, bars canonical forms tied to known modes, adds property P9; format not yet adopted."
+architecture/decisions/D-formal-41-truth-over-demonstration.md:
+  description: "Approved for all workstreams: reproducible negative results are as valuable as positive ones; challenge acceptance criteria; never conceal unfavorable evidence."
+architecture/decisions/D-prior-art-01-proprietary-development-tools.md:
+  description: "Approved: prefer open, reproducible implementations; experiments may use proprietary tools such as vendor HLS flows. Trusted-foundation use is left open."
+architecture/decisions/D-prior-art-02-xvisor-derived-file-licence.md:
+  description: "Approved: new Xvisor-derived files are GPL-2.0-or-later where inherited licensing permits; existing obligations stay; independent ECA components stay MIT."
+architecture/decisions/D-prior-art-03-gate2-planning-requirements.md:
+  description: "Approved: seven Gate 2 requirements for CVA6, from an H-enabled FPGA target and guest boot to H-defect triage, trap delegation and a fallback core."
+architecture/decisions/D-prior-art-04-instruction-page-faults.md:
+  description: "Approved: RISC-V cause 12, left delegated in wp1's fault-path port, enters the fault suite; wp1 chooses whether to intercept it or measure the bypass."
+architecture/decisions/D-prior-art-05-cva6-initial-candidate.md:
+  description: "Approved: CVA6 stays the initial hardware candidate, not an architectural dependency; no contract, spec or limits entry may rely on CVA6-specific behaviour."
+architecture/decisions/D-prior-art-06-proprietary-tools-trusted-foundation-deferred.md:
+  description: "Approved, prompted by TeLLMe's Vitis HLS datapath: experiments may keep proprietary tools; trusted-foundation admission waits for a concrete case."
+architecture/decisions/D-prior-art-07-tier1-cpu-retraining.md:
+  description: "Approved, conditional: rule-based Tier 1 stays baseline and fallback; adoption needs demonstrated improvement, a criterion later refined by D-wp1-34."
+architecture/decisions/D-recursive-evolution-01-repository-public.md:
+  description: "Approved, not owner-signed: the repository is public by intent; defect keys and held-out sets are never committed before reveal, only salted hashes."
+architecture/decisions/D-recursive-evolution-02-pinned-design-doc.md:
+  description: "Approved, not owner-signed: work cites the design-doc export Formal pinned on 2026-11-30 by its SHA-256 hash, as its revision number is unconfirmed."
+architecture/decisions/D-recursive-evolution-03-seeded-defect-review-experiment.md:
+  description: "Approved, not owner-signed: defect locations hidden, correlated misses measured; the recorder notes all reviewers are Anthropic models, not cross-family."
+architecture/decisions/D-recursive-evolution-04-provenance-labels-and-signing-verifier.md:
+  description: "Approved, not owner-signed: P3 stage 0 with no change to credentials, keys or repository permissions; stage 1, an owner-held signing key, is not approved."
+architecture/decisions/D-recursive-evolution-05-principle-12-as-written.md:
+  description: "Approved, not owner-signed: principle 12 means authority separation, not permanent immutability; the recorder reads this as ruling out entrenchment."
+architecture/decisions/D-ref-impl-01-derived-independence.md:
+  description: "Approved principle: distinct lineage values do not make verifiers independent; Amendment 1 makes it relative to a fault model. Contract change pending."
+architecture/decisions/D-ref-impl-02-engine-worth-discovered.md:
+  description: "Approved: measured outcomes become cost-model entries with conditions for the coordinator policy. Amendment 1: FP64 is this experiment's fallback only."
+architecture/decisions/D-ref-impl-03-evidence-prediction-outcome-classes.md:
+  description: "Approved after mixed-outcome medians hid failures: costs state a measured, predicted or unknown basis, outcome classes stay apart, failed attempts count."
+architecture/decisions/D-wp1-25-computational-accumulation.md:
+  description: "Investigation requested, not adopted: the owner's principle that capacity accumulates as authorized devices join one persistent personal environment."
+architecture/decisions/D-wp1-26-foundational-completeness.md:
+  description: "Approved definition; component requirements still open. A complete release can stand on its own indefinitely; later releases expand it, upgrading is optional."
+architecture/decisions/D-wp1-27-accumulation-exploration-scope.md:
+  description: "Exploration requested, no implementation: hardware discovery, x86/ARM/RISC-V/legacy compatibility, pooling across owners, device removal, power management."
+architecture/decisions/D-wp1-28-device-trust-dimensions.md:
+  description: "Approved; trust model pending: the trusted foundation must be open; proprietary hardware may join at restricted trust; four trust dimensions assessed apart."
+architecture/decisions/D-wp1-29-ownership-models.md:
+  description: "Approved scope and priority: single owner, trusted group and independent owners are investigated; multi-owner mechanisms must be optional layers."
+architecture/decisions/D-wp1-30-decision-identifiers.md:
+  description: "Approved scheme: new IDs carry the recording session's tag and count within it; D01–D24 stay a legacy block; colliding D25+ IDs gain a session tag."
+architecture/decisions/D-wp1-31-ownership-transitions-and-multi-pool.md:
+  description: "Approved requirements, design pending: change ownership model without redesign; a device keeps one owner, who sets its pools' resources and isolation."
+architecture/decisions/D-wp1-32-ownership-role-separation.md:
+  description: "Deferred, not started: would cover borrowed, leased, inherited and jointly owned hardware; meanwhile proposals must not merge the four roles silently."
+architecture/decisions/D-wp1-33-ipf-selection-coverage-and-overhead.md:
+  description: "Approved: the cause-12 interception default weighs coverage gained against trap and time overhead, a QEMU TCG vehicle cost, and is re-chosen per target."
+architecture/decisions/D-wp1-34-tier1-adoption-criterion.md:
+  description: "Approved, refines D-prior-art-07: a learned Tier 1 need not beat the rules on every metric but must keep all mandatory guarantees and show an overall advantage."
+architecture/decisions/D-wp1-35-research-objective.md:
+  description: "Approved for all work: reproducible negative results are as valuable as positive ones; challenge acceptance criteria; never conceal unfavorable evidence."
+architecture/decisions/D-wp1-36-structural-assurance.md:
+  description: "Owner-approved principle: ECA claims need hidden tests, independent acceptance criteria, reproducible experiments and auditors from other model families."
+architecture/decisions/D-wp1-37-structural-assurance-adopted.md:
+  description: "Owner decision: hidden-test custody with real access separation, non-Anthropic auditors, owner-frozen criteria, pre-registration, kept negative results."
+architecture/decisions/D-wp1-38-assurance-scope.md:
+  description: "Owner decision limiting assurance to Gate 1: barrier probe, frozen-candidate recipe, Gate 1 claims registry, campaign register; then back to engineering."
+architecture/decisions/D01-wp1-ownership.md:
+  description: "Owner decision: a dedicated wp1 session builds work package 1, pushes to ws/wp1 and owns implementation/supervisor/ and implementation/trit5/."
+architecture/decisions/D02-tier2-training-spend.md:
+  description: "Owner decision: no training spend yet. Tier 2 is validated with a reference (oracle) Tier 2 and Gate 1a runs against it; training needs a new decision."
+architecture/decisions/D03-amd-host.md:
+  description: "Owner decision: rent AMD hardware only when necessary. The software-SVM (QEMU TCG) baseline comes first, and any rental needs a further owner approval."
+architecture/decisions/D04-gate1-refinements.md:
+  description: "Owner decision adopting four Gate 1 refinements: 1a/1b split, no-hint fault variants, hypervisor-independent injection, correct output. D19 adds a fifth."
+architecture/decisions/D05-hypervisor-base.md:
+  description: "Provisional owner decision to use Xvisor as hypervisor base, with supervisor logic behind a narrow interface so the hypervisor stays replaceable."
+architecture/decisions/D06-repository.md:
+  description: "Owner decision: damnbitimcrit/sq0 is the official repository; merges to main need independent review and passing tests. Licence part superseded by D17."
+architecture/decisions/D07-a2-disclosure.md:
+  description: "Conditional owner approval of a responsible private disclosure of an llm.asm issue (audit A2) to its author, after verification. Details are not public."
+architecture/decisions/D08-doc-edits.md:
+  description: "Owner decision: design-doc changes go in as tracked suggestions the owner accepts one by one; other sessions propose edits in architecture/proposals/."
+architecture/decisions/D09-isa.md:
+  description: "Owner decision: RISC-V for Phase 1 without architectural commitment to it. Contracts and specs stay ISA-agnostic; RISC-V specifics are prototype detail."
+architecture/decisions/D10-fault-routing.md:
+  description: "Owner decision: rollback first, configurable. Faults without a PASS rule go to ROLLBACK and re-run; Tier 2 (code 243) is consulted if they reproduce."
+architecture/decisions/D11-llm-asm-access.md:
+  description: "Owner decision: read-only, anonymous-git access to llm.asm with no push-level credentials; GitHub API research is delegated to the prior-art workstream."
+architecture/decisions/D12-effect-commitment.md:
+  description: "Owner approval to investigate a universal commitment mechanism for irreversible external effects, not only device-level buffering. Adoption decided later."
+architecture/decisions/D13-architectural-opportunities.md:
+  description: "Owner decision to write six audit-derived architectural opportunities as proposals with switchable wp1 prototypes. Proposals approved; none adopted yet."
+architecture/decisions/D14-riscv-divide-by-zero.md:
+  description: "Owner ruling on audit A10: RISC-V integer division by zero gives an architecturally defined result without trapping; not inherently silent data corruption."
+architecture/decisions/D15-shared-source-of-truth.md:
+  description: "Owner decision making the repository, not session context, the shared engineering source of truth, with approved decisions kept in this decision register."
+architecture/decisions/D16-delegation.md:
+  description: "Owner delegation rule: sessions decide routine engineering; money, irreversible acts, outside contact, adoptions, contract or gate changes go to the owner."
+architecture/decisions/D17-licence.md:
+  description: "Owner licence decision superseding part of D06: MIT for independently developed ECA components; GPL-2.0 compliance for Xvisor-derived components."
+architecture/decisions/D19-gate1-shipped-configuration.md:
+  description: "Owner decision, fifth Gate 1 refinement (audit H5): one patch-policy library for production and evaluation; results valid only at shipped configuration."
+architecture/decisions/D20-hierarchical-fault-containment.md:
+  description: "Approved direction, design to be proposed: partition-scoped HALT becomes hierarchical fault containment. No cross-partition or availability claim yet."
+architecture/decisions/D21-guest-data-authority.md:
+  description: "Owner decision: guest-written data may inform diagnosis but never independently authorize privileged actions; verifiable evidence is to be investigated."
+architecture/decisions/D22-initial-implementation-choices.md:
+  description: "Owner decision, 2026-11-30: effect classes (internal, held, replayable) and trit5 stream conventions are implementation choices, not permanent boundaries."
+architecture/decisions/D23-validate-cow-before-rollback.md:
+  description: "Decision record, approved 2026-11-30: validate a suspected upstream hypervisor issue before any ROLLBACK design relies on copy-on-write rollback."
+architecture/decisions/D24-reconciliation-categories.md:
+  description: "Decision approved 2026-11-30: reconciliation reports separate confirmed from mitigated defects; confirming a vulnerability exists does not resolve it."
+architecture/decisions/README.md:
+  description: "Decision register index: one file per decision, the D-<tag>-NN identifier scheme, allowed status values, and a branch index of D01–D24 and later decisions."
+architecture/governance/README.md:
+  description: "Recursive evolution workstream README: research questions Q1–Q3 on frozen layers, self-approval and trust revision, a contents table and test commands."
+architecture/governance/authority-model.md:
+  description: "eca.gov.authority 1.0.0-draft.1, proposed, not adopted: who may pass each eca.meta gate. After review its configurations are illustrations, not evidence."
+architecture/governance/experiments/p1/PREREGISTRATION.md:
+  description: "Preregistration of P1 arm M, written before any seeding or review: four Anthropic-model reviewer conditions on 80 seeded items, measuring co-miss rates."
+architecture/governance/experiments/p1/README.md:
+  description: "P1 arm M folder README: preregistration, prompts, sealed claude -p runner, analysis script and tests. Items and answer key are withheld until the reveal."
+architecture/governance/graphs/self-approval.md:
+  description: "Q2 case study: 11 judgments between sq0 sessions as a self-approval graph; 10 have a cycle and the eleventh shares every modelled cause. Proposals P1–P3."
+architecture/governance/lifecycle-correction/README.md:
+  description: "Lifecycle correction on main: draft 1 (a81963a), its review findings, and draft 2 (efc5f2c), whose fixes are drafted but not yet independently verified."
+architecture/governance/lifecycle-correction/section.md:
+  title: "Contract evolution lifecycle (correction draft 2, section text)"
+  description: "Draft 2 lifecycle text on main (efc5f2c): six states, seven rules, checked with Formal's two-version eca.meta model. Fixes not yet independently verified."
+architecture/governance/models/CROSSCHECK.md:
+  description: "Cross-check of eca.gov.authority draft.1: Python and TLC graphs identical in 6 configurations and 7 mutants at MAXV = 2; a MAXV = 3 spec defect is unfixed."
+architecture/governance/models/REVIEW.md:
+  description: "Review of eca.gov.authority draft.1: encodings agree, but the model proves less than claimed. Findings confirmed, not mitigated; fixes planned for draft.2."
+architecture/governance/notes/2026-12-02-synthesis-1.md:
+  description: "Synthesis of sq0 research logs to 2026-12-02: recurring patterns on self-approval, trust revision and evolving judges, with proposed rules, none adopted."
+architecture/governance/notes/godel-lob.md:
+  description: "Research note (audit B10): Gödel II and Löb bind only proof-based self-certifying verifiers; ECA's current checks face Formal's Theorem 23.1 instead."
+architecture/governance/notes/partial-adoption.md:
+  description: "Research note: 16 of 64 subsets of the lifecycle correction break an invariant the whole keeps; six ways adopted content diverges from verified content."
+architecture/governance/prior-art/README.md:
+  description: "Summary of 81 governance precedents in eight clusters, mapped to Q1–Q3, each source-checked by a second agent; disputed lessons given in corrected form."
+architecture/governance/rules-R1-R4-review.md:
+  description: "Review of change rules R1–R4 from who-may-change-what.md: where each fails or is unenforced here, with amendments R1′–R4′ offered. Nothing is adopted."
+architecture/governance/sim/DESIGN.md:
+  description: "Design draft.1, not yet built, of a toy contract-evolution simulator: verifier defects, metric gaming, safeguards and preregistered hypotheses H1–H6."
+architecture/governance/trust/README.md:
+  description: "Proposed answer to Q3: re-verify sets computed from approval provenance by revise.py, applied to 17 project approvals; at least three sets are still open."
+architecture/governance/who-may-change-what.md:
+  description: "Proposal, not adopted: change rules R1–R8 (tighten or relax decides the approver) and a table of who approves and installs each artifact's changes."
+architecture/limits-register/README.md:
+  description: "Entry format and categories of the limits register (register.json): the doc's four categories plus a proposed fifth, mathematical result."
+architecture/limits-register/proposals/2026-11-30-exp-framework-entries.md:
+  description: "Proposals X1 (fast kernels vs deterministic bound arithmetic, withdrawn) and X2 (n defect-free trials bound the detectable defect rate only to about 3/n)."
+architecture/limits-register/proposals/2026-11-30-formal-entries.md:
+  description: "Proposed limits L1–L11, from rollback detection coverage and self-certification (L6) to waist metadata overhead (L8), plus a citation-check update."
+architecture/limits-register/proposals/2026-11-30-formal-wp1-proofs-L01-L20-L24.md:
+  description: "Proposed proofs: wp1's L01 (detection needs redundancy) and L20 (lock state) hold in corrected form, L24 (guest claims) under a stated assumption."
+architecture/limits-register/proposals/2026-11-30-formal-wp1-proofs-L08-L10-L14.md:
+  description: "Formal's proposals: L08 is definitional; L10 in-doubt act and L14 blocking atomic commit (false as stated) are proved in corrected form."
+architecture/limits-register/proposals/2026-11-30-formal-wp1-proofs-L15-L19-L40.md:
+  description: "Formal's proposals: L15 compensation proved in corrected form; L19 consumed resources false as stated, split; L40 proved: marginals cannot show independence."
+architecture/limits-register/proposals/2026-11-30-formal-wp1-proofs-L23-L30-L36.md:
+  description: "Formal's proposals: L23 authorization regress holds in corrected form, derived from L6 only for proof-based approval; L30 and L36 reduce to Rice's theorem."
+architecture/limits-register/proposals/2026-11-30-formal-wp1-proofs-index.md:
+  description: "Index of Formal's answers to 12 wp1 limits owed a proof or category, with outcomes and categories proposed; verifiers' edits not checked by a third party."
+architecture/limits-register/proposals/2026-11-30-wp1-limits.md:
+  description: "wp1's 43 candidate limits (WP1-L01 to WP1-L43) from nine wp1 proposals, with category, evidence and what is owed; none yet established by measurement."
+architecture/limits-register/proposals/2026-12-02-prior-art-limits.md:
+  description: "Proposals PA-L1 to PA-L3: RISC-V M-mode sees traps first unless delegated, a single cross-core re-run cannot attribute a fault, atomic commit can block."
+architecture/limits-register/proposals/2026-12-02-recursive-evolution-entries.md:
+  description: "Proposal RE-1: correlated judges cannot calibrate one another (sources not yet independently checked), with notes on L123, L6 and partial adoption."
+architecture/limits-register/proposals/2026-12-02-ref-impl-limits.md:
+  description: "Proposals RI-L01 to RI-L05 on iterative refinement, seeds, residual precision, determinism and independence; analog emulator results kept as findings."
+architecture/proposals/2026-11-30-exp-framework-gate1-harness-interface.md:
+  description: "Proposed Gate 1 harness: QEMU gdbstub fault injector, survival checker, Clopper–Pearson reports, and six requests (A1–A6) to wp1. Injector is a prototype."
+architecture/proposals/2026-11-30-exp-framework-verifier-evidence-trust.md:
+  description: "Proposal for eca.verifier: mark each needs item as an applicability or soundness dependency, with source. Revision 3 withdraws four claims from the pilot."
+architecture/proposals/2026-11-30-formal-doc-edits.md:
+  description: "Formal's design-doc edits E1–E21, each with current text, proposed text and evidence; revision 2 amends E1, E3 and E8 after four adversarial reviews."
+architecture/proposals/2026-11-30-formal-gate1-text.md:
+  description: "Gate 1 split into 1a (oracle Tier 2) and 1b (learned Tier 2), a gate predicate, and a G-2 sampling plan approved as prototype acceptance criteria."
+architecture/proposals/2026-11-30-prior-art-gate2-cva6-h.md:
+  description: "Gate 2 planning requirements G2-R1 to G2-R7, adopted as D-prior-art-03: no upstream CVA6 FPGA target enables H, and open H defects need directed tests."
+architecture/proposals/2026-11-30-ref-impl-derived-independence.md:
+  description: "Revision 2: replace eca.verifier's lineage test with a fault-class registry and dependency profiles derived at runtime; ref-impl prototyped it in Python."
+architecture/proposals/2026-11-30-wp1-a10-divide-by-zero-correction.md:
+  description: "RISC-V divide by zero is a defined result with no trap, not silent data corruption; adds a per-ISA event table. Wording approved (D14), rest pending."
+architecture/proposals/2026-11-30-wp1-accumulation-unification.md:
+  description: "Exploration under D-wp1-27, not adopted: shared mechanisms U1-U4 and rules O-1 to O-9 meant to keep a one-owner (M1) core free of M2 and M3 machinery."
+architecture/proposals/2026-11-30-wp1-authorization-framework.md:
+  description: "Proposal, decision pending: a monitor re-derives preconditions and applies an owner-signed deny-by-default policy (I-1 to I-9); prototype switch SQ0_AUTHZ."
+architecture/proposals/2026-11-30-wp1-computational-accumulation.md:
+  description: "Nothing built: an owner's devices as one environment, a completeness test (D-wp1-26), four trust dimensions; energy results computed, not measured."
+architecture/proposals/2026-11-30-wp1-effect-commitment.md:
+  description: "Proposal under D12, decision pending: five effect classes from INTERNAL to HELD, assurance levels A0-A3, a per-effect state machine and record."
+architecture/proposals/2026-11-30-wp1-enforcement-parity.md:
+  description: "Proposal from audit A3, decision pending: enforcement artefacts identical by hash in test and production, judges disjoint from them; parity levels S0-S3."
+architecture/proposals/2026-11-30-wp1-hierarchical-fault-containment.md:
+  description: "Design for D20, not adopted or run: contain a fault in the smallest failure domain; audit C13 and C14 confirmed, mitigation proposed only."
+architecture/proposals/2026-11-30-wp1-isa-independent-repair-language.md:
+  description: "Proposal from audits A5 and C1, decision pending: Tier 2 emits typed repair records (op set v0), not machine code; one verifier, per-ISA backends."
+architecture/proposals/2026-11-30-wp1-silent-corruption-detection.md:
+  description: "Decision pending: faults classed as trapping, detected-by-check or silent (O1-O3); wp1 prototypes a clean-page digest scrub and re-run-and-compare."
+architecture/proposals/2026-11-30-wp1-transactional-framework.md:
+  description: "Proposal under D13 item 5, adoption pending: generations, begin/commit/abort/revert, nesting, input log; owns the glossary shared with effect commitment."
+architecture/proposals/2026-11-30-wp1-uncertainty-framework.md:
+  description: "Proposal from audits B4 and B5, input to Formal: closed set of bound kinds, derivation labels, composition rules, trit5 control codes as wire form."
+architecture/proposals/2026-12-02-prior-art-doc-edits.md:
+  description: "254 doc edits rendered from the prior-art ledger by section, each a tracked suggestion under D08, none applied; re-check independence not established."
+architecture/proposals/2026-12-02-recursive-evolution-doc-edits.md:
+  description: "Edits E1-E6 for owner acceptance under D08: Who may change what table, Principle 12, Gödel II and Löb, Nomic and Tezos, lifecycle rollback, owner load."
+architecture/proposals/2026-12-02-recursive-evolution-prior-art-f13f14-reverification.md:
+  description: "Proposal: same-model-family second reading of eight F13F14 records; no verdict reversed, seven agree with corrections (Gödel II and Löb, Arbitrum quorum)."
+architecture/proposals/2026-12-02-recursive-evolution-to-formal.md:
+  description: "Eight proposals: derived independence per D-ref-impl-01, no Adopted extend self-loop, M6 after revoked versions, revoked defaults, explorer fixes, L123."
+architecture/proposals/2026-12-02-ref-impl-contract-friction.md:
+  description: "ref-impl's first-milestone gaps in Formal's draft contracts, largest the error models the eca.engine descriptor cannot state; no contract was forked."
+architecture/proposals/2026-12-02-wp1-structural-assurance.md:
+  description: "Adopted (D-wp1-37, D-wp1-38), no outside review: hidden tests, access separation, independent criteria, reproducible runs, other-family auditors."
+architecture/spec/README.md:
+  description: "Index of Experimental drafts: uncertainty semantics 1.0.0-draft.3, coordinator protocol 1.0.0-draft.4, meta-architecture 1.0.0-draft.3, and their checks."
+architecture/spec/adaptive-validity.md:
+  description: "eca.spec.adaptive 1.0.0-draft.2, Experimental: bounds under selection, retries and optional stopping (δ charged at launch); proposed Gate 1 sampling plan."
+architecture/spec/coordinator-protocol.md:
+  description: "eca.spec.coordinator 1.0.0-draft.4, Experimental: phases and invariants I1-I8 for one request, checked on bounded sweeps by TLC and a Python explorer."
+architecture/spec/meta-architecture.md:
+  description: "eca.meta 1.0.0-draft.3, Experimental: six lifecycle states, gated transitions and rules M1-M6 separating archival readability from revocable acceptance."
+architecture/spec/uncertainty.md:
+  description: "eca.spec.uncertainty 1.0.0-draft.3 (unreleased): what a bound states, derivation, composition through add, multiply, mat-vec and solve, bound arithmetic."
+architecture/spec/wp1-machines/authorization/README.md:
+  description: "Revision 2 of a TLA+ and Python model check of wp1's proposed authorization monitor: defects D-1 to D-8 confirmed in the model, none mitigated in wp1."
+architecture/spec/wp1-machines/transaction/README.md:
+  description: "Second version of a TLA+ and Python check of wp1's transactional and effect-commitment proposals as one system: defects D1 to D8 confirmed, not mitigated."
+evidence/README.md:
+  description: "Index of the evidence directory: measurement log, reports, prior-art ledger, research log, held-out workloads and scripts; failed results are kept."
+evidence/measurement-log/README.md:
+  description: "Schema v1 (Experimental) for the append-only measurement log: fields, uncertainty bound kinds, revision 2 additions, v0 migration and sq0h.mlog tools."
+evidence/prior-art/README.md:
+  description: "Prior-art folder index: file list, rebuild commands, ledger record format and verdicts, and sourcing rules, including no paywall circumvention."
+evidence/prior-art/access-waterfall.md:
+  description: "Ordered legal steps for finding open copies of blocked papers and patents, the source-provenance standard, forbidden routes, and reachable endpoints."
+evidence/prior-art/ane-projects.md:
+  description: "ane-infer and maderix/ANE: 55 mechanisms classed reusable or Apple-specific, no code reuse candidate; nothing run, speed figures are the projects' claims."
+evidence/prior-art/coverage-gaps.md:
+  description: "Ten ledger records whose design-doc claims are only partly covered, found by two coverage critics on 2026-12-02, with the uncovered part of each."
+evidence/prior-art/f1-gap-search.md:
+  description: "F1 run 1 and critic pass: no system combining all the layers found (unverifiable, not evidence of absence); 'each covers one layer' refuted as worded."
+evidence/prior-art/f1-run2-protocol.md:
+  description: "Frozen protocol for the second F1 search: the critic's vocabulary fixes, query families, screening, stopping rule, recall estimates and logged deviations."
+evidence/prior-art/f1-search-log.md:
+  description: "Generated log of F1 run 1 and critic queries (71 paper, 62 repository and patent, 44 critic) with database, date, hit counts and close hits."
+evidence/prior-art/inaccessible.md:
+  description: "Generated list of 223 sources agents could not open on 2026-11-30, with reasons and counts by host; 73 were later recovered as legal open-access copies."
+evidence/prior-art/licence-notes.md:
+  description: "Rechecks two overstated reuse-map flags: Capstone's LLVM exception with GPLv2 code, and an eBPF 'GPL' load-time declaration against its MIT source."
+evidence/prior-art/llmasm-phase06.md:
+  description: "Phase 06: MIT source; Apache-2.0 weights, training data not found public, so not in the trusted foundation; no RISC-V port of phases 04-06 found."
+evidence/prior-art/opportunities.md:
+  description: "Version 2: candidate opportunities where prior art stops, ranked S1 to S3 by search evidence, with Phase 1 testability; unexplored means no evidence found."
+evidence/prior-art/patents.md:
+  description: "85 patent families in five areas (P1 to P5) relevant to Square 0, with claim summaries and counsel flags; landscape only, no freedom-to-operate opinion."
+evidence/prior-art/reuse-map.md:
+  description: "Chosen existing open project for each of 23 build-plan components, with licence, maturity and compatibility with llm.asm (MIT) and eiln/ane; not legal advice."
+evidence/prior-art/version-pins.md:
+  description: "Pinned commits and file lines: llama.cpp TQ1_0 encoding, CVA6 H-extension (simulation-only upstream), Xvisor and Bao on QEMU 8.2, QEMU's RISC-V IOMMU."
+evidence/reports/2026-11-30-exp-framework-1.md:
+  description: "Interim exp-framework report: measurement log v1, runner, linear-solve verifier with Python-vehicle costs, four decisions and an independence correction."
+evidence/reports/2026-11-30-formal-1-review-triage.md:
+  description: "Four adversarial reviews of the uncertainty and eca.xf drafts: 89 findings, all confirmed, none mitigated, and a correction on unkeyed digests."
+evidence/reports/2026-11-30-formal-1.md:
+  description: "Formal milestone 1: unadopted contract and protocol drafts with checks, eca.xf overhead measurements, doc edits E1-E11, pending decisions F-D1 to F-D5."
+evidence/reports/2026-11-30-prior-art-1.md:
+  description: "Interim prior-art snapshot: 236-record claims ledger, version pins, reuse map, partial runs not yet merged, and findings on F6, F2, F3, F4 and F10."
+evidence/reports/2026-11-30-step0.md:
+  description: "Lead report of 2026-11-30: llm.asm upstream re-check at 677cd6c, host without KVM, ordered plan for work package 1, and decision requests D1 to D10."
+evidence/reports/2026-12-02-prior-art-2.md:
+  description: "Ledger of 358 claims (134 confirmed, 202 partly, 11 refuted, 11 unverifiable), version pins, F1 gap search, patent landscape; independence not established."
+evidence/reports/2026-12-02-recursive-evolution-1.md:
+  description: "Authority-layer model draft.1, which reviews found proves less than claimed; self-approval graph; simulator design only; pending decisions RE-1 to RE-8."
+evidence/reports/2026-12-02-ref-impl-1.md:
+  description: "DRAFT, sections pending. Negative first-hybrid result: the analog seed saved an iteration in 3 of 1,320 pairs; independence never achieved; PROXY energy."
+evidence/reports/TEMPLATE-wp1-reconciliation.md:
+  description: "Row format, status vocabularies, group rules, skeleton and counting script for reconciliation reports that separate investigation from remediation (D24)."
+evidence/reports/exp-framework-campaigns.md:
+  description: "Campaigns C1 to C13 with records and status: unfavorable verifier-cost results, a design withdrawn before its run, withdrawn conclusions, unlogged pilots."
+evidence/reports/wp1-campaigns.md:
+  description: "Campaigns C1 to C15 and how each ended, including failed and stopped runs, negative results and superseded criteria; checks by same-family agents only."
+evidence/research-log/exp-framework.md:
+  description: "Entries on Q1 to Q3: a test design changed after a dry run, an uninformative zero found by a reviewer, DAZ-blind probes, a guard narrower than reported."
+evidence/research-log/formal.md:
+  description: "Entries on Q1 to Q3: vectors cannot check the codec that generated them, mutants for model checkers, TLC and Python agreeing on state counts."
+evidence/research-log/lead.md:
+  description: "Defines Q1 to Q3 and the log format; entries on one verifier name with two implementations, inputs to a judgment, and the sessions' procedural independence."
+evidence/research-log/prior-art.md:
+  description: "Entries on Q1 to Q3: re-checks with less search coverage than the work checked, a reversed verdict ranking, vocabulary-dependent misses, recall of 4 of 47."
+evidence/research-log/recursive-evolution.md:
+  description: "Entries of 2026-12-02 on Q1 to Q3: unpinned design doc, a TLC URL serving a new build, a contract using lineage labels, defects in this session's checker."
+evidence/research-log/ref-impl.md:
+  description: "Entries on Q1 to Q3: stand-in verifiers by the proposer, derived independence (D-ref-impl-01), 37 defects a review found that 773 passing tests missed."
+evidence/research-log/wp1.md:
+  description: "Entries on Q1 to Q3: defects found by 15 same-family reviews, re-reviews that found more, self-approval risks, and an independent check's corrections."
+evidence/scripts/formal_truth_audit/model-checking/README.md:
+  description: "Audit of the coordinator-protocol and lifecycle models: deadline overruns after one failed bound; useless coordinators pass every model check."
+evidence/scripts/formal_truth_audit/uncertainty-viability/README.md:
+  description: "Audit of unreleased eca.spec.uncertainty draft.3 on simulated engines: bounds informative for binary32/64 sums and converged Newton, not in 4 of 6 workloads."
+evidence/scripts/formal_xf_economy/README.md:
+  description: "Harness scoring compact eca.xf encodings against draft.2 in metadata bytes per value; all four candidates fail the strict lossless check on W9 and W10."
+evidence/scripts/formal_xf_economy/candidates/columnar-batches/DESIGN.md:
+  description: "Prototype BATCH records expanding to draft.2 VALUE records: templates, selector, magnitude and lineage columns; W1 to W8 byte costs; not blind-implemented."
+evidence/scripts/formal_xf_economy/candidates/implicit-context/DESIGN.md:
+  description: "eca.xf economy candidate: per-epoch CONTEXT tables that CVALUE records select from, unkeyed SEAL and tags; lossless on 8 workloads, weaknesses listed."
+evidence/scripts/formal_xf_economy/candidates/scoped-groups/DESIGN.md:
+  description: "eca.xf draft.3 candidate, not adopted: top-level GROUP with templates, selector and magnitude columns, RULE magnitudes, sibling links; 8-workload bench."
+evidence/scripts/formal_xf_economy/candidates/shared-descriptors/DESIGN.md:
+  description: "eca.xf prototype, not part of the contract: BDESC and VTMPL in DEFS, templated values of 4 B plus data, back-reference LINKS, optional unkeyed SEAL."
+evidence/scripts/formal_xf_economy/candidates/synthesis-xa/DESIGN.md:
+  title: "Candidate synthesis: context-free compact groups (synthesis-xa copy)"
+  description: "Same text as candidates/synthesis/DESIGN.md (eca.xf draft.3 GROUP proposal, not adopted), stored in synthesis-xa; it does not describe the xa code."
+evidence/scripts/formal_xf_economy/candidates/synthesis-xb/DESIGN.md:
+  title: "Candidate synthesis: context-free compact groups (synthesis-xb copy)"
+  description: "Same text as candidates/synthesis/DESIGN.md (eca.xf draft.3 GROUP proposal, not adopted), stored in the synthesis-xb folder; no xb-specific content."
+evidence/scripts/formal_xf_economy/candidates/synthesis/DESIGN.md:
+  description: "eca.xf draft.3 proposal, not adopted: GROUP records expanding to draft.2 VALUEs, POW2 rule, unkeyed group digest; review fixes not independently verified."
+evidence/scripts/formal_xf_economy/extensibility/README.md:
+  description: "Candidate-agnostic harness for D-formal-40 properties P1-P9. Computed 2026-12-02: synthesis passes P1 and P6, fails P2-P5, P6r, P7, P8; P9 NOT_PROVIDED."
+evidence/workloads/README.md:
+  description: "Workload sets linsys-dev-v1 and linsys-heldout-v1, and the SHA-256 commit-reveal procedure for held-out sets with its threat model and limits."
+implementation/README.md:
+  description: "Maturity label and evidence links per component: RISC-V guest bring-up, Ring −1 supervisor, trit5, ECA reference, harness, proposed cross-device engines."
+implementation/eca/DESIGN.md:
+  description: "Decisions every component of the Python/NumPy ECA prototype builds on: contract revisions, eca.xf boundaries, emulators, bounds, verifiers, coordinator."
+implementation/eca/eca/coordinator/README.md:
+  description: "Coordinator for eca.spec.coordinator 1.0.0-draft.4: mechanism, policy, invariants and the tests that check them, delta accounting, replay, limits."
+implementation/eca/eca/emulators/analog/README.md:
+  description: "Emulator, not a device: matvec and solve on a modelled crossbar, its noise and converter model, BA64 per-call matvec bound, coverage tests, energy PROXY."
+implementation/eca/eca/emulators/digital64/README.md:
+  description: "Binary64 engine on NumPy elementwise ops, no BLAS: op table, R-ADD/R-MUL/R-MATVEC/R-CONVERT bounds, LU solve with error model unknown, replay, cost models."
+implementation/eca/eca/emulators/lowfloat/README.md:
+  description: "Emulated fp8-e4m3, fp8-e5m2, fp16, bf16 and fp32 engines from one implementation: format constants, rounding, per-op error models, LU solve in the format."
+implementation/eca/eca/emulators/lowint/README.md:
+  description: "Emulated int8 and int4 engines: symmetric quantization with binary32 scales and its BA64 error bound, i8 + AFFINE matvec and matmul, INT4 packing."
+implementation/eca/eca/emulators/sampler/README.md:
+  description: "PCG64DXSM sampler engine with seed replay: x-sq0 ops, modelled Hoeffding bound for x-sq0.mc.mean, R-SELECT test where per-attempt delta under-covers."
+implementation/eca/eca/emulators/ternary/README.md:
+  description: "Emulated ternary-weight engine: trit5-raw on the wire, TQ1_0 in weight memory, a binary16 scale per 256 weights, matvec/matmul error model, open items."
+implementation/eca/eca/vendor/expfw_59bee8c/README.md:
+  description: "Provenance of exp-framework's linear-solve verifier, copied unchanged from ws/exp-framework at 59bee8c: residual methods, SHA256SUMS test, independence."
+implementation/eca/eca/vendor/formal_636a286/README.md:
+  description: "Provenance of Formal references copied unchanged from ws/formal at 636a286 (eca.xf, eca.req, eca.engine, eca.verifier, eca.spec.uncertainty): test oracles."
+implementation/eca/experiments/hybrid/README.md:
+  description: "Experiment design that partly answers audit B4: seed-ir, seed-gmres-ir and analog-ir against ir, gmres-ir and fp64 baselines, stop rules, metrics, open items."
+implementation/eca/experiments/results/amortize-general.md:
+  title: "Matrix-reuse amortization, general family (energy PROXY, [unverified] constants)"
+  description: "General family, under stated reuse assumptions: analog-ir breaks even after 1 to 47 right-hand sides vs gmres-ir/f16; never vs ir, gmres-ir/f32 or fp64."
+implementation/eca/experiments/results/amortize-spd.md:
+  title: "Matrix-reuse amortization, SPD family (energy PROXY, [unverified] constants)"
+  description: "SPD family, under stated reuse assumptions: analog-ir breaks even vs gmres-ir/f16 after 1 to 48 right-hand sides or never; never vs f32 or fp64, once vs ir/f16."
+implementation/eca/experiments/results/hybrid-sweep-general.md:
+  title: "Hybrid sweep summary: general matrices, n = 128"
+  description: "1512 runs, general n = 128 matrices, κ 1e1 to 1e8: analog-ir converged 7/7 up to κ = 1e4 at σ_prog 0, only at κ = 1e1 at 0.05. Errors, seed effect, cost."
+implementation/eca/experiments/results/hybrid-sweep-spd.md:
+  title: "Hybrid sweep summary: SPD matrices, n = 128"
+  description: "1512 runs, SPD n = 128 matrices, κ 1e1 to 1e8: analog-ir converged 7/7 up to κ = 1e3 at σ_prog 0, only at κ = 1e1 at 0.05. Errors, seed effect, cost."
+implementation/eca/experiments/results/superseded/README.md:
+  description: "Three 2026-12-02 hybrid runs used OpenBLAS's default thread count, which can alter wall times and BLAS sum order; single-threaded reruns replace them."
+implementation/eca/notes/friction-analog.md:
+  description: "F-A1 to F-A13: full-scale noise, relative bias, lognormal drift tails and backward-sense errors that the contract drafts cannot state; changes proposed."
+implementation/eca/notes/friction-coordinator.md:
+  description: "F-C1 to F-C25, F-I1 to F-I4: gaps in the coordinator, eca.req, eca.verifier and eca.engine drafts, the conservative reading taken, proposed changes."
+implementation/eca/notes/friction-digital64.md:
+  description: "F-D1 to F-D5: a single error model for convert, verifier u must be > 0, BLAS order vs seed+version replay, abs(0) not exact, local vs end-to-end bounds."
+implementation/eca/notes/friction-lowbit.md:
+  description: "F-LB1 to F-LB12 (lowfloat, lowint): no FP8 or INT4 etypes, no family for data-dependent quantization error, undeclared op params, cached-solve cost."
+implementation/eca/notes/friction-sampler.md:
+  description: "F-S1 to F-S9: no family for mc.mean's run-time Hoeffding bound, param-dependent cost sizes, the seeded probability space, PROV.SEED format, 128-bit seeds."
+implementation/eca/notes/friction-ternary.md:
+  description: "F-T1 to F-T5 for the TQ1_0 ternary engine: no family for an exactly computed convert error; AFFINE block shape, rank and block-count costs not declarable."
+implementation/eca/notes/friction-uncertainty.md:
+  description: "F-U1 to F-U12 (BA64, compose): ieee-rn has no subnormal mode; the reference has NaN-order-dependent max, no end-to-end propagate and no E5M2."
+implementation/eca/notes/friction-xf.md:
+  description: "Items 1-20 (eca.xf draft.2 codec, boundary): error codes for multi-fault streams, PROV.SEED encoding; unkeyed digests detect accidental corruption only."
+implementation/eca/standins/README.md:
+  description: "Lists standin-recompute, a verifier by the workstream that wrote the engines; derived not independent under the governance default fault model; opt-in."
+implementation/eca/standins/standin-recompute/README.md:
+  description: "Checks add, mul, matvec, matmul and convert by exact or interval recompute; not independent of ref-impl engines; no solve check; cost model uncalibrated."
+implementation/harness/CHANGELOG.md:
+  description: "0.1.0 to 0.2.1: input-domain and FP-mode fixes after review, not yet independently verified; condition-estimate guard defect confirmed, not mitigated."
+implementation/harness/docs/amortized-and-probabilistic.md:
+  description: "check_many shares certified O(n^3) work across right-hand sides; Cauchy projections give a modelled prob.abs inverse-norm bound, typically 4-11x looser."
+implementation/harness/docs/challenges/check-cheaply-vs-accuracy.md:
+  description: "Unreviewed: checks of linear-cost ops save only constant factors; tight deterministic forward bounds on uncertain-input solves are conditionally barred."
+implementation/harness/docs/challenges/gate1-letter-vs-intent.md:
+  description: "Challenge report, proposals not decided: Gate 1 checks the supervisor's predicted actions, not that it causes survival, and cannot see harm it causes."
+implementation/harness/docs/challenges/harness-blind-spots.md:
+  description: "Challenge report: the mutation campaign misses non-gross forward-bound defects, intervals treat repeats as independent, and records predate 0.2.x code."
+implementation/harness/docs/residual-dot2.md:
+  description: "Prototype, verifier 0.2.0: Dot2 residual and Theorem D1, reasoned, reviewed only by the same model family; binary64 bounds a median 20.2x looser at n = 8."
+implementation/harness/docs/reviews/dot2-adversarial.md:
+  description: "No searched input within H1-H4 broke the Theorem D1 bound; two unsound findings, DAZ-blind FP probes and silent input coercion, confirmed, not mitigated."
+implementation/harness/docs/reviews/dot2-proof.md:
+  description: "Theorem D1 and Lemmas D2, D3 hold with corrections, including a Lemma D3 sign error; F1, an unchecked binary64 input domain, is confirmed, not mitigated."
+implementation/harness/docs/reviews/evidence-campaign-design.md:
+  description: "Campaign counts reproduce exactly, but the R-reuse availability cost is not shown, ce-self zeros are uninformative, and the ~2% rate depends on the k cap."
+implementation/harness/docs/reviews/gate1-injector.md:
+  description: "QEMU mode readout correct where tested; 14 findings (G1 to G13) on ownership and outcome classification and clock perturbation, confirmed, not mitigated."
+implementation/harness/docs/reviews/oro-source-check.md:
+  description: "Theorem D1 matches the reviewer's own derivation; finding R1: the rounding term is O(n^2 u^2), not O(n u^2); the paper itself has gaps S1 to S4."
+implementation/harness/docs/reviews/patch-policy-suite.md:
+  description: "Review of exp-framework's suite for wp1's patch policy: mutants M036 and M120 admit false accepts it misses; oracle partly restates patch_policy.c."
+implementation/harness/docs/reviews/verify-0.2.0.md:
+  description: "Input-domain fix not mitigated (bypass V1; also V2, V3); DAZ probe and near-singular refusal (lu=None route) mitigated against attacks tried; residual V4 open."
+implementation/harness/docs/verification-economics.md:
+  description: "Research note, no code or logged measurements: methods C1–C7 compared on cost and determinism; argues current cost ratios are mostly vehicle cost."
+implementation/harness/sq0h/gate1/README.md:
+  description: "Prototype that flips bits via QEMU's gdbstub on a bare-metal stand-in target, not Xvisor; unlogged 30-run smoke demonstration, independence analysis."
+implementation/harness/sq0h/gate1/patch_policy/README.md:
+  description: "Prototype suite: 0 departures in 30 tests and 100,000 fuzz draws (bound for that distribution only); findings P1, G1–G4; no independent re-review yet."
+implementation/supervisor/bringup/README.md:
+  description: "Linux 6.12.119 reaches a busybox shell under Xvisor 3.87 s after guest kick (mean, n = 10, sd 0.18 s; QEMU TCG only); virtualisation evidence, guest I/O."
+implementation/trit5/README.md:
+  description: "C library: five balanced trits per byte (0–242 data, 243–255 control codes), exact conversion to llama.cpp TQ1_0 bytes; format, API, tests, open items."

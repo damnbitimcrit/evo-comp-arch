@@ -1,0 +1,190 @@
+n=50 kappa~1e+01 (kappa_inf=1.2e+02) seed=31 K=3.49e+01 PV doubles every step: True t={'exact_solve': 1.129, 'certified_inverse_norm': 0.272, 'lu32_and_first_solve': 0.017, 'refinement_steps_with_PV': 0.085, 'verifier_residual_bounds_total': 0.056}
+   k= 0 true_rel=2.85e-07 PV_rel=2.58e-06 (x9.0e+00 true) VER_rel=2.58e-06 (x9.0e+00) sound=True
+   k= 1 true_rel=1.01e-13 PV_rel=3.05e-04 (x3.0e+09 true) VER_rel=1.03e-12 (x1.0e+01) sound=True
+   k= 2 true_rel=2.25e-16 PV_rel=3.61e-02 (x1.6e+14 true) VER_rel=1.77e-13 (x7.9e+02) sound=True
+   k= 3 true_rel=1.97e-16 PV_rel=4.27e+00 (x2.2e+16 true) VER_rel=1.78e-13 (x9.0e+02) sound=True
+   k= 5 true_rel=2.06e-16 PV_rel=5.97e+04 (x2.9e+20 true) VER_rel=1.77e-13 (x8.6e+02) sound=True
+   k=10 true_rel=2.06e-16 PV_rel=1.38e+15 (x6.7e+30 true) VER_rel=1.78e-13 (x8.6e+02) sound=True
+n=50 kappa~1e+01 (kappa_inf=1.2e+02) seed=32 K=3.42e+01 PV doubles every step: True t={'exact_solve': 1.253, 'certified_inverse_norm': 0.413, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.128, 'verifier_residual_bounds_total': 0.046}
+   k= 0 true_rel=3.75e-07 PV_rel=3.50e-06 (x9.3e+00 true) VER_rel=3.50e-06 (x9.3e+00) sound=True
+   k= 1 true_rel=1.97e-13 PV_rel=4.28e-04 (x2.2e+09 true) VER_rel=2.04e-12 (x1.0e+01) sound=True
+   k= 2 true_rel=2.73e-16 PV_rel=5.23e-02 (x1.9e+14 true) VER_rel=2.15e-13 (x7.9e+02) sound=True
+   k= 3 true_rel=2.73e-16 PV_rel=6.40e+00 (x2.3e+16 true) VER_rel=2.15e-13 (x7.9e+02) sound=True
+   k= 5 true_rel=1.82e-16 PV_rel=9.56e+04 (x5.2e+20 true) VER_rel=2.14e-13 (x1.2e+03) sound=True
+   k=10 true_rel=3.23e-16 PV_rel=2.61e+15 (x8.1e+30 true) VER_rel=2.14e-13 (x6.6e+02) sound=True
+n=50 kappa~1e+01 (kappa_inf=1.3e+02) seed=33 K=3.63e+01 PV doubles every step: True t={'exact_solve': 1.148, 'certified_inverse_norm': 0.258, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.071, 'verifier_residual_bounds_total': 0.047}
+   k= 0 true_rel=6.62e-07 PV_rel=4.80e-06 (x7.2e+00 true) VER_rel=4.80e-06 (x7.2e+00) sound=True
+   k= 1 true_rel=2.33e-13 PV_rel=6.10e-04 (x2.6e+09 true) VER_rel=2.09e-12 (x9.0e+00) sound=True
+   k= 2 true_rel=4.25e-16 PV_rel=7.75e-02 (x1.8e+14 true) VER_rel=2.86e-13 (x6.7e+02) sound=True
+   k= 3 true_rel=3.27e-16 PV_rel=9.85e+00 (x3.0e+16 true) VER_rel=2.86e-13 (x8.7e+02) sound=True
+   k= 5 true_rel=2.72e-16 PV_rel=1.59e+05 (x5.9e+20 true) VER_rel=2.85e-13 (x1.0e+03) sound=True
+   k=10 true_rel=3.74e-16 PV_rel=5.28e+15 (x1.4e+31 true) VER_rel=2.90e-13 (x7.8e+02) sound=True
+n=50 kappa~1e+02 (kappa_inf=8.0e+02) seed=31 K=2.81e+02 PV doubles every step: True t={'exact_solve': 0.951, 'certified_inverse_norm': 0.333, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.099, 'verifier_residual_bounds_total': 0.027}
+   k= 0 true_rel=1.23e-06 PV_rel=7.67e-06 (x6.2e+00 true) VER_rel=7.67e-06 (x6.2e+00) sound=True
+   k= 1 true_rel=1.44e-12 PV_rel=6.15e-03 (x4.3e+09 true) VER_rel=1.39e-11 (x9.7e+00) sound=True
+   k= 2 true_rel=9.41e-16 PV_rel=4.93e+00 (x5.2e+15 true) VER_rel=1.18e-12 (x1.3e+03) sound=True
+   k= 3 true_rel=9.83e-16 PV_rel=3.95e+03 (x4.0e+18 true) VER_rel=1.19e-12 (x1.2e+03) sound=True
+   k= 5 true_rel=1.12e-15 PV_rel=2.53e+09 (x2.3e+24 true) VER_rel=1.19e-12 (x1.1e+03) sound=True
+   k=10 true_rel=8.04e-16 PV_rel=8.37e+23 (x1.0e+39 true) VER_rel=1.19e-12 (x1.5e+03) sound=True
+n=50 kappa~1e+02 (kappa_inf=8.7e+02) seed=32 K=2.94e+02 PV doubles every step: True t={'exact_solve': 1.136, 'certified_inverse_norm': 0.357, 'lu32_and_first_solve': 0.017, 'refinement_steps_with_PV': 0.107, 'verifier_residual_bounds_total': 0.065}
+   k= 0 true_rel=9.37e-07 PV_rel=7.95e-06 (x8.5e+00 true) VER_rel=7.95e-06 (x8.5e+00) sound=True
+   k= 1 true_rel=1.24e-12 PV_rel=6.94e-03 (x5.6e+09 true) VER_rel=1.10e-11 (x8.9e+00) sound=True
+   k= 2 true_rel=1.64e-15 PV_rel=6.07e+00 (x3.7e+15 true) VER_rel=1.56e-12 (x9.5e+02) sound=True
+   k= 3 true_rel=1.22e-15 PV_rel=5.30e+03 (x4.4e+18 true) VER_rel=1.56e-12 (x1.3e+03) sound=True
+   k= 5 true_rel=1.55e-15 PV_rel=4.04e+09 (x2.6e+24 true) VER_rel=1.55e-12 (x1.0e+03) sound=True
+   k=10 true_rel=1.26e-15 PV_rel=2.05e+24 (x1.6e+39 true) VER_rel=1.55e-12 (x1.2e+03) sound=True
+n=50 kappa~1e+02 (kappa_inf=8.0e+02) seed=33 K=2.85e+02 PV doubles every step: True t={'exact_solve': 1.456, 'certified_inverse_norm': 0.321, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.09, 'verifier_residual_bounds_total': 0.041}
+   k= 0 true_rel=1.17e-06 PV_rel=1.62e-05 (x1.4e+01 true) VER_rel=1.62e-05 (x1.4e+01) sound=True
+   k= 1 true_rel=2.24e-12 PV_rel=1.30e-02 (x5.8e+09 true) VER_rel=1.92e-11 (x8.6e+00) sound=True
+   k= 2 true_rel=1.39e-15 PV_rel=1.05e+01 (x7.5e+15 true) VER_rel=1.77e-12 (x1.3e+03) sound=True
+   k= 3 true_rel=1.13e-15 PV_rel=8.46e+03 (x7.5e+18 true) VER_rel=1.76e-12 (x1.6e+03) sound=True
+   k= 5 true_rel=2.65e-15 PV_rel=5.49e+09 (x2.1e+24 true) VER_rel=1.77e-12 (x6.7e+02) sound=True
+   k=10 true_rel=1.39e-15 PV_rel=1.86e+24 (x1.3e+39 true) VER_rel=1.79e-12 (x1.3e+03) sound=True
+n=50 kappa~1e+04 (kappa_inf=6.1e+04) seed=31 K=2.40e+04 PV doubles every step: True t={'exact_solve': 1.099, 'certified_inverse_norm': 0.42, 'lu32_and_first_solve': 0.018, 'refinement_steps_with_PV': 0.085, 'verifier_residual_bounds_total': 0.037}
+   k= 0 true_rel=4.00e-05 PV_rel=4.51e-04 (x1.1e+01 true) VER_rel=4.51e-04 (x1.1e+01) sound=True
+   k= 1 true_rel=1.51e-09 PV_rel=2.73e+01 (x1.8e+10 true) VER_rel=2.14e-08 (x1.4e+01) sound=True
+   k= 2 true_rel=6.46e-14 PV_rel=1.65e+06 (x2.6e+19 true) VER_rel=9.28e-11 (x1.4e+03) sound=True
+   k= 3 true_rel=3.15e-14 PV_rel=1.00e+11 (x3.2e+24 true) VER_rel=9.27e-11 (x2.9e+03) sound=True
+   k= 5 true_rel=7.79e-14 PV_rel=3.67e+20 (x4.7e+33 true) VER_rel=9.27e-11 (x1.2e+03) sound=True
+   k=10 true_rel=6.29e-14 PV_rel=2.99e+44 (x4.8e+57 true) VER_rel=9.35e-11 (x1.5e+03) sound=True
+n=50 kappa~1e+04 (kappa_inf=6.5e+04) seed=32 K=2.67e+04 PV doubles every step: True t={'exact_solve': 1.254, 'certified_inverse_norm': 0.373, 'lu32_and_first_solve': 0.025, 'refinement_steps_with_PV': 0.082, 'verifier_residual_bounds_total': 0.058}
+   k= 0 true_rel=4.46e-05 PV_rel=4.91e-04 (x1.1e+01 true) VER_rel=4.91e-04 (x1.1e+01) sound=True
+   k= 1 true_rel=2.11e-09 PV_rel=3.19e+01 (x1.5e+10 true) VER_rel=3.86e-08 (x1.8e+01) sound=True
+   k= 2 true_rel=2.12e-13 PV_rel=2.08e+06 (x9.8e+18 true) VER_rel=1.18e-10 (x5.6e+02) sound=True
+   k= 3 true_rel=8.10e-14 PV_rel=1.35e+11 (x1.7e+24 true) VER_rel=1.17e-10 (x1.4e+03) sound=True
+   k= 5 true_rel=7.61e-14 PV_rel=5.70e+20 (x7.5e+33 true) VER_rel=1.18e-10 (x1.6e+03) sound=True
+   k=10 true_rel=5.59e-14 PV_rel=6.61e+44 (x1.2e+58 true) VER_rel=1.17e-10 (x2.1e+03) sound=True
+n=50 kappa~1e+04 (kappa_inf=6.2e+04) seed=33 K=2.44e+04 PV doubles every step: True t={'exact_solve': 0.956, 'certified_inverse_norm': 0.186, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.071, 'verifier_residual_bounds_total': 0.056}
+   k= 0 true_rel=4.66e-05 PV_rel=4.73e-04 (x1.0e+01 true) VER_rel=4.73e-04 (x1.0e+01) sound=True
+   k= 1 true_rel=2.63e-09 PV_rel=2.95e+01 (x1.1e+10 true) VER_rel=3.02e-08 (x1.2e+01) sound=True
+   k= 2 true_rel=8.27e-14 PV_rel=1.85e+06 (x2.2e+19 true) VER_rel=1.24e-10 (x1.5e+03) sound=True
+   k= 3 true_rel=4.74e-14 PV_rel=1.15e+11 (x2.4e+24 true) VER_rel=1.25e-10 (x2.6e+03) sound=True
+   k= 5 true_rel=1.23e-13 PV_rel=4.50e+20 (x3.7e+33 true) VER_rel=1.24e-10 (x1.0e+03) sound=True
+   k=10 true_rel=9.63e-14 PV_rel=4.29e+44 (x4.5e+57 true) VER_rel=1.24e-10 (x1.3e+03) sound=True
+n=50 kappa~1e+06 (kappa_inf=5.2e+06) seed=31 K=2.17e+06 PV doubles every step: True t={'exact_solve': 0.945, 'certified_inverse_norm': 0.263, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.083, 'verifier_residual_bounds_total': 0.039}
+   k= 0 true_rel=1.89e-03 PV_rel=2.43e-02 (x1.3e+01 true) VER_rel=2.43e-02 (x1.3e+01) sound=True
+   k= 1 true_rel=6.08e-06 PV_rel=1.26e+05 (x2.1e+10 true) VER_rel=9.55e-05 (x1.6e+01) sound=True
+   k= 2 true_rel=1.31e-08 PV_rel=6.48e+11 (x5.0e+19 true) VER_rel=2.40e-07 (x1.8e+01) sound=True
+   k= 3 true_rel=2.21e-11 PV_rel=3.35e+18 (x1.5e+29 true) VER_rel=8.42e-09 (x3.8e+02) sound=True
+   k= 5 true_rel=2.87e-12 PV_rel=8.93e+31 (x3.1e+43 true) VER_rel=8.00e-09 (x2.8e+03) sound=True
+   k=10 true_rel=3.72e-12 PV_rel=3.28e+65 (x8.8e+76 true) VER_rel=8.04e-09 (x2.2e+03) sound=True
+n=50 kappa~1e+06 (kappa_inf=5.4e+06) seed=32 K=2.53e+06 PV doubles every step: True t={'exact_solve': 0.99, 'certified_inverse_norm': 0.266, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.087, 'verifier_residual_bounds_total': 0.035}
+   k= 0 true_rel=2.98e-03 PV_rel=3.13e-02 (x1.1e+01 true) VER_rel=3.13e-02 (x1.1e+01) sound=True
+   k= 1 true_rel=7.40e-06 PV_rel=1.68e+05 (x2.3e+10 true) VER_rel=1.30e-04 (x1.8e+01) sound=True
+   k= 2 true_rel=1.62e-08 PV_rel=9.03e+11 (x5.6e+19 true) VER_rel=2.55e-07 (x1.6e+01) sound=True
+   k= 3 true_rel=2.96e-11 PV_rel=4.85e+18 (x1.6e+29 true) VER_rel=1.01e-08 (x3.4e+02) sound=True
+   k= 5 true_rel=6.16e-12 PV_rel=1.40e+32 (x2.3e+43 true) VER_rel=9.62e-09 (x1.6e+03) sound=True
+   k=10 true_rel=5.25e-12 PV_rel=6.25e+65 (x1.2e+77 true) VER_rel=9.65e-09 (x1.8e+03) sound=True
+n=50 kappa~1e+06 (kappa_inf=5.6e+06) seed=33 K=2.30e+06 PV doubles every step: True t={'exact_solve': 0.954, 'certified_inverse_norm': 0.358, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.116, 'verifier_residual_bounds_total': 0.03}
+   k= 0 true_rel=3.24e-03 PV_rel=3.84e-02 (x1.2e+01 true) VER_rel=3.84e-02 (x1.2e+01) sound=True
+   k= 1 true_rel=6.80e-06 PV_rel=2.14e+05 (x3.1e+10 true) VER_rel=1.11e-04 (x1.6e+01) sound=True
+   k= 2 true_rel=1.91e-08 PV_rel=1.19e+12 (x6.2e+19 true) VER_rel=3.65e-07 (x1.9e+01) sound=True
+   k= 3 true_rel=3.50e-11 PV_rel=6.63e+18 (x1.9e+29 true) VER_rel=1.12e-08 (x3.2e+02) sound=True
+   k= 5 true_rel=4.07e-12 PV_rel=2.06e+32 (x5.1e+43 true) VER_rel=1.09e-08 (x2.7e+03) sound=True
+   k=10 true_rel=6.85e-12 PV_rel=1.10e+66 (x1.6e+77 true) VER_rel=1.08e-08 (x1.6e+03) sound=True
+n=50 kappa~1e+08 (kappa_inf=4.8e+08) seed=31 K=2.08e+08 PV doubles every step: True t={'exact_solve': 1.221, 'certified_inverse_norm': 0.334, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.087, 'verifier_residual_bounds_total': 0.061}
+   k= 0 true_rel=2.25e-01 PV_rel=2.02e+00 (x9.0e+00 true) VER_rel=2.02e+00 (x9.0e+00) sound=True
+   k= 1 true_rel=7.06e-02 PV_rel=9.77e+08 (x1.4e+10 true) VER_rel=8.12e-01 (x1.1e+01) sound=True
+   k= 2 true_rel=2.62e-02 PV_rel=4.71e+17 (x1.8e+19 true) VER_rel=3.33e-01 (x1.3e+01) sound=True
+   k= 3 true_rel=1.01e-02 PV_rel=2.27e+26 (x2.3e+28 true) VER_rel=1.17e-01 (x1.2e+01) sound=True
+   k= 5 true_rel=1.45e-03 PV_rel=5.28e+43 (x3.6e+46 true) VER_rel=1.84e-02 (x1.3e+01) sound=True
+   k=10 true_rel=1.14e-05 PV_rel=1.38e+87 (x1.2e+92 true) VER_rel=1.34e-04 (x1.2e+01) sound=True
+n=50 kappa~1e+08 (kappa_inf=4.8e+08) seed=32 K=2.45e+08 PV doubles every step: True t={'exact_solve': 1.046, 'certified_inverse_norm': 0.31, 'lu32_and_first_solve': 0.021, 'refinement_steps_with_PV': 0.09, 'verifier_residual_bounds_total': 0.025}
+   k= 0 true_rel=1.09e-01 PV_rel=1.91e+00 (x1.7e+01 true) VER_rel=1.91e+00 (x1.7e+01) sound=True
+   k= 1 true_rel=2.04e-02 PV_rel=9.16e+08 (x4.5e+10 true) VER_rel=3.59e-01 (x1.8e+01) sound=True
+   k= 2 true_rel=5.80e-03 PV_rel=4.40e+17 (x7.6e+19 true) VER_rel=5.83e-02 (x1.0e+01) sound=True
+   k= 3 true_rel=1.28e-03 PV_rel=2.11e+26 (x1.7e+29 true) VER_rel=1.60e-02 (x1.3e+01) sound=True
+   k= 5 true_rel=1.04e-04 PV_rel=4.88e+43 (x4.7e+47 true) VER_rel=1.19e-03 (x1.2e+01) sound=True
+   k=10 true_rel=1.74e-07 PV_rel=1.25e+87 (x7.2e+93 true) VER_rel=2.93e-06 (x1.7e+01) sound=True
+n=50 kappa~1e+08 (kappa_inf=5.1e+08) seed=33 K=2.24e+08 PV doubles every step: True t={'exact_solve': 1.2, 'certified_inverse_norm': 0.367, 'lu32_and_first_solve': 0.018, 'refinement_steps_with_PV': 0.076, 'verifier_residual_bounds_total': 0.088}
+   k= 0 true_rel=2.48e-01 PV_rel=5.65e+00 (x2.3e+01 true) VER_rel=5.65e+00 (x2.3e+01) sound=True
+   k= 1 true_rel=4.61e-02 PV_rel=2.91e+09 (x6.3e+10 true) VER_rel=8.82e-01 (x1.9e+01) sound=True
+   k= 2 true_rel=8.26e-03 PV_rel=1.50e+18 (x1.8e+20 true) VER_rel=1.93e-01 (x2.3e+01) sound=True
+   k= 3 true_rel=2.41e-03 PV_rel=7.70e+26 (x3.2e+29 true) VER_rel=4.05e-02 (x1.7e+01) sound=True
+   k= 5 true_rel=1.49e-04 PV_rel=2.04e+44 (x1.4e+48 true) VER_rel=2.91e-03 (x1.9e+01) sound=True
+   k=10 true_rel=1.84e-07 PV_rel=7.34e+87 (x4.0e+94 true) VER_rel=4.41e-06 (x2.4e+01) sound=True
+n=50 kappa~1e+10 (kappa_inf=4.7e+10) seed=31 K=2.04e+10 PV doubles every step: True t={'exact_solve': 1.019, 'certified_inverse_norm': 0.331, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.083, 'verifier_residual_bounds_total': 0.041}
+   k= 0 true_rel=1.98e+00 PV_rel=6.75e+02 (x3.4e+02 true) VER_rel=6.75e+02 (x3.4e+02) sound=True
+   k= 1 true_rel=3.98e+00 PV_rel=3.15e+13 (x7.9e+12 true) VER_rel=6.81e+02 (x1.7e+02) sound=True
+   k= 2 true_rel=6.78e+00 PV_rel=1.47e+24 (x2.2e+23 true) VER_rel=9.83e+02 (x1.4e+02) sound=True
+   k= 3 true_rel=1.04e+01 PV_rel=6.85e+34 (x6.6e+33 true) VER_rel=9.24e+02 (x8.9e+01) sound=True
+   k= 5 true_rel=1.82e+01 PV_rel=1.49e+56 (x8.2e+54 true) VER_rel=1.01e+03 (x5.6e+01) sound=True
+   k=10 true_rel=2.21e+02 PV_rel=3.29e+109 (x1.5e+107 true) VER_rel=2.31e+04 (x1.0e+02) sound=True
+n=50 kappa~1e+10 (kappa_inf=4.5e+10) seed=32 K=2.40e+10 PV doubles every step: True t={'exact_solve': 1.048, 'certified_inverse_norm': 0.357, 'lu32_and_first_solve': 0.017, 'refinement_steps_with_PV': 0.068, 'verifier_residual_bounds_total': 0.045}
+   k= 0 true_rel=8.29e+01 PV_rel=1.91e+04 (x2.3e+02 true) VER_rel=1.91e+04 (x2.3e+02) sound=True
+   k= 1 true_rel=1.43e+03 PV_rel=8.62e+14 (x6.0e+11 true) VER_rel=3.74e+05 (x2.6e+02) sound=True
+   k= 2 true_rel=2.66e+04 PV_rel=3.90e+25 (x1.5e+21 true) VER_rel=6.71e+06 (x2.5e+02) sound=True
+   k= 3 true_rel=4.94e+05 PV_rel=1.76e+36 (x3.6e+30 true) VER_rel=1.26e+08 (x2.6e+02) sound=True
+   k= 5 true_rel=1.70e+08 PV_rel=3.61e+57 (x2.1e+49 true) VER_rel=4.29e+10 (x2.5e+02) sound=True
+   k=10 true_rel=3.74e+14 PV_rel=6.82e+110 (x1.8e+96 true) VER_rel=9.94e+16 (x2.7e+02) sound=True
+n=50 kappa~1e+10 (kappa_inf=4.9e+10) seed=33 K=2.20e+10 PV doubles every step: True t={'exact_solve': 0.761, 'certified_inverse_norm': 0.295, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.071, 'verifier_residual_bounds_total': 0.039}
+   k= 0 true_rel=3.71e+01 PV_rel=1.13e+04 (x3.0e+02 true) VER_rel=1.13e+04 (x3.0e+02) sound=True
+   k= 1 true_rel=8.56e+02 PV_rel=5.49e+14 (x6.4e+11 true) VER_rel=2.68e+05 (x3.1e+02) sound=True
+   k= 2 true_rel=1.95e+04 PV_rel=2.66e+25 (x1.4e+21 true) VER_rel=5.83e+06 (x3.0e+02) sound=True
+   k= 3 true_rel=4.44e+05 PV_rel=1.29e+36 (x2.9e+30 true) VER_rel=1.29e+08 (x2.9e+02) sound=True
+   k= 5 true_rel=2.30e+08 PV_rel=3.05e+57 (x1.3e+49 true) VER_rel=6.61e+10 (x2.9e+02) sound=True
+   k=10 true_rel=1.40e+15 PV_rel=8.21e+110 (x5.8e+95 true) VER_rel=4.59e+17 (x3.3e+02) sound=True
+n=50 kappa~1e+12 (kappa_inf=4.6e+12) seed=31 K=2.03e+12 PV doubles every step: True t={'exact_solve': 1.159, 'certified_inverse_norm': 0.311, 'lu32_and_first_solve': 0.017, 'refinement_steps_with_PV': 0.082, 'verifier_residual_bounds_total': 0.041}
+   k= 0 true_rel=7.48e+01 PV_rel=5.56e+05 (x7.4e+03 true) VER_rel=5.56e+05 (x7.4e+03) sound=True
+   k= 1 true_rel=3.74e+02 PV_rel=2.54e+18 (x6.8e+15 true) VER_rel=2.36e+06 (x6.3e+03) sound=True
+   k= 2 true_rel=1.93e+03 PV_rel=1.16e+31 (x6.0e+27 true) VER_rel=1.23e+07 (x6.4e+03) sound=True
+   k= 3 true_rel=1.00e+04 PV_rel=5.29e+43 (x5.3e+39 true) VER_rel=7.52e+07 (x7.5e+03) sound=True
+   k= 5 true_rel=2.67e+05 PV_rel=1.10e+69 (x4.1e+63 true) VER_rel=1.75e+09 (x6.6e+03) sound=True
+   k=10 true_rel=9.86e+08 PV_rel=2.19e+132 (x2.2e+123 true) VER_rel=7.13e+12 (x7.2e+03) sound=True
+n=50 kappa~1e+12 (kappa_inf=4.4e+12) seed=32 K=2.38e+12 PV doubles every step: True t={'exact_solve': 1.055, 'certified_inverse_norm': 0.325, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.13, 'verifier_residual_bounds_total': 0.008}
+   k= 0 true_rel=2.34e+00 PV_rel=3.07e+04 (x1.3e+04 true) VER_rel=3.07e+04 (x1.3e+04) sound=True
+   k= 1 true_rel=3.42e+00 PV_rel=1.35e+17 (x3.9e+16 true) VER_rel=1.88e+04 (x5.5e+03) sound=True
+   k= 2 true_rel=4.33e+00 PV_rel=5.92e+29 (x1.4e+29 true) VER_rel=1.71e+04 (x3.9e+03) sound=True
+   k= 3 true_rel=5.43e+00 PV_rel=2.60e+42 (x4.8e+41 true) VER_rel=2.03e+04 (x3.7e+03) sound=True
+   k= 5 true_rel=9.35e+00 PV_rel=5.01e+67 (x5.4e+66 true) VER_rel=3.68e+04 (x3.9e+03) sound=True
+   k=10 true_rel=2.89e+01 PV_rel=8.17e+130 (x2.8e+129 true) VER_rel=1.11e+05 (x3.8e+03) sound=True
+n=50 kappa~1e+12 (kappa_inf=4.7e+12) seed=33 K=2.19e+12 PV doubles every step: True t={'exact_solve': 1.001, 'certified_inverse_norm': 0.391, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.103, 'verifier_residual_bounds_total': 0.121}
+   k= 0 true_rel=2.01e+01 PV_rel=3.16e+05 (x1.6e+04 true) VER_rel=3.16e+05 (x1.6e+04) sound=True
+   k= 1 true_rel=9.77e+00 PV_rel=1.50e+18 (x1.5e+17 true) VER_rel=4.13e+05 (x4.2e+04) sound=True
+   k= 2 true_rel=8.97e+00 PV_rel=7.14e+30 (x8.0e+29 true) VER_rel=1.72e+05 (x1.9e+04) sound=True
+   k= 3 true_rel=1.26e+01 PV_rel=3.39e+43 (x2.7e+42 true) VER_rel=1.26e+05 (x1.0e+04) sound=True
+   k= 5 true_rel=5.83e+01 PV_rel=7.67e+68 (x1.3e+67 true) VER_rel=5.24e+05 (x9.0e+03) sound=True
+   k=10 true_rel=1.06e+03 PV_rel=1.86e+132 (x1.8e+129 true) VER_rel=7.59e+06 (x7.2e+03) sound=True
+n=50 kappa~1e+14 (kappa_inf=4.5e+14) seed=31 K=2.60e+14 PV doubles every step: True t={'exact_solve': 1.104, 'certified_inverse_norm': 0.381, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.136, 'verifier_residual_bounds_total': 0.049}
+   k= 0 true_rel=2.00e+02 PV_rel=2.81e+08 (x1.4e+06 true) VER_rel=2.81e+08 (x1.4e+06) sound=True
+   k= 1 true_rel=3.74e+04 PV_rel=1.63e+23 (x4.4e+18 true) VER_rel=5.37e+10 (x1.4e+06) sound=True
+   k= 2 true_rel=7.01e+06 PV_rel=9.50e+37 (x1.4e+31 true) VER_rel=8.93e+12 (x1.3e+06) sound=True
+   k= 3 true_rel=1.31e+09 PV_rel=5.53e+52 (x4.2e+43 true) VER_rel=1.91e+15 (x1.5e+06) sound=True
+   k= 5 true_rel=4.62e+13 PV_rel=1.87e+82 (x4.0e+68 true) VER_rel=6.40e+19 (x1.4e+06) sound=True
+   k=10 true_rel=1.07e+25 PV_rel=1.24e+156 (x1.2e+131 true) VER_rel=1.66e+31 (x1.6e+06) sound=True
+n=50 kappa~1e+14 (kappa_inf=4.3e+14) seed=32 K=2.90e+14 PV doubles every step: True t={'exact_solve': 1.258, 'certified_inverse_norm': 0.329, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.108, 'verifier_residual_bounds_total': 0.046}
+   k= 0 true_rel=6.48e+00 PV_rel=7.89e+06 (x1.2e+06 true) VER_rel=7.89e+06 (x1.2e+06) sound=True
+   k= 1 true_rel=2.26e+01 PV_rel=4.17e+21 (x1.8e+20 true) VER_rel=1.59e+07 (x7.1e+05) sound=True
+   k= 2 true_rel=8.10e+01 PV_rel=2.20e+36 (x2.7e+34 true) VER_rel=6.04e+07 (x7.5e+05) sound=True
+   k= 3 true_rel=2.91e+02 PV_rel=1.16e+51 (x4.0e+48 true) VER_rel=2.19e+08 (x7.5e+05) sound=True
+   k= 5 true_rel=3.95e+03 PV_rel=3.25e+80 (x8.2e+76 true) VER_rel=2.72e+09 (x6.9e+05) sound=True
+   k=10 true_rel=2.92e+06 PV_rel=1.34e+154 (x4.6e+147 true) VER_rel=2.19e+12 (x7.5e+05) sound=True
+n=50 kappa~1e+14 (kappa_inf=4.7e+14) seed=33 K=2.66e+14 PV doubles every step: True t={'exact_solve': 0.982, 'certified_inverse_norm': 0.367, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.103, 'verifier_residual_bounds_total': 0.053}
+   k= 0 true_rel=2.88e+01 PV_rel=5.54e+07 (x1.9e+06 true) VER_rel=5.54e+07 (x1.9e+06) sound=True
+   k= 1 true_rel=1.75e+02 PV_rel=3.19e+22 (x1.8e+20 true) VER_rel=3.65e+08 (x2.1e+06) sound=True
+   k= 2 true_rel=1.61e+03 PV_rel=1.84e+37 (x1.1e+34 true) VER_rel=2.94e+09 (x1.8e+06) sound=True
+   k= 3 true_rel=1.61e+04 PV_rel=1.06e+52 (x6.6e+47 true) VER_rel=3.17e+10 (x2.0e+06) sound=True
+   k= 5 true_rel=1.60e+06 PV_rel=3.52e+81 (x2.2e+75 true) VER_rel=3.44e+12 (x2.1e+06) sound=True
+   k=10 true_rel=1.60e+11 PV_rel=2.24e+155 (x1.4e+144 true) VER_rel=3.02e+17 (x1.9e+06) sound=True
+n=50 kappa~1e+16 (kappa_inf=4.5e+16) seed=31 K=inf PV doubles every step: True t={'exact_solve': 0.995, 'certified_inverse_norm': 0.361, 'lu32_and_first_solve': 0.018, 'refinement_steps_with_PV': 0.046, 'verifier_residual_bounds_total': 0.0}
+   k= 0 true_rel=3.71e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 1 true_rel=5.52e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 2 true_rel=5.27e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 3 true_rel=5.34e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 5 true_rel=4.99e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k=10 true_rel=4.13e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+n=50 kappa~1e+16 (kappa_inf=4.9e+16) seed=32 K=inf PV doubles every step: True t={'exact_solve': 1.068, 'certified_inverse_norm': 0.362, 'lu32_and_first_solve': 0.041, 'refinement_steps_with_PV': 0.041, 'verifier_residual_bounds_total': 0.0}
+   k= 0 true_rel=1.03e+01 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 1 true_rel=4.07e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 2 true_rel=5.54e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 3 true_rel=2.29e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 5 true_rel=3.68e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k=10 true_rel=2.57e+01 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+n=50 kappa~1e+16 (kappa_inf=6.4e+16) seed=33 K=inf PV doubles every step: True t={'exact_solve': 1.106, 'certified_inverse_norm': 0.391, 'lu32_and_first_solve': 0.001, 'refinement_steps_with_PV': 0.069, 'verifier_residual_bounds_total': 0.0}
+   k= 0 true_rel=7.70e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 1 true_rel=5.12e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 2 true_rel=6.61e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 3 true_rel=8.99e+00 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k= 5 true_rel=1.31e+01 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+   k=10 true_rel=3.03e+01 PV_rel=inf (xinf true) VER_rel=inf (xinf) sound=True
+unsound: []

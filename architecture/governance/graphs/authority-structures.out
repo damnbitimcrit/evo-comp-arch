@@ -1,0 +1,16 @@
+| Structure | Frozen rules | Cycles | External authority | Trilemma options |
+|---|---|---|---|---|
+| ECA today (doc table, table T0) | none | none | gov-table <- owner; verifiers <- owner; contracts <- owner | external |
+| ECA, owner absent, autonomy everywhere | none | {verifiers} (tightening only); {gov-table} | none | circular |
+| ECA, owner absent, judges may only tighten themselves | none | {gov-table} (tightening only); {verifiers} (tightening only) | none | circular |
+| ECA with principle 12 entrenched | principle-12 | none | gov-table <- owner; verifiers <- owner | frozen, external |
+| Nomic | none | {mutable} | none | circular |
+| Tezos | none | {protocol} | shell <- node-operators | circular, external |
+| US Constitution, Article V | none | {art-v} | equal-suffrage <- each-affected-state | circular, external |
+| German Basic Law | core-79-3 | {art-79} | whole-order <- constituent-power | frozen, circular, external |
+| IETF standards process (BCP 9) | none | {bcp9} | bcp9 <- isoc-board-appeal | circular, external |
+| TUF root rotation | none | {root} | root <- incoming-key-holders | circular, external |
+| DNSSEC trust anchor (RFC 5011) | none | {anchor} | anchor <- out-of-band-operators | circular, external |
+| Compound governance with Proposal Guardian | none | {governance, guardian} | none | circular |
+| MakerDAO with Emergency Shutdown Module | none | {governance} | none | circular |
+| Square 0 decision register today | none | {register-rules} | decisions <- owner; register-rules <- owner | circular, external |

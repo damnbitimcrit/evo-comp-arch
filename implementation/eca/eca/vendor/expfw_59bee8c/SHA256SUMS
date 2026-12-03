@@ -1,0 +1,7 @@
+5a2946708c6d55868c15e94acf724b4c37a1039d3841d25b239fccbbf66517da  ./implementation/harness/plugins/sq0h-linsolve/sq0h-linsolve.plugin.json
+0dd00137b384e3b4789a5a6e5e00b0ef6483f9912b2429aace8f89cd438e47e0  ./implementation/harness/plugins/sq0h-linsolve/verifier.py
+60ccf1adfc9406549912ca3fb329f60fdc4a2eccf0202dc83a695bf99ba05b7f  ./implementation/harness/requirements.txt
+075974b5ca65126a6478a48e96298e207bc63105e778e4ca2d03b44dcfd14515  ./implementation/harness/sq0h/__init__.py
+c019e660a78c8dadf16ed349b51528821dd0925072e18a264dfe11ea43460c37  ./implementation/harness/sq0h/ba64.py
+281b669d211999a3dc8bd4b534e30ccef9470a1009c2f10e8f00426679c990c1  ./implementation/harness/sq0h/verifiers/__init__.py
+df22a45e9f9623c61a8d4b118083456df5aed228dda6f7ccb0e223a329aef20f  ./implementation/harness/sq0h/verifiers/linsolve.py

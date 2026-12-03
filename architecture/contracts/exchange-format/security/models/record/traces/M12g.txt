@@ -1,0 +1,83 @@
+# M12g: delivery continues after an authentication failure
+# module RPLocal, scope None, mutant M12g
+# java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -noGenerateSpecTE -deadlock -workers 2 -metadir <work>/meta -config cfg/M12g.cfg RPLocal.tla
+Error: Invariant SG12g is violated.
+Error: The behavior up to this point is:
+State 1: <Initial predicate>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "hs"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 2: <Accept line 69, col 12 to line 70, col 109 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<[x |-> "-", ty |-> "Accept"]>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = FALSE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 3: <AuthFail line 84, col 13 to line 85, col 106 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<>>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = <<[x |-> "-", ty |-> "Accept"], [x |-> "-", ty |-> "AuthFail"]>>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = TRUE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {}
+/\ dnend = -1
+
+State 4: <Deliver line 73, col 3 to line 80, col 91 of module RPLocal>
+/\ cmp2 = FALSE
+/\ dl = <<"x1">>
+/\ dn = 0
+/\ ab2 = FALSE
+/\ ev = << [x |-> "-", ty |-> "Accept"],
+   [x |-> "-", ty |-> "AuthFail"],
+   [x |-> "x1", ty |-> "Deliver"] >>
+/\ pre = {}
+/\ cmp = FALSE
+/\ cp2 = 0
+/\ st = "acc"
+/\ committed = {}
+/\ failed = TRUE
+/\ up = "open"
+/\ dl2 = <<>>
+/\ upc = FALSE
+/\ upn = 0
+/\ refused = {"x1"}
+/\ dnend = -1
+

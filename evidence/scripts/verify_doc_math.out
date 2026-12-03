@@ -1,0 +1,24 @@
+OK  trit5 bits per byte: computed 7.9248 | doc says 7.92
+OK  trit5 storage efficiency: computed 99.0602% | doc says 99%
+OK  3^5: computed 243 | doc says 243
+OK  base 3 vs optimum: computed 99.5446% | doc says within 0.5%
+OK  base 2 vs optimum: computed 94.2085% | doc says about 94%
+OK  radix 3: 5 digits in 8 bits: computed 99.06% (fits=True) | doc says 99.06%
+OK  radix 3: 17 digits in 27 bits: computed 99.79% (fits=True) | doc says 99.79%
+    best packing <= 32 bits for radix 3: 17 digits in 27 bits, 99.79%
+OK  radix 4: 1 digits in 2 bits: computed 100.00% (fits=True) | doc says 100.0%
+    best packing <= 32 bits for radix 4: 1 digits in 2 bits, 100.00%
+OK  radix 5: 3 digits in 7 bits: computed 99.51% (fits=True) | doc says 99.51%
+    best packing <= 32 bits for radix 5: 3 digits in 7 bits, 99.51%
+OK  radix 6: 5 digits in 13 bits: computed 99.42% (fits=True) | doc says 99.42%
+    best packing <= 32 bits for radix 6: 5 digits in 13 bits, 99.42%
+OK  radix 7: 11 digits in 31 bits: computed 99.62% (fits=True) | doc says 99.62%
+    best packing <= 32 bits for radix 7: 11 digits in 31 bits, 99.62%
+OK  radix 10: 3 digits in 10 bits: computed 99.66% (fits=True) | doc says 99.66%
+    best packing <= 32 bits for radix 10: 3 digits in 10 bits, 99.66%
+OK  Landauer at 293.15 K: computed 2.81 zJ | doc says about 3 zJ
+OK  Landauer at 300.0 K: computed 2.87 zJ | doc says about 3 zJ
+OK  SNR per doubling of levels: computed 6.02 dB (= 4.00x signal power) | doc says about 6 dB
+    note: 6 dB is 4x power per extra bit, so energy per added bit grows exponentially
+OK  TQ1_0 stored bytes in 243..255: computed 13 | doc says 'values 243-255 never occur as data' (true for plain base-3 only)
+    TQ1_0 unused byte values: [1, 20, 40, 60, 79, 99, 119, 138, 158, 178, 197, 217, 237]

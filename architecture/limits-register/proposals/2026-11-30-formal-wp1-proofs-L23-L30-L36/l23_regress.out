@@ -1,0 +1,39 @@
+== Part A: Theorem 23.1, exhaustive over approval structures ==
+PASS A1 n=1: 2 structures, 1 without a frozen component, 1 of those with a single self-approving root; violations 0
+PASS A1 n=2: 16 structures, 9 without a frozen component, 5 of those with a single self-approving root; violations 0
+PASS A1 n=3: 512 structures, 343 without a frozen component, 127 of those with a single self-approving root; violations 0
+PASS A1 n=4: 65536 structures, 50625 without a frozen component, 12209 of those with a single self-approving root; violations 0
+PASS A2 n=1 (with enforcers): 4 structures; violations 0
+PASS A2 n=2 (with enforcers): 144 structures; violations 0
+PASS A2 n=3 (with enforcers): 32768 structures; violations 0
+== Part B: AF's structure (sections 3.5 and 3.6, level I3) ==
+  AF, ROM loader: roots (source SCCs) = [['owner'], ['loader']]
+    monitor  corrupted by any of [['owner'], ['loader']]
+    policy   corrupted by any of [['owner'], ['loader'], ['monitor']]
+    tier1    corrupted by any of [['owner'], ['loader'], ['monitor']]
+PASS B1 AF with ROM loader: roots are the owner and the frozen loader
+  AF, updatable loader: roots (source SCCs) = [['owner']]
+    monitor  corrupted by any of [['owner'], ['loader']]
+    policy   corrupted by any of [['owner'], ['loader'], ['monitor']]
+    tier1    corrupted by any of [['owner'], ['loader'], ['monitor']]
+PASS B2 AF with updatable loader: the owner is the only root
+PASS B3 a faulty monitor alone can replace the policy (it enforces it)
+  monitor self-authorizing: roots (source SCCs) = [['owner'], ['monitor']]
+    monitor  corrupted by any of [['monitor']]
+    policy   corrupted by any of [['monitor']]
+    tier1    corrupted by any of [['owner'], ['monitor']]
+PASS B4 self-authorizing monitor is a self-approving root of its own
+PASS B5 its own fault suffices to change it arbitrarily
+  owner-approved, monitor-installed: roots (source SCCs) = [['owner']]
+    monitor  corrupted by any of [['owner'], ['monitor']]
+    policy   corrupted by any of [['owner'], ['monitor']]
+    tier1    corrupted by any of [['owner'], ['monitor']]
+PASS B6 owner approval is bypassed when the monitor enforces its own update
+PASS B7 with the loader as enforcer (AF level I3), the monitor alone cannot change itself
+== Part C: GL on finite strict partial orders (n <= 4) ==
+PASS C1 Loeb axiom [](([]p)->p)->[]p valid on all 242 frames
+PASS C2 [](([]a)->a) & []~a -> []bot valid on all frames (self-trust plus a provably bad action proves own inconsistency)
+PASS C3 reflection []p->p refuted on a finite GL frame: countermodel frame (1, [])
+PASS C4 consistency ~[]bot refuted on a finite GL frame: countermodel frame (1, []) (by Solovay's theorem: PA does not prove Con(PA))
+PASS C5 Loeb axiom fails on every finite transitive frame with a reflexive world (163 frames, n <= 3)
+== ALL PASS ==

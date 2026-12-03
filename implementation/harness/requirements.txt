@@ -1,0 +1,7 @@
+# sq0h (exp-framework harness) pinned versions. The runner records the found
+# versions and refuses to append when they differ, unless --allow-unpinned.
+numpy==2.5.3
+scipy==1.16.3
+jsonschema==4.26.0
+mpmath==1.4.1
+pytest==9.1.1

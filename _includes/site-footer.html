@@ -1,0 +1,12 @@
+{%- comment -%}
+The page's source file on GitHub, at the commit the site was built from.
+{%- endcomment -%}
+{%- assign source_ext = page.path | split: "." | last -%}
+{%- assign revision = site.github.build_revision -%}
+      <footer class="site-footer">
+{%- if source_ext == "md" %}
+        <p>Source: <a href="{{ site.github.repository_url }}/blob/{{ revision }}/{{ page.path }}"><code>{{ page.path }}</code></a> at commit <a href="{{ site.github.repository_url }}/tree/{{ revision }}"><code>{{ revision | slice: 0, 7 }}</code></a>. <a href="{{ "/contents.html" | relative_url }}">All pages</a>.</p>
+{%- else %}
+        <p>Built from commit <a href="{{ site.github.repository_url }}/tree/{{ revision }}"><code>{{ revision | slice: 0, 7 }}</code></a> of <a href="{{ site.github.repository_url }}">{{ site.github.repository_nwo }}</a>.</p>
+{%- endif %}
+      </footer>

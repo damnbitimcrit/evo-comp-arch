@@ -1,0 +1,9 @@
+parameter space 118800 sets; random sample 2000 (seed 20261202)
+states: no faults 2590494, one failure 9027720, two failures 10732958
+runs with a violation, deadlock or cycle: 0
+
+real	11m43.110s
+user	4m6.797s
+sys	0m3.097s
+
+[exited with code 0]

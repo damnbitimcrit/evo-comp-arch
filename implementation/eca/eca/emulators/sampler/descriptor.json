@@ -1,0 +1,395 @@
+{
+ "contract": "eca.engine",
+ "version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "id": "03babd3c3f8081a7d1c4a08b7c6a3286",
+ "name": "sampler",
+ "implementation": {
+  "lineage": "sq0-ref-impl",
+  "version": "0.1.0+numpy2.5.3"
+ },
+ "substrate": "emulator:sampler",
+ "trust_domain": "local",
+ "contracts": {
+  "eca.xf": [
+   {
+    "major": 1,
+    "label": "draft.2"
+   }
+  ],
+  "eca.engine": [
+   {
+    "major": 1,
+    "label": "draft.1"
+   }
+  ]
+ },
+ "operations": [
+  {
+   "op": "x-sq0.sample.normal",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.2040000000000002e-10,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 4000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 64.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "deterministic-reexecution"
+   ]
+  },
+  {
+   "op": "x-sq0.sample.uniform",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.186e-10,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 4000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 64.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "deterministic-reexecution"
+   ]
+  },
+  {
+   "op": "x-sq0.sample.rademacher",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "i8"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 7.703e-11,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 4000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 32.0,
+       "pow": {
+        "s": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "deterministic-reexecution"
+   ]
+  },
+  {
+   "op": "x-sq0.sketch.gaussian",
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "omega",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 9.860000000000001e-11,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 4000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 64.0,
+       "pow": {
+        "k": 1,
+        "n": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "deterministic-reexecution"
+   ]
+  },
+  {
+   "op": "x-sq0.mc.mean",
+   "inputs": [
+    {
+     "name": "v",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mean",
+     "reprs": [
+      "f64"
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 50000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 200.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 500.0,
+       "pow": {
+        "k": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 2.0000000000000002e-11,
+       "pow": {}
+      },
+      {
+       "coef": 3.6000000000000004e-12,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 7.86e-11,
+       "pow": {
+        "k": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 4000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 96.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 128.0,
+       "pow": {
+        "k": 1
+       }
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "seed+version",
+   "verification_hooks": [
+    "deterministic-reexecution"
+   ]
+  }
+ ],
+ "advisory": {
+  "operations": {
+   "x-sq0.sample.normal": "params {shape: [d1..dr], mean = 0, std = 1}: i.i.d. normal samples, shape = params.shape",
+   "x-sq0.sample.uniform": "params {shape, low = 0, high = 1}: i.i.d. uniform samples on [low, high)",
+   "x-sq0.sample.rademacher": "params {shape}: i.i.d. uniform signs in {-1, +1}, as i8",
+   "x-sq0.sketch.gaussian": "params {n, k}: an n x k matrix of i.i.d. N(0, 1) entries (a Gaussian test matrix)",
+   "x-sq0.mc.mean": "input v (f64 vector, a <= v_i <= b checked), params {a, b, k, delta}: estimate of mean(v) from k indices drawn uniformly with replacement"
+  },
+  "bounds": "samples have no deterministic reference (eca.spec.uncertainty section 1, O1): bound unknown. x-sq0.mc.mean: the engine attaches at run time prob.abs, scope joint, tensor granularity, eps = (b - a) sqrt(ln(2/delta)/(2k)) (Hoeffding) + binary64 rounding of the estimate, BA64, derivation modelled (assumes ideal randomness and a seed drawn independently of the input). No draft.1 error-model family states it, so the family is unknown and Rule 5.1 caps it at claimed",
+  "seed": "every call needs the coordinator's seed (0 <= seed < 2^128); a call without one is refused. PROV.SEED records it as 16 bytes, little-endian, unsigned",
+  "replay": "seed+version: the same op, params, inputs, seed and implementation.version give byte-identical outputs. A physical true-random sampler would declare log-required",
+  "size_variables": {
+   "x-sq0.sample.normal": "s = elements drawn (product of params.shape)",
+   "x-sq0.sample.uniform": "s = elements drawn (product of params.shape)",
+   "x-sq0.sample.rademacher": "s = elements drawn (product of params.shape)",
+   "x-sq0.sketch.gaussian": "n, k = params.n, params.k",
+   "x-sq0.mc.mean": "n = length of v, k = params.k"
+  },
+  "limits": "refuses outputs above 67108864 elements, k above 67108864, rank above 32",
+  "energy": "energy PROXY (ref-impl eca/energy.py; constants [unverified])",
+  "cost_models": "time_ns and memory_bytes: generous upper bounds for the Python prototype, uncalibrated (provenance claimed); energy_j: PROXY event counts x constants"
+ }
+}

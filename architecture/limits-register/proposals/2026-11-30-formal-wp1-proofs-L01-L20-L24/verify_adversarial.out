@@ -1,0 +1,35 @@
+V1. L01: fault-event indicator (side information independent of the intended state)
+   Z constant (=0) in every correct run, so it carries no information about the intended state;
+   the corruption a -> b is valid-to-valid; the fault sets Z to 1; D* alarms on (b, 1) and on no
+   correct observation. Undetectability needs (y, z') in Obs, not 'Z uninformative about X'.
+   exhaustive (product supports, 2 states x 2 indicator values): 16 corruptions, 4 detectable,
+   each exactly when the fault moves Z outside the values it takes in correct runs
+V2. L01 Theorem 4: chi of the up-to-2-flip graph on n-bit states, by alpha and a syndrome colouring
+   n=2: alpha=1 so chi >= 4; syndrome colouring with 4 colours is proper; chi = 4
+   n=3: alpha=2 so chi >= 4; syndrome colouring with 4 colours is proper; chi = 4
+   n=4: alpha=2 so chi >= 8; syndrome colouring with 8 colours is proper; chi = 8
+   n=5: alpha=4 so chi >= 8; syndrome colouring with 8 colours is proper; chi = 8
+V3. L20: wp1's interface, k=2 words, q=3 values, traces up to length 4 (7381 traces)
+    64 event-form conventions; 255 state-form conventions (all functions of memory false at m0)
+   event form, view = (final memory, trap history), no instruction count: P* clears 0 of the
+   820 traces shorter than the bound, i.e. P* is the constant MAYBE: wp1's literal wording holds here
+   event form, same view plus an instruction count: P* clears 4 traces, all of them all-trap runs
+   state form, view = (final memory, trap history): P* clears 224 traces, exactly those ending at m0
+V4. L20 / Cor. 6.2: union of event and state classes, full view
+   P* clears 121 traces, all store-free; none of the 1444 store-carrying runs that end at m0
+V5. L24 Theorem 6, (D) only on the hazardous fiber, arbitrary non-hazardous part
+   255 relations on 2 x 2 x 2 states, 63 satisfy (D); Theorem 6's iff holds on all of them for all 16 rules;
+   on relations violating (D), 512 (relation, sound rule) pairs grant where n alone does not certify
+V6. L24 G4 by enumeration, and the stale-claim case under F
+   b = 1..6: uniform corruption of a PRESENT claim is accepted as ABSENT with probability exactly 1/(2^(1+b)-1)
+   [reasoned, see V7] a fault between the lock store and the claim update leaves hazard = 1 and a valid
+   ABSENT encoding, accepted for every b; 1/(2^(1+b)-1) covers corruption of the claim only
+V7. L24 sealed sole writer: c = h_s needs entry-point-only, atomic execution of the primitive
+   entry point only, atomic: reachable (h_s, c) = [(0, 0), (1, 1)]; claim values a sound rule may grant on: [0]
+   M-k enters past the counter update: reachable (h_s, c) = [(0, 0), (0, 1), (1, 0), (1, 1)]; claim values a sound rule may grant on: []
+   F: fault between lock and counter: reachable (h_s, c) = [(0, 0), (0, 1), (1, 0), (1, 1)]; claim values a sound rule may grant on: []
+V8. Proposed register entries against schema.json
+   L101: valid (mathematical-impossibility, proposed)
+   L120: valid (mathematical-impossibility, proposed)
+   L124: valid (mathematical-impossibility, proposed)
+ALL CHECKS PASSED

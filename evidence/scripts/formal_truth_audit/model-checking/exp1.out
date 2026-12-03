@@ -1,0 +1,7 @@
+compute tables: 256; monotone non-decreasing: 35; not: 221
+monotone tables that break an invariant: 0
+non-monotone tables that break an invariant: 221 of 221
+first invariant violated, by count of tables: {'I1': 221}
+non-monotone tables with no violation: [] 
+example: compute = {0: 2, 1: 1, 2: 1, 3: 1}, params {'B': 3, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: I1 via admit -> engine(c=1,claim=0) -> check:accept
+with keep_guard (keep only if F(cand) <= R): non-monotone tables that still break an invariant: 0

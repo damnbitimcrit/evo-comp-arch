@@ -1,0 +1,13 @@
+J with one coordinator rollback: violated in 96 of 720 parameter sets
+   e.g. {'B': 6, 'costs': (1,), 'cv': 1, 'A': 1, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,prob1) -> ROLLBACK -> engine(c=1,claim=0,prob1,FAILS) -> check:accept -> commit:met
+   committed MET, true error 99, reported bound 0, reported delta 1 (defect part 0), failed candidate at ghost position 2, coordinator S = 2, real spend T = 3, B = 6
+DL with one coordinator rollback: violated in 300 of 720 parameter sets
+   e.g. {'B': 5, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0) -> ROLLBACK -> engine(c=1,claim=0) -> fallback(seed=3)
+   committed MET, true error 0, reported bound 0, reported delta 0 (defect part 0), failed candidate at ghost position 0, coordinator S = 5, real spend T = 6, B = 5
+control, no rollback: J violated in 0 of 720 parameter sets
+J with one rollback allowed only right after check:reject: violated in 96 of 720 parameter sets
+   e.g. {'B': 6, 'costs': (1,), 'cv': 1, 'A': 1, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,prob1,corrupt) -> check:reject -> ROLLBACK -> engine(c=1,claim=0,prob1,FAILS) -> check:accept -> commit:met; committed MET, true error 99, reported delta 1, failed candidate at ghost position 2
+
+real	3m29.523s
+user	1m47.549s
+sys	0m1.168s

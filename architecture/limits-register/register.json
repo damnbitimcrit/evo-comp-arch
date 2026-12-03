@@ -1,0 +1,292 @@
+{
+ "register": "eca.limits",
+ "revision": "2026-11-30 (formal draft.1)",
+ "entries": [
+  {
+   "id": "D-1",
+   "title": "Noise and channel capacity (Shannon)",
+   "category": "physical-limit",
+   "rules_out": "Infinitely many distinguishable levels in a cell or wire",
+   "rests_on": "Thermal and shot noise",
+   "stays_open": "More levels can be bought with energy (about 6 dB per doubling), cooling, coding or averaging",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table",
+   "evidence": [
+    "Doc text transcribed verbatim. Audit B1 proposes the wording 'about 6 dB, which is 4x signal power, per extra bit' [computed: evidence/scripts/verify_doc_math.py]"
+   ]
+  },
+  {
+   "id": "D-2",
+   "title": "Holevo bound",
+   "category": "physical-limit",
+   "rules_out": "Reading more than n classical bits out of n qubits",
+   "rests_on": "Quantum measurement",
+   "stays_open": "Speedups on specific problems remain open",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-3",
+   "title": "No-cloning theorem",
+   "category": "physical-limit",
+   "rules_out": "Copying an unknown quantum state, so a quantum engine cannot be snapshotted mid-run",
+   "rests_on": "Linearity of quantum mechanics",
+   "stays_open": "Rollback re-prepares the state instead of restoring it",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-4",
+   "title": "Landauer limit",
+   "category": "physical-limit",
+   "rules_out": "Erasing a bit for less than kT ln 2 of energy, about 3 zeptojoules at room temperature",
+   "rests_on": "Thermodynamics",
+   "stays_open": "Reversible computing avoids erasure; today's chips sit many orders of magnitude above the limit",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-5",
+   "title": "Speed of light",
+   "category": "physical-limit",
+   "rules_out": "Remote memory with local latency",
+   "rests_on": "Relativity",
+   "stays_open": "Prefetching, replication and locality stay open",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-6",
+   "title": "Rice's theorem and the halting problem",
+   "category": "mathematical-impossibility",
+   "rules_out": "A checker that decides any nontrivial behavior of every possible program",
+   "rests_on": "Unrestricted, Turing-complete programs",
+   "stays_open": "Checkers for restricted languages or bounded properties escape it, like phase 04's patch checks",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-7",
+   "title": "No free lunch theorems for optimization",
+   "category": "mathematical-impossibility",
+   "rules_out": "One optimizer that beats every other on every problem",
+   "rests_on": "Averaging over all possible problems",
+   "stays_open": "Real workloads have structure, so specialized, learned policies can still win where it counts",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-8",
+   "title": "Source coding theorem (Shannon)",
+   "category": "mathematical-impossibility",
+   "rules_out": "Lossless compression below a source's entropy",
+   "rests_on": "The source's statistics",
+   "stays_open": "Lossy coding under an accuracy requirement goes further",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-9",
+   "title": "Analog-to-digital conversion cost",
+   "category": "engineering-constraint",
+   "rules_out": "Cheap hand-offs between analog and digital engines today; converters take much of an analog chip's energy and area",
+   "rests_on": "Current converter designs",
+   "stays_open": "ADC-less and hybrid designs are active research",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-10",
+   "title": "Quantum error-correction overhead",
+   "category": "engineering-constraint",
+   "rules_out": "Large, reliable quantum engines today",
+   "rests_on": "Current qubit quality and cryogenics",
+   "stays_open": "",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-11",
+   "title": "Per-operation decision overhead",
+   "category": "engineering-constraint",
+   "rules_out": "Choosing a mode for every instruction at runtime without eating the gain",
+   "rests_on": "Current controller designs",
+   "stays_open": "Compile-time choices and hardware-speed policies narrow it",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-12",
+   "title": "Efficient classical simulation of quantum computers",
+   "category": "open-question",
+   "rules_out": "Would decide whether every quantum engine can be emulated digitally",
+   "rests_on": "Widely believed impossible (BQP != BPP); unproven",
+   "stays_open": "",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-13",
+   "title": "P versus NP",
+   "category": "open-question",
+   "rules_out": "Would decide whether checking is fundamentally easier than solving, the basis of cheap verification",
+   "rests_on": "Unresolved",
+   "stays_open": "For many practical problems, checking is already far cheaper",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "D-14",
+   "title": "Analog precision at scale",
+   "category": "open-question",
+   "rules_out": "Would decide whether analog engines can pass about 8 effective bits cheaply",
+   "rests_on": "Noise, drift and calibration cost",
+   "stays_open": "",
+   "status": "in-doc",
+   "origin": "design doc export of 29 Nov 2026 (Step 0: revision 63), Limits register table"
+  },
+  {
+   "id": "L1",
+   "title": "Rollback detection coverage",
+   "category": "engineering-constraint",
+   "rules_out": "Recovering, by ROLLBACK, a fault that is never detected; and recovering one whose corruption predates the oldest retained checkpoint. The first is committed as silent data corruption. The second is restored rather than repaired, and then either masked or misattributed",
+   "rests_on": "Trap-based detection: ROLLBACK runs only when something traps. A finite checkpoint retention window",
+   "stays_open": "Detection that does not rely on traps: redundant execution, checksums on data and snapshots, invariant monitors (wp1's silent-corruption proposal). K ≥ 2 checkpoint generations sized from measured detection latency",
+   "evidence": [
+    "Audit C4 `[reasoned]`. RISC-V integer divide-by-zero gives a defined result without trapping (`M-lead-0004` `[measured]`; owner decision D14), so the same fault class traps on one ISA and not on another. Detection coverage is a measured quantity per ISA and fault class, not an assumption"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L2",
+   "title": "Output-commit latency",
+   "category": "engineering-constraint",
+   "rules_out": "Externally visible latency below the checkpoint interval plus the commit time, for outputs held until the next checkpoint so that a rollback never has to un-send them",
+   "rests_on": "The rule never to externalize unverified state, applied by buffering",
+   "stays_open": "Output classes that are idempotent or compensable (owner decision D12: investigate a universal commitment mechanism; wp1's effect-commitment proposal); adaptive checkpoint intervals (doc open decision 4); speculation with rollback of effects where the receiver cooperates",
+   "evidence": [
+    "Audit L2 `[reasoned]`. Remus's output buffering is the classic instance `[unverified; prior-art F2]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L3",
+   "title": "Attribution needs replay",
+   "category": "engineering-constraint",
+   "rules_out": "Concluding that \"the fault follows the code\" from a re-run that is not deterministic. After rollback, timer interrupts, input order and DMA timing differ, so the re-run may not reach the same code at all",
+   "rests_on": "Nondeterministic inputs to the re-execution",
+   "stays_open": "Deterministic record and replay (ReVirt-style `[unverified; F2]`); attribution reported as a probability with a stated statistical power",
+   "evidence": [
+    "Audit C5 `[reasoned]`. The `eca.engine` `replay` property (`none` < `log-required` < `seed+version` < `seed`) and the `eca.req` determinism levels make the same distinction for computation"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L4",
+   "title": "A residual certifies backward error, not accuracy",
+   "category": "mathematical-result",
+   "rules_out": "Certifying *forward* error, which is what the requirement contract calls accuracy, from a residual alone",
+   "rests_on": "Perturbation theory for linear systems. A residual `r = b − Âx̂` gives the normwise backward error exactly (Rigal–Gaches), at O(n²). The forward error satisfies `‖x̂ − x‖ ≤ ‖A⁻¹‖ ‖r‖` and, to first order, `forward ≤ 2κ(A)·backward`, so it needs `‖A⁻¹‖`",
+   "stays_open": "Stating the requirement as backward error (`eca.req` `sense: backward`); a certified upper bound on `‖A⁻¹‖` from an approximate inverse (O(n³); `eca.verifier` method `residual-approx-inverse`); a modelled bound from an O(n²) condition *estimate*. The estimate is a lower bound on the true norm and so cannot certify (method `residual-condition-estimate`)",
+   "evidence": [
+    "`architecture/spec/uncertainty.md` Theorems 6.1–6.2 `[reasoned]`, with exact-arithmetic falsification tests passing (`architecture/spec/uncertainty/test_reference.py` `[computed]`). The test `test_inverse_estimate_is_not_an_upper_bound` shows a one-probe estimate a thousand times below the true norm on a nearly singular 2×2 matrix `[computed]`. Higham, *Accuracy and Stability*, Thm 7.1 and 7.2 `[source: pending citation check]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L5",
+   "title": "Iterative refinement converges only for `κ(A)·u_f` sufficiently below 1",
+   "category": "mathematical-result",
+   "rules_out": "Classical iterative refinement from a factorization at unit roundoff `u_f` when `κ(A)·u_f ≳ 1`. For an analog engine with about 6–8 effective bits (`u_f ≈ 2⁻⁷`), that means `κ` up to roughly 100",
+   "rests_on": "The rounding-error analysis of iterative refinement",
+   "stays_open": "GMRES-based refinement, which uses the low-precision factors as a preconditioner and extends the range `[source: pending citation check, Carson & Higham 2017, 2018]`; using the analog result as a seed or preconditioner rather than as a factorization; the no-seed baseline, which measures whether a seed helps at all",
+   "evidence": [
+    "Audit B4 `[reasoned]`. It bounds which seeds are useful in the first hybrid. It is not a composition rule: uncertainty Theorem 6.1 bounds the final iterate a posteriori whatever path produced it"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L6",
+   "title": "A system cannot certify its own soundness",
+   "category": "mathematical-impossibility",
+   "rules_out": "A consistent, recursively axiomatized system strong enough for arithmetic proving its own consistency (Gödel II), or trusting its own successor's soundness by its own proof (Löb's theorem; the \"Löbian obstacle\")",
+   "rests_on": "Consistency and sufficient strength of the system. The results do not rule out an external or strictly smaller trusted base checking a larger system",
+   "stays_open": "An external or strictly smaller trust base; bounded properties checked by decision procedures; staged, reversible adoption that limits the damage when a verifier is wrong (doc: \"Verification is evidence, not proof\")",
+   "evidence": [
+    "Audit B10 `[reasoned; precise sources unverified, prior-art F14]`. The coordinator model's `unsound-verifier` mutant shows concretely that every protocol guarantee is conditional on the verifier being sound (`M-formal-0042` `[computed]`). The meta-architecture's verify-pass gate requires a different lineage, which is a necessary condition for independence, not a sufficient one"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L7",
+   "title": "Certified forward error for a linear solve costs a cubic-time step today",
+   "category": "open-question",
+   "rules_out": "(as far as known) A *certified* forward-error bound for a general dense `n × n` linear solve at O(n²) cost, which is the cost of the residual. Every certified route in this workstream's registry needs an O(n³) step (an approximate inverse and `‖I − RA‖`). The O(n²) routes are modelled, not certified",
+   "rests_on": "The need for a guaranteed **upper** bound on `‖A⁻¹‖` (L4). Known cheap estimators give lower bounds",
+   "stays_open": "Whether a matching lower bound on the cost exists. A published complexity result on computing error bounds (Demmel, Diament, Malajovich, *Found. Comput. Math.* 2001) is relevant; until it is read, this stays an open question, not a result. Structured matrices (triangular, diagonally dominant, SPD with a certified Cholesky) can have cheaper certified bounds",
+   "evidence": [
+    "`eca.verifier` §4 method costs `[reasoned]`; uncertainty §6.3 `[reasoned]`; the citation `[source: pending citation check]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L8",
+   "title": "The waist has a per-value floor that dominates scalars",
+   "category": "engineering-constraint",
+   "rules_out": "Moving individual scalars across the self-describing waist at fast-path rates without the metadata costing several times the payload. Measured for `eca.xf` 1.0.0-draft.1: a binary64 scalar costs 67 bytes with inline metadata, 33 with stream references and a 1-byte bound, and 28 with references and an `exact` bound. The payload is 8 bytes",
+   "rests_on": "Three choices: every message self-describes (type, version, length); every value carries a representation tag, a bound and provenance (doc: Uncertainty everywhere); and canonical, unambiguous framing",
+   "stays_open": "Values crossing as tensors: with a tensor-level bound the overhead is 0.79% for 1,000 elements and 0.0009% for 10⁶. Batching scalars into vectors. Stream-scoped defaults (a default bound and provenance per stream), a candidate for draft.2. Per-element bounds in the 1-byte `e8` form (12.5% for binary64 data) rather than binary64 (100%)",
+   "evidence": [
+    "`M-formal-0001` to `M-formal-0013` `[measured]`; command `python3 evidence/scripts/formal_xf_overhead.py`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L9",
+   "title": "Negotiation cannot detect a peer that lies about its own capabilities",
+   "category": "mathematical-impossibility",
+   "rules_out": "Any version-negotiation protocol without external attestation forcing a peer to use the highest version it really supports. A peer's offer is its own claim, and \"does not support v2\" and \"claims not to support v2\" produce identical transcripts",
+   "rests_on": "Offers being self-reports; no external evidence about the peer's implementation",
+   "stays_open": "Floors: a requirement sets a minimum version, and negotiation fails rather than degrades (`eca.req` `min_versions`, `eca.xf` §8, vector N04). Attestation of the peer's implementation. Measurement of peers over time",
+   "evidence": [
+    "`eca.xf` §8.4 `[reasoned]`. A transcript MAC (TLS 1.3's pattern) defeats third parties who strip versions, not the peer itself `[source: pending citation check, RFC 8446]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L10",
+   "title": "Run-to-run determinism excludes adaptation driven by timing",
+   "category": "mathematical-impossibility",
+   "rules_out": "Bitwise run-to-run reproducibility of a result when the coordinator's choices depend on elapsed time, load or any other quantity that varies between runs. Examples: re-planning on a stall, switching engines when a deadline nears",
+   "rests_on": "Nondeterministic timing as an input to the plan",
+   "stays_open": "Adaptation driven only by values (convergence tests on the iterates); recording the coordinator's decisions so that the run is *replayable* rather than run-to-run reproducible (`eca.req` `determinism: replayable`)",
+   "evidence": [
+    "`eca.req` §2.6 `[reasoned]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  },
+  {
+   "id": "L11",
+   "title": "Implementations agree on verdicts only if bound arithmetic is fixed, at a small cost in tightness",
+   "category": "engineering-constraint",
+   "rules_out": "Bitwise agreement between independent implementations of a satisfaction predicate together with the tightest possible directed rounding. The fixed rule `nextUp(RN(·))` is sometimes one ULP looser per operation than `RU(·)`",
+   "rests_on": "IEEE 754 correctly rounded `RN`; the decision that a predicate must give one verdict everywhere",
+   "stays_open": "Exact rational arithmetic where cost allows. Avoiding arithmetic when the bound is already in the requirement's form (SAT-ACC step 5a does this, so equality cases compare exactly)",
+   "evidence": [
+    "`architecture/spec/uncertainty.md` §7 `[reasoned]`. The requirement vectors S02, S06 and S07 show the boundary behaviour `[computed]`"
+   ],
+   "status": "proposed",
+   "origin": "architecture/limits-register/proposals/2026-11-30-formal-entries.md"
+  }
+ ]
+}

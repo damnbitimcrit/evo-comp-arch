@@ -1,0 +1,78 @@
+{%- comment -%}
+Writes the page content with every link to a repository file the site does not publish
+(source code, data, logs, licence texts, folders without a README) pointing at that file
+on GitHub, at the commit the site was built from. The documents link such files with
+relative paths, which work on GitHub but not on this site (_config.yml publishes the
+Markdown pages only). Links to pages, to published folders, to anchors and to other sites
+are left as they are. Rewriting here, when the site is built, gives readers and crawlers
+working links without JavaScript.
+
+A link is resolved against the page's folder, as a browser would; a path starting with
+the site's base (baseurl in _config.yml, "/evo-comp-arch/") from the site root; and any other path starting with "/" from
+the repository root, as GitHub resolves it. "." and ".." are applied. A path of the last
+kind that leads to a published page or folder gets the site's base, so that it stays on
+the site.
+A link ending in "/" (or "." or "..") is a folder (GitHub "tree"), anything else a file
+(GitHub "blob"; GitHub redirects a blob link to a folder to its tree).
+Uses folders from _layouts/default.html.
+{%- endcomment -%}
+{%- assign repo = site.github.repository_url | append: "/" -%}
+{%- assign root = site.baseurl | append: "/" -%}
+{%- assign base = page.url | split: "/" -%}
+{%- assign url_end = page.url | slice: -1 -%}
+{%- if url_end != "/" -%}{%- assign base = base | pop -%}{%- endif -%}
+{%- assign base = base | shift -%}
+{%- assign parts = content | split: 'href="' -%}
+{%- for part in parts -%}
+  {%- if forloop.first -%}{{ part }}{%- continue -%}{%- endif -%}
+  {%- assign href = part | split: '"' | first -%}
+  {%- assign rest = part | slice: href.size, part.size -%}
+  {%- assign new_href = nil -%}
+  {%- assign scheme = href | split: "/" | first -%}
+  {%- assign first_char = href | slice: 0 -%}
+  {%- if href != "" and first_char != "#" and first_char != "?" -%}{%- unless scheme contains ":" -%}
+    {%- assign path = href | split: "#" | first | split: "?" | first -%}
+    {%- assign suffix = href | slice: path.size, href.size -%}
+    {%- assign segs = base -%}
+    {%- assign from_repo_root = false -%}
+    {%- if first_char == "/" -%}
+      {%- assign segs = "" | split: "/" -%}
+      {%- assign head = path | slice: 0, root.size -%}
+      {%- if head == root or path == site.baseurl -%}
+        {%- assign path = path | slice: root.size, path.size -%}
+      {%- else -%}
+        {%- assign path = path | slice: 1, path.size -%}
+        {%- assign from_repo_root = true -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if path -%}
+      {%- assign pieces = path | split: "/" -%}
+      {%- for piece in pieces -%}
+        {%- if piece == ".." -%}{%- assign segs = segs | pop -%}
+        {%- elsif piece != "." and piece != "" -%}{%- assign segs = segs | push: piece -%}{%- endif -%}
+      {%- endfor -%}
+      {%- assign target = segs | join: "/" -%}
+      {%- assign path_end = path | slice: -1 -%}
+      {%- assign last_piece = pieces | last -%}
+      {%- if target == "" or path == "" or path_end == "/" or last_piece == "." or last_piece == ".." -%}
+        {%- assign view = "tree/" -%}
+      {%- else -%}
+        {%- assign view = "blob/" -%}
+      {%- endif -%}
+      {%- capture folder_key -%}|/{{ target }}{% if target != "" %}/{% endif %}|{%- endcapture -%}
+      {%- assign target_end = target | slice: -5, 5 -%}
+      {%- if folders contains folder_key -%}
+        {%- if from_repo_root -%}
+          {%- assign new_href = root | append: target -%}
+          {%- if target != "" -%}{%- assign new_href = new_href | append: "/" -%}{%- endif -%}
+          {%- assign new_href = new_href | append: suffix -%}
+        {%- endif -%}
+      {%- elsif target_end == ".html" -%}
+        {%- if from_repo_root -%}{%- assign new_href = root | append: target | append: suffix -%}{%- endif -%}
+      {%- else -%}
+        {%- assign new_href = repo | append: view | append: site.github.build_revision | append: "/" | append: target | append: suffix -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}{%- endif -%}
+  href="{{ new_href | default: href }}{{ rest }}
+{%- endfor -%}

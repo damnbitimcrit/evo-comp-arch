@@ -1,0 +1,54 @@
+{
+ "schema": "f1-run2-spec/0",
+ "frozen": "2026-12-02, committed before any run-2 retrieval; deviations go in f1-run2-protocol.md section 9",
+ "blocks": {
+  "A": {"name": "below-OS supervision", "terms": ["hypervisor", "virtual machine monitor", "VMM", "firmware", "BMC", "baseboard management", "management controller", "service processor", "system management mode", "SMM", "machine mode", "secure monitor", "trusted firmware", "hardware supervisor", "supervisory layer", "supervisor layer", "below the operating system", "beneath the operating system", "platform firmware"]},
+  "B": {"name": "rollback, repair or recovery", "terms": ["rollback", "roll back", "roll-back", "checkpoint", "checkpointing", "micro-reboot", "microreboot", "self-healing", "self-repair", "fault tolerance", "fault-tolerant", "error recovery", "failure recovery", "crash recovery", "recovery", "replay", "re-execution"]},
+  "C": {"name": "learned policy", "terms": ["machine learning", "reinforcement learning", "neural network", "deep learning", "Q-learning", "learning classifier", "learned", "predictive model", "language model", "LLM"]},
+  "D": {"name": "heterogeneous engines under stated requirements", "terms": ["heterogeneous", "accelerator", "GPU", "NPU", "FPGA", "analog", "approximate computing", "quality of service", "QoS", "accuracy requirement", "service level", "contract", "precision requirement"]},
+  "E": {"name": "open hardware", "terms": ["RISC-V", "open-source hardware", "open source hardware", "open hardware", "FPGA prototype"]},
+  "F": {"name": "output commit", "terms": ["output commit", "output buffering", "input commit", "buffered output", "external output", "hold I/O", "I/O buffering"]},
+  "G": {"name": "hardware fault", "terms": ["machine check", "memory error", "ECC", "soft error", "hard error", "permanent fault", "silent data corruption", "bit flip", "hardware fault", "hardware error", "transient fault", "hard fault"]},
+  "H": {"name": "autonomic and FDIR synonyms (critic fix 1)", "terms": ["autonomic", "organic computing", "self-aware", "self-adaptive", "FDIR", "fault detection, isolation and recovery", "health monitoring", "dependability", "resilience", "resilient", "reliability"]}
+ },
+ "screen_regex_extra": {"B": ["dependab", "resilien", "reliab"], "H": ["self-aware", "organic", "autonomic", "fdir"]},
+ "families": {
+  "F-1": {"what": "core joint: A and B and C and D", "all_of": ["A", "B", "C", "D"]},
+  "F-2": {"what": "open hardware variant: A and B and C and E", "all_of": ["A", "B", "C", "E"]},
+  "F-3": {"what": "hardware-fault half (critic fix 3): A and G and B and C", "all_of": ["A", "G", "B", "C"]},
+  "F-4": {"what": "output commit (critic fix 4): (A or G) and B and F", "all_of": ["AG", "B", "F"]},
+  "F-5": {"what": "synonym families (critic fix 1): H and C and (B or G)", "all_of": ["H", "C", "BG"]},
+  "F-6": {"what": "autonomic SoC: H and (D or E) and B", "all_of": ["H", "DE", "B"]},
+  "F-7": {"what": "learned dispatch under requirements: A and C and D-requirements", "all_of": ["A", "C", "Dreq"]},
+  "F-8": {"what": "language-model supervisor below or in the kernel", "all_of": ["LM", "KERN", "BGP"]}
+ },
+ "composite_groups": {
+  "AG": ["A", "G"], "BG": ["B", "G"], "DE": ["D", "E"],
+  "Dreq": {"terms": ["quality of service", "QoS", "accuracy requirement", "service level", "contract", "precision requirement", "deadline"]},
+  "LM": {"terms": ["language model", "LLM", "transformer"]},
+  "KERN": {"terms": ["kernel", "hypervisor", "firmware", "operating system"]},
+  "BGP": {"terms": ["recovery", "self-healing", "patch", "rollback", "fault", "crash"]}
+ },
+ "databases": {
+  "openalex": {"how": "GET /works filter=title_and_abstract.search:<boolean>, sort relevance, per_page 50, pages 1-2", "role": "primary scholarly"},
+  "arxiv": {"how": "export.arxiv.org/api/query search_query over ti/abs with boolean, max_results 50", "role": "preprints"},
+  "crossref": {"how": "query.bibliographic free text (one short phrase per family), rows 50", "role": "weak; metadata coverage"},
+  "semanticscholar": {"how": "/graph/v1/paper/search/bulk boolean query, best effort (429s logged)", "role": "secondary scholarly"},
+  "lens_patent": {"how": "POST /patent/search query_string over title, abstract, claims; size 50", "role": "patents", "request_cap": 60},
+  "lens_scholarly": {"how": "not available: 401 'Unable to authorize user to this resource' on 2026-12-02", "role": "none"},
+  "dblp": {"how": "returns 202 bot challenge; not defeated; logged only", "role": "none"}
+ },
+ "split_rule": "Each block's terms are OR-ed. If an expression exceeds the database's practical length, block A and block B are split into halves and every half-combination is run; all splits are logged.",
+ "selection_rule": "A retrieved item goes to agent screening if the deterministic tagger finds at least 3 distinct blocks in title+abstract AND (A or H is among them, OR G, B and C are all among them). Items without an abstract are tagged on title only and kept if they match the family that retrieved them in at least 2 blocks.",
+ "closeness_scale": {
+  "per_block": "0 absent, 1 partial (weaker form; reason required), 2 present (quote required)",
+  "close_hit": "A>=1 and A+B+C+D >= 5; or the hardware-fault half: A>=1, G=2, B=2, C>=1",
+  "refutes_nobody_builds_whole": "A=2, B=2, C=2, D=2 in one described system (not a survey listing them), from an opened primary source",
+  "abstract_only": "ratings from abstracts are leads; only ratings from an opened full text or patent claims count toward a verdict"
+ },
+ "second_modality": "Citation snowballing via OpenAlex referenced_works (backward) and cites: filter (forward) from seeds = run-1 and critic close hits plus run-2 close hits; prefiltered by the same tagger; one round, a second round only from new close hits; stop when a round adds no item rated >=3 on the closeness sum.",
+ "recall_estimates": {
+  "known_item": "fraction of the 13 critic hits and run-1 close hits re-retrieved by run-2 keyword retrieval. Leaky: the run-2 vocabulary was written after seeing them, so this is an optimistic bound, reported as such.",
+  "capture_recapture": "Chapman estimator N = (n1+1)(n2+1)/(m+1) - 1 over close hits found by keyword retrieval (n1) and by snowballing (n2), m found by both, with a 95% interval. Assumes independent capture; the two modalities are positively correlated (both favour well-cited English CS papers), so N is likely an underestimate. Reported with that caveat, never as a recall guarantee."
+ }
+}

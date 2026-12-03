@@ -1,0 +1,14 @@
+{
+ "manifest": "eca.plugin",
+ "version": "v0-prototype",
+ "kind": "engine",
+ "descriptor": "fp8-e5m2.descriptor.json",
+ "binding": {
+  "kind": "python",
+  "file": "engine.py",
+  "class": "LowFloatEngine"
+ },
+ "config": {
+  "instance": "fp8-e5m2"
+ }
+}

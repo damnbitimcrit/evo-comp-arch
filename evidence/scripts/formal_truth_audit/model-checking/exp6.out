@@ -1,0 +1,13 @@
+A. engine step overrun by 1: some invariant violated in 300 of 720 parameter sets; invariants hit: ['I1b', 'I2', 'I8']
+    I1b: {'B': 5, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,overrun1)
+    I2: {'B': 5, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,overrun1) -> fallback(seed=3)
+    I8: {'B': 5, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> engine(c=1,claim=0,overrun1) -> fallback(seed=3)
+B. fallback overrun of its upper model by 1: some invariant violated in 372 of 720 parameter sets; invariants hit: ['I2', 'I8']
+    I2: {'B': 4, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> fallback(seed=3,overrun1)
+    I8: {'B': 4, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: admit -> fallback(seed=3,overrun1)
+C. engine steps of cost 0 allowed: a cycle (non-termination) in 396 of 720 parameter sets; invariants I1-I8 still hold in all
+    e.g. {'B': 4, 'costs': (1,), 'cv': 1, 'A': 0, 'CERT': 0, 'DDEF': 0}: state on a cycle (1, 4, 0, None, (3, 3, 0, False, 0, False, False), 0, 0) (engine(c=0) -> discard -> engine(c=0) ...)
+
+real	0m5.696s
+user	0m3.144s
+sys	0m0.008s

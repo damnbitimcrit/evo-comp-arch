@@ -1,0 +1,61 @@
+# GitHub Pages site (classic branch build: the github-pages gem, Jekyll 3.10).
+#
+# What is published: the Markdown documentation, rendered as HTML. Jekyll matches
+# these patterns against the whole path, so "*.*" covers every file with an
+# extension at any depth and "include" brings back Markdown and HTML (HTML is
+# needed for the layouts, which Jekyll filters the same way, and for the Google
+# site-verification file, published as is) and _pages, the site's own pages (the
+# list of all pages, the 404 page). Source code, data, logs, traces, models and
+# licence texts stay in the repository; links to them point at GitHub
+# (_includes/source-links.html). The pages check (.github/workflows/pages-check.yml)
+# fails if a Markdown file does not come out as a page.
+#
+# Titles and descriptions for search results: _data/seo.yml (see _includes/seo.html).
+# Maintenance notes, decisions (no sitemap lastmod, root robots.txt) and open items:
+# .github/PAGES.md.
+#
+# Liquid: Jekyll runs every Markdown page that contains "{{" or "{%" through
+# Liquid before Markdown, and Jekyll 3.10 cannot switch that off. Set notation
+# such as {{i} : i ∈ I} then fails the build, and a well-formed {{x}} or {% x %}
+# would vanish from the page without an error. Wrap the body of such a page in
+#   <!-- {% raw %} -->  ...  <!-- {% endraw %} -->
+# (after its first heading; the HTML comments hide the tags on GitHub). The pages
+# check enforces this on every push and pull request.
+exclude:
+  - "*.*"
+  - "*Makefile"
+  - "*SHA256SUMS"
+  - "*COPYING"
+include:
+  - "*.md"
+  - "*.html"
+  - "_pages"
+# Publish each Markdown file once, as HTML, with each README as its folder's index.
+optional_front_matter:
+  remove_originals: true
+readme_index:
+  with_frontmatter: true
+# Render Markdown with GitHub's engine (cmark-gfm) and its GFM extensions. The
+# default, kramdown, reads any line with a "|" as a table row and drops list start
+# numbers, so notation such as |x|, P(A | B) or a list starting at 6 would change.
+# This converter's heading ids drop leading section numbers, so
+# _includes/head-custom.html gives headings GitHub's ids for links written for GitHub.
+markdown: CommonMarkGhPages
+commonmark:
+  options: ["UNSAFE", "FOOTNOTES"]
+  extensions: ["table", "strikethrough", "autolink", "tagfilter", "tasklist"]
+# Canonical address of the site, used in sitemap.xml and in each page's canonical
+# link. Set here so it does not depend on the Pages API at build time; change it if
+# the site moves to a custom domain.
+url: "https://damnbitimcrit.github.io"
+baseurl: "/evo-comp-arch"
+# sitemap.xml lists every published page. The pages check verifies it against the
+# Markdown files; the Google site-verification file is published but not listed.
+plugins:
+  - jekyll-sitemap
+  - jekyll-include-cache
+defaults:
+  - scope:
+      path: "google*.html"
+    values:
+      sitemap: false

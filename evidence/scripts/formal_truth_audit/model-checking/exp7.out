@@ -1,0 +1,11 @@
+reject-always    : explore.py checks fail in 0 of 1440 runs (3600 states); pytest functions failing: 13 of 14 ['test_allowance_is_spent_like_budget', 'test_defect_allowance_above_A_rules_out_a_verified_MET', 'test_draft4_is_a_conservative_extension_of_draft3', 'test_fallback_commit_is_always_certified_within_budget', 'test_fault_injection_every_wrong_commit_is_paid_for', 'test_fault_injection_mutants_break_J_alone', 'test_launder_on_check_is_caught_by_the_ghost_kind', 'test_no_defect_allowance_breaks_I7', 'test_protocol_holds_and_every_mutant_is_caught', 'test_python_state_counts_equal_tlc', 'test_reserve_without_certification_breaks_I1_and_I8', 'test_selection_mutants_break_I7_with_short_traces', 'test_uncertified_fallback_is_charged_for_its_seed']
+never-commit-met : explore.py checks fail in 0 of 1440 runs (253728 states); pytest functions failing: 5 of 14 ['test_draft4_is_a_conservative_extension_of_draft3', 'test_launder_on_check_is_caught_by_the_ghost_kind', 'test_protocol_holds_and_every_mutant_is_caught', 'test_python_state_counts_equal_tlc', 'test_selection_mutants_break_I7_with_short_traces']
+never-engine     : explore.py checks fail in 0 of 1440 runs (4590 states); pytest functions failing: 9 of 14 ['test_allowance_is_spent_like_budget', 'test_draft4_is_a_conservative_extension_of_draft3', 'test_fault_injection_every_wrong_commit_is_paid_for', 'test_fault_injection_mutants_break_J_alone', 'test_launder_on_check_is_caught_by_the_ghost_kind', 'test_protocol_holds_and_every_mutant_is_caught', 'test_python_state_counts_equal_tlc', 'test_selection_mutants_break_I7_with_short_traces', 'test_uncertified_fallback_is_charged_for_its_seed']
+false-unmet      : explore.py checks fail in 0 of 1440 runs (264586 states); pytest functions failing: 3 of 14 ['test_draft4_is_a_conservative_extension_of_draft3', 'test_python_state_counts_equal_tlc', 'test_uncertified_fallback_is_charged_for_its_seed']
+never-release    : explore.py checks fail in 0 of 1440 runs (95380 states); pytest functions failing: 3 of 14 ['test_draft4_is_a_conservative_extension_of_draft3', 'test_protocol_holds_and_every_mutant_is_caught', 'test_python_state_counts_equal_tlc']
+
+real	3m30.132s
+user	1m54.207s
+sys	0m1.312s
+
+[exited with code 0]

@@ -1,0 +1,1250 @@
+[
+ {
+  "subset": "-",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "R",
+  "python": {
+   "states": 151,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 505,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "U",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "D",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "S",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "F",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "V",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RU",
+  "python": {
+   "states": 127,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 457,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RD",
+  "python": {
+   "states": 151,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 505,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RS",
+  "python": {
+   "states": 145,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 493,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RF",
+  "python": {
+   "states": 172,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 544,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RV",
+  "python": {
+   "states": 565,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1537,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "UD",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "US",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DS",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "SF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "SV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "FV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUD",
+  "python": {
+   "states": 127,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 457,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUS",
+  "python": {
+   "states": 127,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 457,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUF",
+  "python": {
+   "states": 148,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 496,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUV",
+  "python": {
+   "states": 469,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1345,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDS",
+  "python": {
+   "states": 145,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 493,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDF",
+  "python": {
+   "states": 172,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 544,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDV",
+  "python": {
+   "states": 565,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1537,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RSF",
+  "python": {
+   "states": 166,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 532,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RSV",
+  "python": {
+   "states": 541,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1489,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RFV",
+  "python": {
+   "states": 604,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1600,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDS",
+  "python": {
+   "states": 121,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 121,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "USF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "USV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DSF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DSV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "SFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDS",
+  "python": {
+   "states": 127,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 457,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDF",
+  "python": {
+   "states": 148,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 496,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDV",
+  "python": {
+   "states": 469,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1345,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUSF",
+  "python": {
+   "states": 148,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 496,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUSV",
+  "python": {
+   "states": 469,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1345,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUFV",
+  "python": {
+   "states": 508,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1408,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDSF",
+  "python": {
+   "states": 166,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 532,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDSV",
+  "python": {
+   "states": 541,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1489,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDFV",
+  "python": {
+   "states": 604,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1600,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "RSFV",
+  "python": {
+   "states": 580,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1552,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDSF",
+  "python": {
+   "states": 142,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 142,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDSV",
+  "python": {
+   "states": 253,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 253,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "USFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "DSFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDSF",
+  "python": {
+   "states": 148,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": false,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 496,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDSV",
+  "python": {
+   "states": 469,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": false,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1345,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDFV",
+  "python": {
+   "states": 508,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1408,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUSFV",
+  "python": {
+   "states": 508,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1408,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RDSFV",
+  "python": {
+   "states": 580,
+   "failed": {
+    "M5a": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)",
+    "M6": "verify-pass(v1) -> adopt(v1) -> verify-pass(v2) -> adopt(v2) -> deprecate(v1) -> rollback(v2)"
+   },
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1552,
+   "failed": {
+    "M5": true,
+    "M6": true
+   }
+  },
+  "agree": true
+ },
+ {
+  "subset": "UDSFV",
+  "python": {
+   "states": 280,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": false,
+    "v1-default-after-v2-rollback": false
+   }
+  },
+  "tlc": {
+   "states": 280,
+   "failed": {}
+  },
+  "agree": true
+ },
+ {
+  "subset": "RUDSFV",
+  "python": {
+   "states": 508,
+   "failed": {},
+   "expressible": {
+    "revoke-without-successor": true,
+    "proposal-rejected": true,
+    "adoption-reversed": true,
+    "v1-default-after-v2-rollback": true
+   }
+  },
+  "tlc": {
+   "states": 1408,
+   "failed": {}
+  },
+  "agree": true
+ }
+]

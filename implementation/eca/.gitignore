@@ -1,0 +1,2 @@
+# run logs (progress lines only; each results JSON records its own meta)
+experiments/results/*.log

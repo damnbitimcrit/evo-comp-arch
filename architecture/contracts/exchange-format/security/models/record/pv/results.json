@@ -1,0 +1,286 @@
+{
+ "tool": "ProVerif 2.05 (unbounded sessions)",
+ "models": [
+  {
+   "model": "hsI_base",
+   "flags": [],
+   "mode": "auth",
+   "part": "hs",
+   "seconds": 197.5,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsI_base.pv",
+   "queries": {
+    "SG1-I": "true",
+    "SG2a-I": "true",
+    "SG2a-I-F": "true",
+    "SG2a-I-S2": "true",
+    "SG6a-II": "true",
+    "W-AccI": "false",
+    "W-AccE": "false",
+    "W-Retry": "false"
+   },
+   "expect": {
+    "SG1-I": "true",
+    "SG2a-I": "true",
+    "SG2a-I-F": "true",
+    "SG2a-I-S2": "true",
+    "SG6a-II": "true",
+    "W-AccI": "false",
+    "W-AccE": "false",
+    "W-Retry": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsI_M1a",
+   "flags": [
+    "M1a"
+   ],
+   "mode": "auth",
+   "part": "hs",
+   "seconds": 110.2,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsI_M1a.pv",
+   "queries": {
+    "SG1-I": "false",
+    "SG2a-I": "true",
+    "SG2a-I-F": "true",
+    "SG2a-I-S2": "true",
+    "SG6a-II": "true"
+   },
+   "what": "an ignorable record in message 2 outside h: the initiator's view of the negotiation differs",
+   "expect": {
+    "SG1-I": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsI_M2a",
+   "flags": [
+    "M2a"
+   ],
+   "mode": "auth",
+   "part": "hs",
+   "seconds": 93.6,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsI_M2a.pv",
+   "queries": {
+    "SG1-I": "false",
+    "SG2a-I": "true",
+    "SG2a-I-F": "false",
+    "SG2a-I-S2": "false",
+    "SG6a-II": "true"
+   },
+   "what": "version lists outside h: a version is stripped and both accept the lower one",
+   "expect": {
+    "SG2a-I-F": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsI_M8a",
+   "flags": [
+    "M8a"
+   ],
+   "mode": "auth",
+   "part": "hs",
+   "seconds": 95.7,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsI_M8a.pv",
+   "queries": {
+    "SG1-I": "false",
+    "SG2a-I": "true",
+    "SG2a-I-F": "false",
+    "SG2a-I-S2": "true",
+    "SG6a-II": "true"
+   },
+   "what": "suite lists outside h: suites stripped, RP_RETRY forged, both accept S2",
+   "expect": {
+    "SG2a-I-F": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsI_M9",
+   "flags": [
+    "M9"
+   ],
+   "mode": "auth",
+   "part": "hs",
+   "seconds": 150.0,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsI_M9.pv",
+   "queries": {
+    "SG1-I": "true",
+    "SG2a-I": "true",
+    "SG2a-I-F": "false",
+    "SG2a-I-S2": "true",
+    "SG6a-II": "true"
+   },
+   "what": "the retried offer is reduced to the suite an unauthenticated RP_RETRY names",
+   "expect": {
+    "SG2a-I-F": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsR_base",
+   "flags": [],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 283.5,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsR_base.pv",
+   "queries": {
+    "SG1-R": "true",
+    "SG2a-R": "true",
+    "SG2a-R-F": "true",
+    "SG6a-RR": "true",
+    "SG6a-IR": "true",
+    "W-AccR": "false",
+    "W-AccR-self": "false"
+   },
+   "expect": {
+    "SG1-R": "true",
+    "SG2a-R": "true",
+    "SG2a-R-F": "true",
+    "SG6a-RR": "true",
+    "SG6a-IR": "true",
+    "W-AccR": "false",
+    "W-AccR-self": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsR_M1b",
+   "flags": [
+    "M1b"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 651.1,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsR_M1b.pv",
+   "queries": {
+    "SG1-R": "false",
+    "SG2a-R": "false",
+    "SG2a-R-F": "false",
+    "SG6a-RR": "true",
+    "SG6a-IR": "true"
+   },
+   "what": "the responder does not check the initiator's static key against its claimed id",
+   "expect": {
+    "SG1-R": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsR_M6a",
+   "flags": [
+    "M6a"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 84.9,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsR_M6a.pv",
+   "queries": {
+    "SG1-R": "false",
+    "SG2a-R": "true",
+    "SG2a-R-F": "true",
+    "SG6a-RR": "false",
+    "SG6a-IR": "true"
+   },
+   "what": "nothing depends on the responder's ephemeral: messages 1 and 3 replayed to a new run",
+   "expect": {
+    "SG1-R": "false",
+    "SG6a-RR": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "hsR_M7c",
+   "flags": [
+    "M7c"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 20.9,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/hsR_M7c.pv",
+   "queries": {
+    "SG1-R": "false",
+    "SG2a-R": "false",
+    "SG2a-R-F": "false",
+    "SG6a-RR": "true",
+    "SG6a-IR": "true"
+   },
+   "what": "the initiator's message 3 is the responder's message 2 echoed (reflection)",
+   "expect": {
+    "SG1-R": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "kci_base",
+   "flags": [
+    "kci"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 20.7,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/kci_base.pv",
+   "queries": {
+    "SG1kci-I": "true",
+    "W-kci-AccI": "false"
+   },
+   "expect": {
+    "SG1kci-I": "true",
+    "W-kci-AccI": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "kci_MKCI",
+   "flags": [
+    "MKCI",
+    "kci"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 37.8,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/kci_MKCI.pv",
+   "queries": {
+    "SG1kci-I": "false",
+    "W-kci-AccI": "false"
+   },
+   "what": "message 2 authenticated by static-static DH instead of es",
+   "expect": {
+    "SG1kci-I": "false"
+   },
+   "ok": true
+  },
+  {
+   "model": "kciR_base",
+   "flags": [
+    "kci"
+   ],
+   "mode": "auth",
+   "part": "hs1",
+   "seconds": 124.7,
+   "returncode": 0,
+   "command": "proverif models/record/pv/generated/kciR_base.pv",
+   "queries": {
+    "SG1kci-R": "true",
+    "W-kciR-AccR": "false"
+   },
+   "expect": {
+    "SG1kci-R": "true",
+    "W-kciR-AccR": "false"
+   },
+   "ok": true
+  }
+ ]
+}

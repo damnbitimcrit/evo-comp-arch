@@ -1,0 +1,6403 @@
+{
+ "adapters": {
+  "synthesis": {
+   "description": "economy synthesis candidate, codec as built (DESIGN.md sec 4.4 GROUP versions); later generations simulated by DESIGN.md's own rules",
+   "notes": {
+    "G3": "SEEDS form 3 is simulated as GROUP v2 (v1 + form 3), per sec 4.4",
+    "G4": "the per-member column is simulated per sec 9 (safe-to-ignore GROUP child with a root binding)",
+    "G6": "the G6 reader is the codec with the new type made retainable; the adapter maps it to x_crit",
+    "P7": "the HELLO carries eca.xf version labels only: no GROUP version or mode list exists to advertise",
+    "P9": "no descriptor interpreter: a future representation is a new GROUP version (sec 4.4), simulated as 900+k",
+    "iso": "writer policy using the freedoms DESIGN.md allows (F1 isolation SHOULD, F3 oldest version, VEXT)"
+   },
+   "results": [
+    {
+     "id": "P1",
+     "title": "never misread",
+     "status": "PASS",
+     "summary": "0 misread of 1463 delivered values (2037 refused, 0 unattributed) over 70 (stream, older reader) cases; crashes 0",
+     "metrics": {
+      "streams": 70,
+      "values": 3500,
+      "delivered": 1463,
+      "refused": 2037,
+      "misread": 0,
+      "unattributed": 0,
+      "crashes": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P2",
+     "title": "refusal scope",
+     "status": "FAIL",
+     "summary": "default: 1180 of 1818 must-deliver values refused, 0 unattributable cases (per feature, consecutive generations: MODE 20 of 20, SEEDS 20 of 20, COLUMN 0 of 40, IGN 0 of 40, CRIT 20 of 20, ETYPE 20 of 20, KIND 20 of 20); iso: 0 of 1818 must-deliver values refused, 0 unattributable cases (per feature, consecutive generations: MODE 0 of 20, SEEDS 0 of 20, COLUMN 0 of 40, IGN 0 of 40, CRIT 0 of 20, ETYPE 0 of 20, KIND 0 of 20)",
+     "metrics": {
+      "default": {
+       "cases": 35,
+       "must_deliver": 1818,
+       "over_refused": 1180,
+       "may_refuse": 166,
+       "may_refused": 166,
+       "incomplete": 0,
+       "per_feature": {
+        "MODE": "20 of 20",
+        "SEEDS": "20 of 20",
+        "COLUMN": "0 of 40",
+        "IGN": "0 of 40",
+        "CRIT": "20 of 20",
+        "ETYPE": "20 of 20",
+        "KIND": "20 of 20"
+       }
+      },
+      "iso": {
+       "cases": 35,
+       "must_deliver": 1818,
+       "over_refused": 0,
+       "may_refuse": 166,
+       "may_refused": 160,
+       "incomplete": 0,
+       "per_feature": {
+        "MODE": "0 of 20",
+        "SEEDS": "0 of 20",
+        "COLUMN": "0 of 40",
+        "IGN": "0 of 40",
+        "CRIT": "0 of 20",
+        "ETYPE": "0 of 20",
+        "KIND": "0 of 20"
+       }
+      }
+     },
+     "failures": [
+      "policy=default, writer=G2, reader=G1, MODE: 20 values that need nothing the reader lacks were refused",
+      "policy=default, writer=G3, reader=G2, SEEDS: 20 values that need nothing the reader lacks were refused",
+      "policy=default, writer=G6, reader=G5, CRIT: 20 values that need nothing the reader lacks were refused",
+      "policy=default, writer=G7, reader=G6, ETYPE: 20 values that need nothing the reader lacks were refused",
+      "policy=default, writer=G8, reader=G7, KIND: 20 values that need nothing the reader lacks were refused",
+      "policy=default, writer=G2, reader=G1: 42 values that need nothing the reader lacks were refused"
+     ],
+     "best_policy": "iso"
+    },
+    {
+     "id": "P3",
+     "title": "opaque forwarding through older relays",
+     "status": "FAIL",
+     "summary": "forward changed bytes in 0 of 14 cases; after 'reencode' relays of G1..G7, downstream G8 lost 0 and changed 0 values; identity tag failed in 4 cases; 124 of 252 input units forwarded verbatim (their per-unit tags verify); position-bound tags (SG-4) verify for 124 of 252 (INFO: expected to break when a relay re-encodes)",
+     "metrics": {
+      "cases": 14,
+      "forward_changed": 0,
+      "reencode_lost": 0,
+      "reencode_changed": 0,
+      "ident_tag_fail": 4,
+      "units_in": 252,
+      "units_verbatim": 124,
+      "position_tags_ok": 124,
+      "position_tags": 252,
+      "relay_crash": 0
+     },
+     "failures": [
+      "policy=iso, relay=G4 reencode: 6 values have a different identity downstream, so a signature over the writer's identities does not verify",
+      "policy=iso, relay=G5 reencode: 6 values have a different identity downstream, so a signature over the writer's identities does not verify",
+      "policy=iso, relay=G6 reencode: 6 values have a different identity downstream, so a signature over the writer's identities does not verify",
+      "policy=iso, relay=G7 reencode: 6 values have a different identity downstream, so a signature over the writer's identities does not verify"
+     ]
+    },
+    {
+     "id": "P4",
+     "title": "identity independent of encoding",
+     "status": "FAIL",
+     "summary": "MODE: 0 of 40 values differ across 6 encodings; 2 distinct group-root lists; SEEDS: 0 of 40 values differ across 6 encodings; 2 distinct group-root lists; COLUMN: 20 of 40 values differ across 6 encodings; 3 distinct group-root lists; IGN: 0 of 40 values differ across 6 encodings; 2 distinct group-root lists; values whose identity differs between generations under one writer policy: {'default': 20, 'iso': 0}; identity != identity_of(source value) for 20 values",
+     "metrics": {
+      "values": 160,
+      "differ": 20,
+      "missing": 0,
+      "vs_reference": 20,
+      "tag_mismatch": 1,
+      "root_lists": 24,
+      "root_lists_distinct": 9,
+      "differ_within_policy": {
+       "default": 20,
+       "iso": 0
+      }
+     },
+     "failures": [
+      "COLUMN value 0: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]",
+      "COLUMN value 1: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]",
+      "COLUMN value 2: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]",
+      "COLUMN value 3: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]",
+      "COLUMN value 4: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]",
+      "COLUMN value 10: identity differs across encodings [(3, 'default'), (3, 'iso'), (4, 'default'), (4, 'iso')]"
+     ]
+    },
+    {
+     "id": "P5",
+     "title": "canonicality independent of the reader's known modes",
+     "status": "FAIL",
+     "summary": "P5a (newer reader accepts older writers' bytes): 0 of 56 cases fail; P5b (older reader judges bytes that need only what it knows as the newer reader does): 15 of 70 cases differ (by writer policy: {'default': 15, 'iso': 0}), 170 values refused only by the older reader; P5c (random single-bit flips of G1/G2/G3/G6 archives): 18 of 1200 mutants accepted in full by the older reader, 0 not accepted alike by G8 (one-sided 95 % bound 0.1533 for that flip distribution); of the accepted, 10 fell in the first unit and 8 delivered values that differ from the source (INFO: integrity, not P5)",
+     "metrics": {
+      "P5a": {
+       "cases": 56,
+       "failed": 0
+      },
+      "P5b": {
+       "cases": 70,
+       "failed": 15,
+       "values_refused_by_older": 170,
+       "failed_by_policy": {
+        "default": 15,
+        "iso": 0
+       }
+      },
+      "P5c": {
+       "mutants": 1200,
+       "accepted_by_older": 18,
+       "violations": 0,
+       "accepted_where": [
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 30,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 9,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 8,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "iso",
+         "byte": 19,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 15,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "iso",
+         "byte": 18,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1384,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1363,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1383,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1376,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 995,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (length)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 10,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1381,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1011,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (binding to the root does not match)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1339,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": [
+          "G6 reader: column ignored (length)"
+         ]
+        },
+        {
+         "writer": "G6",
+         "policy": "iso",
+         "byte": 7,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        }
+       ],
+       "upper95_violation_rate": 0.1533,
+       "accepted_in_unit_0": 10,
+       "accepted_with_values_unequal_to_source": 8
+      },
+      "diagnose": {
+       "G2 default": {
+        "GROUP records": 1,
+        "labelled newer than their content needs": 0
+       },
+       "G2 iso": {
+        "GROUP records": 16,
+        "labelled newer than their content needs": 0
+       },
+       "G3 default": {
+        "GROUP records": 1,
+        "labelled newer than their content needs": 1
+       },
+       "G3 iso": {
+        "GROUP records": 16,
+        "labelled newer than their content needs": 0
+       },
+       "G4 default": {
+        "GROUP records": 5,
+        "labelled newer than their content needs": 5
+       },
+       "G4 iso": {
+        "GROUP records": 16,
+        "labelled newer than their content needs": 0
+       },
+       "G5 default": {
+        "GROUP records": 5,
+        "labelled newer than their content needs": 5
+       },
+       "G5 iso": {
+        "GROUP records": 16,
+        "labelled newer than their content needs": 0
+       },
+       "G6 default": {
+        "GROUP records": 5,
+        "labelled newer than their content needs": 5
+       },
+       "G6 iso": {
+        "GROUP records": 20,
+        "labelled newer than their content needs": 0
+       },
+       "G7 default": {
+        "GROUP records": 5,
+        "labelled newer than their content needs": 5
+       },
+       "G7 iso": {
+        "GROUP records": 24,
+        "labelled newer than their content needs": 0
+       },
+       "G8 default": {
+        "GROUP records": 5,
+        "labelled newer than their content needs": 5
+       },
+       "G8 iso": {
+        "GROUP records": 29,
+        "labelled newer than their content needs": 0
+       }
+      }
+     },
+     "failures": [
+      "P5b I-values of MODE, policy=default, writer=G2: G2 accepts 20 of 20, G1 accepts 0 (E_VERSION)",
+      "P5b I-values of SEEDS, policy=default, writer=G3: G3 accepts 20 of 20, G2 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G2: G2 accepts 10 of 10, G1 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G3: G3 accepts 10 of 10, G1 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G3: G3 accepts 10 of 10, G2 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G4: G4 accepts 10 of 10, G1 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G4: G4 accepts 10 of 10, G2 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G5: G5 accepts 10 of 10, G1 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G5: G5 accepts 10 of 10, G2 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G6: G6 accepts 10 of 10, G1 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G6: G6 accepts 10 of 10, G2 accepts 0 (E_VERSION)",
+      "P5b plain values, policy=default, writer=G7: G7 accepts 10 of 10, G1 accepts 0 (E_VERSION)"
+     ]
+    },
+    {
+     "id": "P6",
+     "title": "archival readability",
+     "status": "PASS",
+     "summary": "0 of 72 (writer, later-or-equal reader) cases fail; 0 values lost or changed",
+     "metrics": {
+      "cases": 72,
+      "failed": 0,
+      "values_lost": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P6r",
+     "title": "added: newer re-encoding relay keeps the stream readable by its writer's generation",
+     "status": "FAIL",
+     "summary": "4 of 14 cases; 216 values the writer's own generation can no longer read",
+     "metrics": {
+      "cases": 14,
+      "failed": 4,
+      "values_lost": 216
+     },
+     "failures": [
+      "policy=default: G1 archive re-encoded by a G8 relay: G1 reader loses 54 of 54 values",
+      "policy=iso: G1 archive re-encoded by a G8 relay: G1 reader loses 54 of 54 values",
+      "policy=default: G2 archive re-encoded by a G8 relay: G2 reader loses 54 of 54 values",
+      "policy=iso: G2 archive re-encoded by a G8 relay: G2 reader loses 54 of 54 values"
+     ]
+    },
+    {
+     "id": "P7",
+     "title": "negotiation",
+     "status": "FAIL",
+     "summary": "advertisement distinguishes capability sets: FAIL; some session policy is safe for every peer and writes no more than the peer's own generation: FAIL; capability lists authenticated (downgrade detected): NOT_PROVIDED",
+     "metrics": {
+      "session policies": {
+       "newest": {
+        "safe": 6,
+        "no_larger_than_peer_generation_writes": 5,
+        "peers": 8
+       },
+       "conservative": {
+        "safe": 8,
+        "no_larger_than_peer_generation_writes": 6,
+        "peers": 8
+       }
+      },
+      "policies safe and useful": [],
+      "parts": {
+       "advertisement distinguishes capability sets": "FAIL",
+       "some session policy is safe for every peer and writes no more than the peer's own generation": "FAIL",
+       "capability lists authenticated (downgrade detected)": "NOT_PROVIDED"
+      }
+     },
+     "failures": [
+      "8 generations produce 1 distinct advertisements: a writer cannot tell what the peer reads",
+      "session policy newest: a G1 peer refuses or misreads 54 of 54 values",
+      "session policy newest: a G2 peer refuses or misreads 54 of 54 values"
+     ]
+    },
+    {
+     "id": "P8",
+     "title": "no silent loss of unknown non-critical extensions through relays",
+     "status": "FAIL",
+     "summary": "24 extensions lost and 0 values missing of 896 checked (per feature/policy/op: COLUMN/default/reencode 0, COLUMN/default/subset 24, COLUMN/iso/reencode 0, COLUMN/iso/subset 0, IGN/default/reencode 0, IGN/default/subset 0, IGN/iso/reencode 0, IGN/iso/subset 0); the relay's own reader keeps the extension on 360 of 400 values (INFO)",
+     "metrics": {
+      "cases": 56,
+      "values_checked": 896,
+      "lost": 24,
+      "missing": 0,
+      "relay_reader_retains": 360,
+      "relay_reader_values": 400
+     },
+     "failures": [
+      "COLUMN, policy=default, writer=G4, relay=G3 subset: extension silently lost on 12 values, value missing for 0",
+      "COLUMN, policy=default, writer=G8, relay=G3 subset: extension silently lost on 12 values, value missing for 0"
+     ]
+    },
+    {
+     "id": "P9",
+     "title": "later representations within the descriptor interpreter's capabilities",
+     "status": "NOT_PROVIDED",
+     "summary": "score 0 of 5 (exact and more compact than the newest writer without it); 0 misread; FR1: refused, 3238 B vs 3237 B without it; FR2: refused, 3238 B vs 3237 B without it; FR3: refused, 2559 B vs 2558 B without it; FR4: refused, 2231 B vs 2230 B without it; FR5: refused, 3238 B vs 3237 B without it",
+     "metrics": {
+      "score": 0,
+      "of": 5,
+      "misread": 0,
+      "broken_claims": 0
+     },
+     "failures": []
+    }
+   ],
+   "reader_state_G8": {
+    "GROUP versions (CANON variants) a reader must keep": 3
+   },
+   "stream_bytes": {
+    "default": {
+     "archive G8": 2252,
+     "MODE workload at G2": 1698,
+     "SEEDS workload at G3": 682,
+     "COLUMN workload at G4": 1581,
+     "CRIT workload at G6": 746
+    },
+    "iso": {
+     "archive G8": 4783,
+     "MODE workload at G2": 2429,
+     "SEEDS workload at G3": 1309,
+     "COLUMN workload at G4": 1601,
+     "CRIT workload at G6": 1521
+    }
+   },
+   "seconds": 13.4
+  },
+  "draft2-inline": {
+   "description": "eca.xf draft.2 inline VALUE records (reference codec), per-record salvage; the uncompressed baseline",
+   "notes": {
+    "P7": "draft.2 HELLO offers eca.xf version labels only; no element capability list",
+    "P9": "no compact magnitude representation and no descriptor interpreter"
+   },
+   "results": [
+    {
+     "id": "P1",
+     "title": "never misread",
+     "status": "PASS",
+     "summary": "0 misread of 1282 delivered values (468 refused, 0 unattributed) over 35 (stream, older reader) cases; crashes 0",
+     "metrics": {
+      "streams": 35,
+      "values": 1750,
+      "delivered": 1282,
+      "refused": 468,
+      "misread": 0,
+      "unattributed": 0,
+      "crashes": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P2",
+     "title": "refusal scope",
+     "status": "PASS",
+     "summary": "default: 0 of 1818 must-deliver values refused, 0 unattributable cases (per feature, consecutive generations: MODE 0 of 20, SEEDS 0 of 20, COLUMN 0 of 40, IGN 0 of 40, CRIT 0 of 20, ETYPE 0 of 20, KIND 0 of 20)",
+     "metrics": {
+      "default": {
+       "cases": 35,
+       "must_deliver": 1818,
+       "over_refused": 0,
+       "may_refuse": 166,
+       "may_refused": 0,
+       "incomplete": 0,
+       "per_feature": {
+        "MODE": "0 of 20",
+        "SEEDS": "0 of 20",
+        "COLUMN": "0 of 40",
+        "IGN": "0 of 40",
+        "CRIT": "0 of 20",
+        "ETYPE": "0 of 20",
+        "KIND": "0 of 20"
+       }
+      }
+     },
+     "failures": [],
+     "best_policy": "default"
+    },
+    {
+     "id": "P3",
+     "title": "opaque forwarding through older relays",
+     "status": "PASS",
+     "summary": "forward changed bytes in 0 of 7 cases; after 'reencode' relays of G1..G7, downstream G8 lost 0 and changed 0 values; identity tag failed in 0 cases; 637 of 637 input units forwarded verbatim (their per-unit tags verify); position-bound tags (SG-4) verify for 637 of 637 (INFO: expected to break when a relay re-encodes)",
+     "metrics": {
+      "cases": 7,
+      "forward_changed": 0,
+      "reencode_lost": 0,
+      "reencode_changed": 0,
+      "ident_tag_fail": 0,
+      "units_in": 637,
+      "units_verbatim": 637,
+      "position_tags_ok": 637,
+      "position_tags": 637,
+      "relay_crash": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P4",
+     "title": "identity independent of encoding",
+     "status": "PASS",
+     "summary": "MODE: 0 of 40 values differ across 3 encodings; SEEDS: 0 of 40 values differ across 3 encodings; COLUMN: 0 of 40 values differ across 3 encodings; IGN: 0 of 40 values differ across 3 encodings; values whose identity differs between generations under one writer policy: {'default': 0}; identity != identity_of(source value) for 0 values",
+     "metrics": {
+      "values": 160,
+      "differ": 0,
+      "missing": 0,
+      "vs_reference": 0,
+      "tag_mismatch": 0,
+      "root_lists": 0,
+      "root_lists_distinct": 0,
+      "differ_within_policy": {
+       "default": 0
+      }
+     },
+     "failures": []
+    },
+    {
+     "id": "P5",
+     "title": "canonicality independent of the reader's known modes",
+     "status": "PASS",
+     "summary": "P5a (newer reader accepts older writers' bytes): 0 of 28 cases fail; P5b (older reader judges bytes that need only what it knows as the newer reader does): 0 of 35 cases differ (by writer policy: {'default': 0}), 0 values refused only by the older reader; P5c (random single-bit flips of G1/G2/G3/G6 archives): 397 of 600 mutants accepted in full by the older reader, 0 not accepted alike by G8 (one-sided 95 % bound 0.0075 for that flip distribution); of the accepted, 3 fell in the first unit and 380 delivered values that differ from the source (INFO: integrity, not P5)",
+     "metrics": {
+      "P5a": {
+       "cases": 28,
+       "failed": 0
+      },
+      "P5b": {
+       "cases": 35,
+       "failed": 0,
+       "values_refused_by_older": 0,
+       "failed_by_policy": {
+        "default": 0
+       }
+      },
+      "P5c": {
+       "mutants": 600,
+       "accepted_by_older": 397,
+       "violations": 0,
+       "accepted_where": [
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 270,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1364,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2591,
+         "unit": 32,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3517,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2214,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3179,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1439,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1788,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1510,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 614,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2643,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 530,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1409,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3306,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2998,
+         "unit": 39,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2692,
+         "unit": 34,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 494,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1484,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1000,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 208,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1828,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3469,
+         "unit": 47,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1160,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 651,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 173,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2131,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1368,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2460,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 251,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3223,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 121,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3283,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1231,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1685,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3201,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3253,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 948,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 519,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1166,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1791,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2375,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 342,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 368,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1188,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1737,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3855,
+         "unit": 54,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2377,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2230,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3674,
+         "unit": 51,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1247,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2507,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2812,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2791,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2525,
+         "unit": 31,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 794,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 672,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 649,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2494,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 472,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2269,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3357,
+         "unit": 45,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2136,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 389,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3297,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1577,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1408,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1086,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3755,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1312,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2986,
+         "unit": 39,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2200,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3020,
+         "unit": 39,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 194,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2272,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 950,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2226,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1750,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2548,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 857,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1451,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1248,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1119,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 140,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1257,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2791,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1592,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2987,
+         "unit": 39,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3226,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1580,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3392,
+         "unit": 45,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1888,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 274,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2507,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2948,
+         "unit": 38,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1015,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 121,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3108,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3493,
+         "unit": 47,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1941,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 726,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 599,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2794,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 30,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 262,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1417,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2845,
+         "unit": 37,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1604,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 511,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1657,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 426,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3515,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3203,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3291,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3373,
+         "unit": 45,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1037,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1231,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3177,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 98,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1434,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 431,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1763,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 355,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1170,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 675,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1817,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3281,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 654,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2227,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3744,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1641,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3219,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 139,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2924,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2511,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 96,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 279,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 569,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3468,
+         "unit": 47,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 989,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2195,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 527,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 81,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2944,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1574,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3828,
+         "unit": 54,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1877,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 896,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2439,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2390,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2447,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 437,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 345,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1005,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 626,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2940,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 896,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 83,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 874,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3597,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1979,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1692,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 352,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1406,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2090,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 74,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1483,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1641,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3600,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3838,
+         "unit": 54,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 778,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2198,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2940,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1296,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 888,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3622,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1064,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 945,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1257,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1917,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1587,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 201,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3517,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2728,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2650,
+         "unit": 33,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 884,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1745,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3167,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2624,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3795,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1079,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1395,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 359,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1542,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1765,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 353,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 650,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 155,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1113,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 172,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3365,
+         "unit": 45,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1592,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1869,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 101,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 371,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1787,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3203,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1480,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1260,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2552,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 186,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3197,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3325,
+         "unit": 44,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3101,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2491,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3631,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2331,
+         "unit": 28,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2748,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1979,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2214,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 337,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1061,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2326,
+         "unit": 28,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 473,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1877,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 999,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 531,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2933,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 788,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 812,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2109,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 692,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1512,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 94,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1076,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3324,
+         "unit": 44,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1808,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 69,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1797,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3686,
+         "unit": 51,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3519,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1936,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3247,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2737,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3147,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 369,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3177,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3224,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2527,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2214,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 160,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1003,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 644,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2033,
+         "unit": 23,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3176,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3420,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1927,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 449,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3256,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 18,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2747,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2040,
+         "unit": 23,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3020,
+         "unit": 39,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1195,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2792,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 853,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 959,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 932,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2443,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 272,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2080,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3296,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3180,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2433,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3597,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2914,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1796,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 542,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1689,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1397,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 289,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3645,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3432,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1285,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 318,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 702,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3535,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3115,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 341,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3738,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2388,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1596,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2516,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1804,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2097,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 115,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 989,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 111,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1546,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1147,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 246,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2136,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 293,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1193,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2384,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 428,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4121,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1604,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4516,
+         "unit": 66,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4115,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 32,
+         "unit": 0,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4485,
+         "unit": 65,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1337,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4059,
+         "unit": 57,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1034,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3166,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2032,
+         "unit": 23,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1062,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 201,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1749,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 530,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 935,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2264,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3974,
+         "unit": 56,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1603,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2296,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3933,
+         "unit": 55,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3074,
+         "unit": 40,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3347,
+         "unit": 45,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1239,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1102,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 326,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1942,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1979,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 653,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3535,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3803,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1354,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2571,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1633,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1016,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 208,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3694,
+         "unit": 51,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1050,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4220,
+         "unit": 60,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2208,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 147,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 264,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 142,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 186,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 883,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 262,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2580,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2391,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2142,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2487,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4535,
+         "unit": 66,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4040,
+         "unit": 57,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 377,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3808,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 83,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 540,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2981,
+         "unit": 39,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1451,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 828,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 826,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3572,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3801,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3062,
+         "unit": 40,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 977,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1463,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2175,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 854,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3313,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3413,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2950,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 503,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4420,
+         "unit": 64,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1742,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2639,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 772,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1000,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2800,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1577,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4258,
+         "unit": 61,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2269,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 182,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 659,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 937,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3781,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4039,
+         "unit": 57,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 724,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 168,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 539,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 148,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1534,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4037,
+         "unit": 57,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2202,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        }
+       ],
+       "upper95_violation_rate": 0.0075,
+       "accepted_in_unit_0": 3,
+       "accepted_with_values_unequal_to_source": 380
+      },
+      "diagnose": {}
+     },
+     "failures": []
+    },
+    {
+     "id": "P6",
+     "title": "archival readability",
+     "status": "PASS",
+     "summary": "0 of 36 (writer, later-or-equal reader) cases fail; 0 values lost or changed",
+     "metrics": {
+      "cases": 36,
+      "failed": 0,
+      "values_lost": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P6r",
+     "title": "added: newer re-encoding relay keeps the stream readable by its writer's generation",
+     "status": "PASS",
+     "summary": "0 of 7 cases; 0 values the writer's own generation can no longer read",
+     "metrics": {
+      "cases": 7,
+      "failed": 0,
+      "values_lost": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P7",
+     "title": "negotiation",
+     "status": "FAIL",
+     "summary": "advertisement distinguishes capability sets: FAIL; some session policy is safe for every peer and writes no more than the peer's own generation: FAIL; capability lists authenticated (downgrade detected): NOT_PROVIDED",
+     "metrics": {
+      "session policies": {
+       "newest": {
+        "safe": 8,
+        "no_larger_than_peer_generation_writes": 8,
+        "peers": 8
+       }
+      },
+      "policies safe and useful": [
+       "newest"
+      ],
+      "parts": {
+       "advertisement distinguishes capability sets": "FAIL",
+       "some session policy is safe for every peer and writes no more than the peer's own generation": "FAIL",
+       "capability lists authenticated (downgrade detected)": "NOT_PROVIDED"
+      }
+     },
+     "failures": [
+      "8 generations produce 1 distinct advertisements: a writer cannot tell what the peer reads"
+     ]
+    },
+    {
+     "id": "P8",
+     "title": "no silent loss of unknown non-critical extensions through relays",
+     "status": "PASS",
+     "summary": "0 extensions lost and 0 values missing of 448 checked (per feature/policy/op: COLUMN/default/reencode 0, COLUMN/default/subset 0, IGN/default/reencode 0, IGN/default/subset 0); the relay's own reader keeps the extension on 280 of 280 values (INFO)",
+     "metrics": {
+      "cases": 28,
+      "values_checked": 448,
+      "lost": 0,
+      "missing": 0,
+      "relay_reader_retains": 280,
+      "relay_reader_values": 280
+     },
+     "failures": []
+    },
+    {
+     "id": "P9",
+     "title": "later representations within the descriptor interpreter's capabilities",
+     "status": "NOT_PROVIDED",
+     "summary": "score 0 of 5 (exact and more compact than the newest writer without it); 0 misread; FR1 affine floor  RU(2^-50|x| + 2^-60): not expressible; FR2 gamma-3       RU(3*2^-53|x|): not expressible; FR3 clamped floor RU(max(2^-52|x|, 2^-33)): not expressible; FR4 block max     RU(2^-52 max_{block of 4}|x|): not expressible; FR5 sqrt          RU(2^-30 sqrt|x|): not expressible",
+     "metrics": {
+      "score": 0,
+      "of": 5,
+      "misread": 0,
+      "broken_claims": 0
+     },
+     "failures": []
+    }
+   ],
+   "reader_state_G8": {},
+   "stream_bytes": {
+    "default": {
+     "archive G8": 5913,
+     "MODE workload at G2": 4641,
+     "SEEDS workload at G3": 2341,
+     "COLUMN workload at G4": 2381,
+     "CRIT workload at G6": 2301
+    }
+   },
+   "seconds": 10.5
+  },
+  "control": {
+   "description": "POSITIVE CONTROL: per-value self-describing units, authenticated capability list, descriptor modes",
+   "notes": {
+    "P5": "mode choice is a writer freedom (covert channel of about 1 bit per value)",
+    "P7": "HMAC handshake is a stand-in for a D-formal-33 profile",
+    "P9": "interpreter ops: mul2, add2, muli, max2 (FR1-FR3 within; FR4, FR5 outside)"
+   },
+   "results": [
+    {
+     "id": "P1",
+     "title": "never misread",
+     "status": "PASS",
+     "summary": "0 misread of 1204 delivered values (546 refused, 0 unattributed) over 35 (stream, older reader) cases; crashes 0",
+     "metrics": {
+      "streams": 35,
+      "values": 1750,
+      "delivered": 1204,
+      "refused": 546,
+      "misread": 0,
+      "unattributed": 0,
+      "crashes": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P2",
+     "title": "refusal scope",
+     "status": "PASS",
+     "summary": "default: 0 of 1818 must-deliver values refused, 0 unattributable cases (per feature, consecutive generations: MODE 0 of 20, SEEDS 0 of 20, COLUMN 0 of 40, IGN 0 of 40, CRIT 0 of 20, ETYPE 0 of 20, KIND 0 of 20)",
+     "metrics": {
+      "default": {
+       "cases": 35,
+       "must_deliver": 1818,
+       "over_refused": 0,
+       "may_refuse": 166,
+       "may_refused": 154,
+       "incomplete": 0,
+       "per_feature": {
+        "MODE": "0 of 20",
+        "SEEDS": "0 of 20",
+        "COLUMN": "0 of 40",
+        "IGN": "0 of 40",
+        "CRIT": "0 of 20",
+        "ETYPE": "0 of 20",
+        "KIND": "0 of 20"
+       }
+      }
+     },
+     "failures": [],
+     "best_policy": "default"
+    },
+    {
+     "id": "P3",
+     "title": "opaque forwarding through older relays",
+     "status": "PASS",
+     "summary": "forward changed bytes in 0 of 7 cases; after 'reencode' relays of G1..G7, downstream G8 lost 0 and changed 0 values; identity tag failed in 0 cases; 630 of 630 input units forwarded verbatim (their per-unit tags verify); position-bound tags (SG-4) verify for 630 of 630 (INFO: expected to break when a relay re-encodes)",
+     "metrics": {
+      "cases": 7,
+      "forward_changed": 0,
+      "reencode_lost": 0,
+      "reencode_changed": 0,
+      "ident_tag_fail": 0,
+      "units_in": 630,
+      "units_verbatim": 630,
+      "position_tags_ok": 630,
+      "position_tags": 630,
+      "relay_crash": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P4",
+     "title": "identity independent of encoding",
+     "status": "PASS",
+     "summary": "MODE: 0 of 40 values differ across 3 encodings; SEEDS: 0 of 40 values differ across 3 encodings; COLUMN: 0 of 40 values differ across 3 encodings; IGN: 0 of 40 values differ across 3 encodings; values whose identity differs between generations under one writer policy: {'default': 0}; identity != identity_of(source value) for 0 values",
+     "metrics": {
+      "values": 160,
+      "differ": 0,
+      "missing": 0,
+      "vs_reference": 0,
+      "tag_mismatch": 0,
+      "root_lists": 0,
+      "root_lists_distinct": 0,
+      "differ_within_policy": {
+       "default": 0
+      }
+     },
+     "failures": []
+    },
+    {
+     "id": "P5",
+     "title": "canonicality independent of the reader's known modes",
+     "status": "PASS",
+     "summary": "P5a (newer reader accepts older writers' bytes): 0 of 28 cases fail; P5b (older reader judges bytes that need only what it knows as the newer reader does): 0 of 35 cases differ (by writer policy: {'default': 0}), 0 values refused only by the older reader; P5c (random single-bit flips of G1/G2/G3/G6 archives): 259 of 600 mutants accepted in full by the older reader, 0 not accepted alike by G8 (one-sided 95 % bound 0.0115 for that flip distribution); of the accepted, 5 fell in the first unit and 239 delivered values that differ from the source (INFO: integrity, not P5)",
+     "metrics": {
+      "P5a": {
+       "cases": 28,
+       "failed": 0
+      },
+      "P5b": {
+       "cases": 35,
+       "failed": 0,
+       "values_refused_by_older": 0,
+       "failed_by_policy": {
+        "default": 0
+       }
+      },
+      "P5c": {
+       "mutants": 600,
+       "accepted_by_older": 259,
+       "violations": 0,
+       "accepted_where": [
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 5459,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10366,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8857,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10418,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10159,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10155,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13621,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 6445,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 946,
+         "unit": 1,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10575,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 5637,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13225,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8259,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10771,
+         "unit": 34,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 5936,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4003,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 834,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13876,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4641,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10333,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10127,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8527,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 5472,
+         "unit": 13,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 9842,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13463,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8506,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 11180,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8250,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15286,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13132,
+         "unit": 42,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4927,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15598,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 6741,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1371,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1472,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4397,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 6948,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 9599,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2369,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10029,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 3176,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2598,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 1888,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 11788,
+         "unit": 37,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15242,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8547,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 6310,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 11108,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4410,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15964,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15238,
+         "unit": 50,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 4347,
+         "unit": 9,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15021,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 2889,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 12081,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 779,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 9089,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10275,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 8906,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 7001,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10192,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15033,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 12727,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 11951,
+         "unit": 38,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 12906,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 13571,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 15909,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G1",
+         "policy": "default",
+         "byte": 10029,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 14011,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 4060,
+         "unit": 11,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 486,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 12432,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 9019,
+         "unit": 30,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 13975,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7765,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2904,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 9906,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2396,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 11177,
+         "unit": 38,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 13610,
+         "unit": 47,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5669,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 11383,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6419,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7865,
+         "unit": 26,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6630,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 14062,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 12812,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6362,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 13166,
+         "unit": 45,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 13494,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 4925,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 12711,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 10393,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 8037,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6234,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 2619,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 12877,
+         "unit": 44,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 11698,
+         "unit": 40,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 10109,
+         "unit": 34,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5974,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 8781,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 15314,
+         "unit": null,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7508,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5125,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7356,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 9788,
+         "unit": 33,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6498,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 334,
+         "unit": 0,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3499,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7918,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 13372,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1408,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 7856,
+         "unit": 26,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5093,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5627,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6363,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 8363,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5934,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 12315,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 15353,
+         "unit": null,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 8793,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5185,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 10594,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 9191,
+         "unit": 31,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 14069,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 3539,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6980,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 11104,
+         "unit": 37,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 5580,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1438,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 6169,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G2",
+         "policy": "default",
+         "byte": 1413,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2602,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 4455,
+         "unit": 12,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 7479,
+         "unit": 23,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 7149,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 14473,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 5043,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 745,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8977,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12789,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 9501,
+         "unit": 31,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13302,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 15410,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2727,
+         "unit": 7,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12404,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 10993,
+         "unit": 36,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13808,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 4245,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 7511,
+         "unit": 23,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2126,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 11733,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3249,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 6048,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 240,
+         "unit": 0,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 7782,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 4304,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 14333,
+         "unit": 48,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 10951,
+         "unit": 36,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 15607,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1477,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13378,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12897,
+         "unit": 43,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 10108,
+         "unit": 33,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8134,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8842,
+         "unit": 28,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 15606,
+         "unit": 53,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13083,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 4355,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1796,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13024,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 10988,
+         "unit": 36,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12266,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8161,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 4781,
+         "unit": 13,
+         "values_equal_source_for_older_reader": true,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8321,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12722,
+         "unit": 42,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 9734,
+         "unit": 31,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 11657,
+         "unit": 38,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 3662,
+         "unit": 9,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 2170,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 6759,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 5590,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 14581,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 13728,
+         "unit": 46,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 1274,
+         "unit": 2,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 14141,
+         "unit": 47,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 12461,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 6387,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 10066,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G3",
+         "policy": "default",
+         "byte": 8391,
+         "unit": 26,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 12373,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 9182,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 17091,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2347,
+         "unit": 6,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1712,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 6418,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 16503,
+         "unit": 56,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 16463,
+         "unit": 56,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 129,
+         "unit": 0,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5351,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4136,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 17387,
+         "unit": 60,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5495,
+         "unit": 16,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 8131,
+         "unit": 25,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4249,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 805,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 6998,
+         "unit": 21,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 15311,
+         "unit": 52,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3741,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 10800,
+         "unit": 35,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 16005,
+         "unit": 54,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 14737,
+         "unit": 49,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 6414,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2882,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 9185,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 13388,
+         "unit": 44,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4959,
+         "unit": 14,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4408,
+         "unit": 12,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5973,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 7771,
+         "unit": 24,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 18894,
+         "unit": null,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 15214,
+         "unit": 51,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1653,
+         "unit": 4,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 10287,
+         "unit": 33,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 6535,
+         "unit": 20,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2749,
+         "unit": 7,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 8504,
+         "unit": 27,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 16882,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 8834,
+         "unit": 28,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5335,
+         "unit": 15,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 9949,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 9814,
+         "unit": 32,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 18142,
+         "unit": 63,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 1508,
+         "unit": 3,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 155,
+         "unit": 0,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 12129,
+         "unit": 40,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 334,
+         "unit": 0,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 11924,
+         "unit": 39,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 18538,
+         "unit": 64,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5805,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 15204,
+         "unit": 51,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 12249,
+         "unit": 41,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3908,
+         "unit": 10,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 13097,
+         "unit": 43,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5852,
+         "unit": 17,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 7280,
+         "unit": 22,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 16864,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 8703,
+         "unit": 28,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 3376,
+         "unit": 8,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 2012,
+         "unit": 5,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 5977,
+         "unit": 18,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 10558,
+         "unit": 34,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 4000,
+         "unit": 11,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 11203,
+         "unit": 37,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 6311,
+         "unit": 19,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 17034,
+         "unit": 58,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 9079,
+         "unit": 29,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        },
+        {
+         "writer": "G6",
+         "policy": "default",
+         "byte": 729,
+         "unit": 1,
+         "values_equal_source_for_older_reader": false,
+         "reader_notes": []
+        }
+       ],
+       "upper95_violation_rate": 0.0115,
+       "accepted_in_unit_0": 5,
+       "accepted_with_values_unequal_to_source": 239
+      },
+      "diagnose": {}
+     },
+     "failures": []
+    },
+    {
+     "id": "P6",
+     "title": "archival readability",
+     "status": "PASS",
+     "summary": "0 of 36 (writer, later-or-equal reader) cases fail; 0 values lost or changed",
+     "metrics": {
+      "cases": 36,
+      "failed": 0,
+      "values_lost": 0
+     },
+     "failures": []
+    },
+    {
+     "id": "P6r",
+     "title": "added: newer re-encoding relay keeps the stream readable by its writer's generation",
+     "status": "FAIL",
+     "summary": "2 of 7 cases; 18 values the writer's own generation can no longer read",
+     "metrics": {
+      "cases": 7,
+      "failed": 2,
+      "values_lost": 18
+     },
+     "failures": [
+      "policy=default: G1 archive re-encoded by a G8 relay: G1 reader loses 12 of 54 values",
+      "policy=default: G2 archive re-encoded by a G8 relay: G2 reader loses 6 of 54 values"
+     ]
+    },
+    {
+     "id": "P7",
+     "title": "negotiation",
+     "status": "PASS",
+     "summary": "advertisement distinguishes capability sets: PASS; some session policy is safe for every peer and writes no more than the peer's own generation: PASS; capability lists authenticated (downgrade detected): PASS",
+     "metrics": {
+      "session policies": {
+       "default": {
+        "safe": 8,
+        "no_larger_than_peer_generation_writes": 8,
+        "peers": 8
+       }
+      },
+      "policies safe and useful": [
+       "default"
+      ],
+      "parts": {
+       "advertisement distinguishes capability sets": "PASS",
+       "some session policy is safe for every peer and writes no more than the peer's own generation": "PASS",
+       "capability lists authenticated (downgrade detected)": "PASS"
+      }
+     },
+     "failures": []
+    },
+    {
+     "id": "P8",
+     "title": "no silent loss of unknown non-critical extensions through relays",
+     "status": "PASS",
+     "summary": "0 extensions lost and 0 values missing of 448 checked (per feature/policy/op: COLUMN/default/reencode 0, COLUMN/default/subset 0, IGN/default/reencode 0, IGN/default/subset 0); the relay's own reader keeps the extension on 280 of 280 values (INFO)",
+     "metrics": {
+      "cases": 28,
+      "values_checked": 448,
+      "lost": 0,
+      "missing": 0,
+      "relay_reader_retains": 280,
+      "relay_reader_values": 280
+     },
+     "failures": []
+    },
+    {
+     "id": "P9",
+     "title": "later representations within the descriptor interpreter's capabilities",
+     "status": "SCORE",
+     "summary": "score 3 of 5 (exact and more compact than the newest writer without it); 0 misread; FR1: exact, 5213 B vs 9010 B without it; FR2: exact, 5201 B vs 9063 B without it; FR3: exact, 5213 B vs 9130 B without it; FR4: refused, 5111 B vs 9079 B without it; FR5: refused, 5189 B vs 8980 B without it",
+     "metrics": {
+      "score": 3,
+      "of": 5,
+      "misread": 0,
+      "broken_claims": 0
+     },
+     "failures": []
+    }
+   ],
+   "reader_state_G8": {},
+   "stream_bytes": {
+    "default": {
+     "archive G8": 25636,
+     "MODE workload at G2": 14025,
+     "SEEDS workload at G3": 11365,
+     "COLUMN workload at G4": 10885,
+     "CRIT workload at G6": 10625
+    }
+   },
+   "seconds": 5.3
+  }
+ },
+ "mutants": {
+  "M1-misread": {
+   "target": "P1",
+   "detected": true,
+   "statuses": {
+    "P1": "FAIL",
+    "P2": "PASS",
+    "P3": "FAIL",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "FAIL"
+   },
+   "target_summary": "208 misread of 1750 delivered values (0 refused, 0 unattributed) over 35 (stream, older reader) cases; crashes 0",
+   "target_failures": [
+    "feature=MODE, writer=G2, policy=default, reader=G1, value 0 (may_refuse): None; [(0, [('bound.eps[0]', '<absent>', 'bda937dcda4a383d'), ('bound.eps[1]', '<absent>', 'ff5ac807fec8083d'), ('bound.eps[2]', '<absent>', '28f25b4b883e2d3d'), ('bound.eps[3]', '<absent>', 'bdc84c0079923e3d')])]",
+    "feature=MODE, writer=G2, policy=default, reader=G1, value 1 (may_refuse): None; [(0, [('bound.eps[0]', '<absent>', '59f6b78d51723e3d'), ('bound.eps[1]', '<absent>', '30583797d4d92c3d'), ('bound.eps[2]', '<absent>', '8757bee4a8fb293d'), ('bound.eps[3]', '<absent>', '12590a775f4be73c')])]",
+    "feature=MODE, writer=G2, policy=default, reader=G1, value 2 (may_refuse): None; [(0, [('bound.eps[0]', '<absent>', '8d2a9a971d37073d'), ('bound.eps[1]', '<absent>', '7ca13fab278ae03c'), ('bound.eps[2]', '<absent>', 'ad9a29994430223d'), ('bound.eps[3]', '<absent>', '578c2c97c620313d')])]"
+   ]
+  },
+  "M2-over-refuse": {
+   "target": "P2",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "FAIL",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "default: 880 of 1818 must-deliver values refused, 30 unattributable cases (per feature, consecutive generations: MODE 20 of 20, SEEDS 20 of 20, COLUMN 0 of 40, IGN 0 of 40, CRIT 20 of 20, ETYPE 20 of 20, KIND 20 of 20)",
+   "target_failures": [
+    "policy=default, writer=G2, reader=G1: refusals not attributable to values",
+    "policy=default, writer=G2, reader=G1, MODE: 20 values that need nothing the reader lacks were refused",
+    "policy=default, writer=G3, reader=G2: refusals not attributable to values"
+   ]
+  },
+  "M3-relay-drops-unknown": {
+   "target": "P3",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "FAIL",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "forward changed bytes in 0 of 7 cases; after 'reencode' relays of G1..G7, downstream G8 lost 126 and changed 216 values; identity tag failed in 7 cases; 504 of 630 input units forwarded verbatim (their per-unit tags verify); position-bound tags (SG-4) verify for 288 of 630 (INFO: expected to break when a relay re-encodes)",
+   "target_failures": [
+    "policy=default, relay=G1 reencode: 90 values have a different identity downstream, so a signature over the writer's identities does not verify",
+    "policy=default, relay=G1 reencode: downstream G8 lost 30, changed 60 of 90 values",
+    "policy=default, relay=G2 reencode: 78 values have a different identity downstream, so a signature over the writer's identities does not verify"
+   ]
+  },
+  "M4-identity-over-bytes": {
+   "target": "P4",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "FAIL",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "MODE: 20 of 40 values differ across 3 encodings; SEEDS: 20 of 40 values differ across 3 encodings; COLUMN: 0 of 40 values differ across 3 encodings; IGN: 0 of 40 values differ across 3 encodings; values whose identity differs between generations under one writer policy: {'default': 40}; identity != identity_of(source value) for 160 values",
+   "target_failures": [
+    "MODE value 0: identity differs across encodings [(1, 'default'), (2, 'default'), (8, 'default')]",
+    "MODE value 1: identity differs across encodings [(1, 'default'), (2, 'default'), (8, 'default')]",
+    "MODE value 2: identity differs across encodings [(1, 'default'), (2, 'default'), (8, 'default')]"
+   ]
+  },
+  "M5-canonical-by-known-modes": {
+   "target": "P5",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "FAIL",
+    "P6": "FAIL",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "P5a (newer reader accepts older writers' bytes): 7 of 28 cases fail; P5b (older reader judges bytes that need only what it knows as the newer reader does): 0 of 35 cases differ (by writer policy: {'default': 0}), 0 values refused only by the older reader; P5c (random single-bit flips of G1/G2/G3/G6 archives): 50 of 120 mutants accepted in full by the older reader, 15 not accepted alike by G8 (one-sided 95 % bound 0.4237 for that flip distribution); of the accepted, 0 fell in the first unit and 46 delivered values that differ from the source (INFO: integrity, not P5)",
+   "target_failures": [
+    "P5a policy=default, writer=G1, reader=G2: 6 values not accepted as written",
+    "P5a policy=default, writer=G1, reader=G3: 6 values not accepted as written",
+    "P5a policy=default, writer=G1, reader=G4: 6 values not accepted as written"
+   ]
+  },
+  "M5b-generation-label-gate": {
+   "target": "P5",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "FAIL",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "FAIL",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "P5a (newer reader accepts older writers' bytes): 0 of 28 cases fail; P5b (older reader judges bytes that need only what it knows as the newer reader does): 35 of 35 cases differ (by writer policy: {'default': 35}), 420 values refused only by the older reader; P5c (random single-bit flips of G1/G2/G3/G6 archives): 35 of 120 mutants accepted in full by the older reader, 0 not accepted alike by G8 (one-sided 95 % bound 0.082 for that flip distribution); of the accepted, 0 fell in the first unit and 35 delivered values that differ from the source (INFO: integrity, not P5)",
+   "target_failures": [
+    "P5b I-values of MODE, policy=default, writer=G2: G2 accepts 20 of 20, G1 accepts 0 (E_VERSION)",
+    "P5b I-values of SEEDS, policy=default, writer=G3: G3 accepts 20 of 20, G2 accepts 0 (E_VERSION)",
+    "P5b I-values of COLUMN, policy=default, writer=G4: G4 accepts 20 of 20, G3 accepts 0 (E_VERSION)"
+   ]
+  },
+  "M6-drops-old-mode": {
+   "target": "P6",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "FAIL",
+    "P3": "FAIL",
+    "P4": "PASS",
+    "P5": "FAIL",
+    "P6": "FAIL",
+    "P6r": "FAIL",
+    "P7": "FAIL",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "22 of 36 (writer, later-or-equal reader) cases fail; 132 values lost or changed",
+   "target_failures": [
+    "policy=default, writer=G2, reader=G5: 6 of 54 values not exact",
+    "policy=default, writer=G2, reader=G6: 6 of 54 values not exact",
+    "policy=default, writer=G2, reader=G7: 6 of 54 values not exact"
+   ]
+  },
+  "M7-ignores-advertisement": {
+   "target": "P7",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "FAIL",
+    "P8": "PASS",
+    "P9": "SCORE"
+   },
+   "target_summary": "advertisement distinguishes capability sets: PASS; some session policy is safe for every peer and writes no more than the peer's own generation: FAIL; capability lists authenticated (downgrade detected): FAIL",
+   "target_failures": [
+    "session policy default: a G1 peer refuses or misreads 12 of 54 values",
+    "session policy default: a G2 peer refuses or misreads 6 of 54 values",
+    "handshake G8/G2: clean detected=False, downgrade detected=False (agreed 1 vs 3 caps), tamper detected=False"
+   ]
+  },
+  "M8-relay-strips-unknown-noncritical": {
+   "target": "P8",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "FAIL",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "FAIL",
+    "P9": "SCORE"
+   },
+   "target_summary": "448 extensions lost and 0 values missing of 448 checked (per feature/policy/op: COLUMN/default/reencode 120, COLUMN/default/subset 72, IGN/default/reencode 160, IGN/default/subset 96); the relay's own reader keeps the extension on 280 of 280 values (INFO)",
+   "target_failures": [
+    "COLUMN, policy=default, writer=G4, relay=G1 reencode: extension silently lost on 20 values, value missing for 0",
+    "COLUMN, policy=default, writer=G4, relay=G1 subset: extension silently lost on 12 values, value missing for 0",
+    "COLUMN, policy=default, writer=G4, relay=G2 reencode: extension silently lost on 20 values, value missing for 0"
+   ]
+  },
+  "M9-no-descriptor-interpreter": {
+   "target": "P9",
+   "detected": true,
+   "statuses": {
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P6r": "FAIL",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "FAIL"
+   },
+   "target_summary": "score 0 of 5 (exact and more compact than the newest writer without it); 0 misread; FR1: refused, 5213 B vs 9010 B without it; FR2: refused, 5201 B vs 9063 B without it; FR3: refused, 5213 B vs 9130 B without it; FR4: refused, 5111 B vs 9079 B without it; FR5: refused, 5189 B vs 8980 B without it",
+   "target_failures": [
+    "FR1: claimed within the interpreter, but not decoded exactly",
+    "FR2: claimed within the interpreter, but not decoded exactly",
+    "FR3: claimed within the interpreter, but not decoded exactly"
+   ]
+  }
+ }
+}

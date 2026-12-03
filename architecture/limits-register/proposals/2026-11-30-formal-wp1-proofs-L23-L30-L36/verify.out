@@ -1,0 +1,10 @@
+PASS V1 with nothing frozen, the whole set V is self-sustaining: 80893 unfrozen structures (approver-only n<=4, with enforcers n<=3)
+PASS V2 updatable, self-installing loader is a self-sustaining singleton; its fault alone corrupts the monitor without the owner
+PASS V2b with a ROM (frozen) loader, the loader cannot be corrupted at all
+PASS V3 with B = 'an INC executes' (nonempty, decidable), safety-adequacy is decided exactly by an L-step walk; 30.2(a) needs B to be avoidable by simulation code and producible at will (and Q = 'an INC executes' makes the reaching problem decidable the same way): 2841560 machines, 1 to 4 instructions
+  approver-only structures on 1..4 components: 66066 (65,536 on exactly 4)
+  structures with enforcers on 1..3 components: 32916 (32,768 on exactly 3)
+  4-component unfrozen structures with some A(i) = {i}: 12209
+  strict partial orders on 1..4 points: 242; transitive relations with a reflexive point on 1..3 points: 163
+PASS V4 counts
+== ALL PASS ==

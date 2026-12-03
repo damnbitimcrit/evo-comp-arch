@@ -1,0 +1,320 @@
+{
+ "contract": "eca.engine",
+ "version": {
+  "major": 1,
+  "label": "draft.1"
+ },
+ "id": "0159138e8fd5ffc4e7c28cafe67aa08b",
+ "name": "analog",
+ "implementation": {
+  "lineage": "sq0-ref-impl",
+  "version": "0.1.0+numpy2.5.3"
+ },
+ "substrate": "emulator:analog",
+ "trust_domain": "local",
+ "contracts": {
+  "eca.xf": [
+   {
+    "major": 1,
+    "label": "draft.2"
+   }
+  ],
+  "eca.engine": [
+   {
+    "major": 1,
+    "label": "draft.1"
+   }
+  ]
+ },
+ "operations": [
+  {
+   "op": "linalg.matvec",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "y",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512
+     ]
+    }
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 150000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 2500.0,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 20000.0,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 2000.0,
+       "pow": {
+        "m": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.012595700000001e-09,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 8.080000000000002e-15,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 1.2928000000000003e-12,
+       "pow": {
+        "m": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 256,
+       "pow": {
+        "m": 1,
+        "n": 1
+       }
+      },
+      {
+       "coef": 64,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 64,
+       "pow": {
+        "m": 1
+       }
+      },
+      {
+       "coef": 65536,
+       "pow": {}
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "log-required",
+   "verification_hooks": []
+  },
+  {
+   "op": "linalg.solve",
+   "inputs": [
+    {
+     "name": "A",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512,
+      512
+     ]
+    },
+    {
+     "name": "b",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512
+     ]
+    }
+   ],
+   "outputs": [
+    {
+     "name": "x",
+     "reprs": [
+      "f64"
+     ],
+     "max_dims": [
+      512
+     ]
+    }
+   ],
+   "preconditions": [
+    "square",
+    "nonsingular"
+   ],
+   "error_model": {
+    "family": "unknown",
+    "provenance": "claimed"
+   },
+   "cost_model": {
+    "time_ns": {
+     "terms": [
+      {
+       "coef": 10000000.0,
+       "pow": {}
+      },
+      {
+       "coef": 6.0,
+       "pow": {
+        "n": 3
+       }
+      },
+      {
+       "coef": 2500.0,
+       "pow": {
+        "n": 2
+       }
+      },
+      {
+       "coef": 20000.0,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "energy_j": {
+     "terms": [
+      {
+       "coef": 1.012595700000001e-09,
+       "pow": {
+        "n": 2
+       }
+      },
+      {
+       "coef": 1.3008800000000004e-12,
+       "pow": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    "memory_bytes": {
+     "terms": [
+      {
+       "coef": 320,
+       "pow": {
+        "n": 2
+       }
+      },
+      {
+       "coef": 128,
+       "pow": {
+        "n": 1
+       }
+      },
+      {
+       "coef": 65536,
+       "pow": {}
+      }
+     ]
+    },
+    "kind": "upper",
+    "provenance": "claimed"
+   },
+   "replay": "log-required",
+   "verification_hooks": []
+  }
+ ],
+ "advisory": {
+  "datasheet": {
+   "array": [
+    512,
+    512
+   ],
+   "arrays": 1,
+   "g_max": 1.0,
+   "t0_s": 1.0,
+   "g_levels": 0,
+   "sigma_prog": 0.02,
+   "p_stuck": 0.001,
+   "f_sa1": 0.5,
+   "program_verify": true,
+   "nu_mean": 0.05,
+   "nu_std": 0.01,
+   "max_age_s": 3600.0,
+   "drift_compensation": true,
+   "dac_bits": 8,
+   "adc_bits": 8,
+   "adc_range": 0.25,
+   "sigma_read": 0.0005,
+   "k_sigma": 4,
+   "loop_gain_error": 0.0,
+   "solve_out_range": 16.0
+  },
+  "units": "conductances normalized to g_max; sigma_read relative to the full-scale current n*g_max (matvec) or solve_out_range (solve); ages in seconds of virtual device time",
+  "derived_error_model": {
+   "op": "linalg.matvec",
+   "relative_part": {
+    "family": "gaussian-noise",
+    "sigma_rel": 0.12144099063467953,
+    "relative_to": "(|A||x|)_i",
+    "covers": "programming variation, drift spread over [0, max_age_s], the conductance clip at 0"
+   },
+   "full_scale_part": "read noise sigma_read * n * g_max, DAC and ADC quantization (computed per call from the call's own ranges), stuck devices (stuck_devices)",
+   "stuck_devices": {
+    "this_configuration": "identified by program-and-verify: their known deviations are in the deterministic term",
+    "program_verify_on": "identified devices' known deviations |c * stuck_value - target| |x_q,j| in the deterministic term; delta = m E_k",
+    "program_verify_off": "unidentified stuck devices: of the N = 2 nnz(x_q) devices that can affect a row, at most t - 1 are stuck except with probability C(N, t) p_stuck^t (binomial tail, union over t-subsets), t the least count with that tail <= E_k; delta = m E_k + m C(N, t) p_stuck^t (>= 1 gives an unknown bound) and eps gains the worst case of t - 1 stuck devices, w max|x| max(c, 1) g_max times the sum of the t - 1 largest |x_q,j| (each column counted twice)"
+   },
+   "why_not_the_family": "draft.1's gaussian-noise states sigma_abs in output units and cannot state full-scale-relative terms (friction F-A1), so stating it would under-state the error; the family is 'unknown'",
+   "per_call_bound": "every output carries prob.abs (scope joint, element granularity, derivation modelled) from this whole model; eca.engine Rule 5.1 caps it at claimed"
+  },
+  "energy": "energy PROXY (ref-impl eca/energy.py; constants [unverified])",
+  "time_ns": "wall time of this Python emulator (prototype limit), not a device time",
+  "params": {
+   "linalg.solve": {
+    "out_range": {
+     "default": 16.0,
+     "meaning": "solve output ADC full scale R, normalized units of the settled state; outputs beyond +-R clip (usage.detail clipped, out_range); a positive finite number"
+    }
+   }
+  },
+  "per_call_randomness": "the programming draw (programming noise, drift coefficients, stuck devices) is shared by every call until reprogramming; only read noise is fresh per call (README 'Replay and selection', friction F-A7)"
+ }
+}

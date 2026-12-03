@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+build/
+*.o
+*.elf
+*.iso
+*.img
+*.qcow2
+.venv/
+.pytest_cache/
+implementation/eca/tests/.mlog-test.jsonl
+implementation/eca/experiments/cache/
+
+# TLC trace-explorer output
+architecture/spec/tla/*_TTrace_*
+
+# GitHub Pages build output (_config.yml)
+/_site/

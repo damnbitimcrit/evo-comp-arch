@@ -1,0 +1,79 @@
+PASS V01  Minimal file stream: HELLO only
+PASS V02  Scalar f64 program input with an exact bound
+PASS V03  Scalar f64 engine output, certified abs bound, with digest
+PASS V04  f32 vector[5], element rel bound in f32 magnitudes, modelled
+PASS V05  f64 matrix[3,4], abs bound per 2x2 block in l2 norm, e8 magnitudes (4 granules)
+PASS V06  prob.abs, joint scope, tensor l2, delta 1e-9
+PASS V07  prob.rel, each scope, element granularity
+PASS V08  dist.moments, gaussian, independent elements, f16 magnitudes
+PASS V09  unknown bound
+PASS V10  Backward-sense bound on a linalg.solve output: [eps_A, eps_b], tensor, induced inf-norm
+PASS V11  DEFS then two VALUEs by reference (REPR_REF, PROV_REF)
+PASS V12  trit5 vector[7] with a tensor f32 affine scale
+PASS V13  i8 matrix[2,3] with per-row f16 affine scales (block 1x3)
+PASS V14  Empty tensor dims [0]: no data, zero element granules
+PASS V15  PROV with SEED and VERIFIED, BOUND with EVIDENCE, NOTE children
+PASS V16  Element bound with a +inf magnitude (no statement about that element)
+PASS V17  100-element vector: multi-byte length varints
+PASS V18  ERROR message after HELLO
+PASS V19  Session stream (initiator): HELLO, SELECT echo, VALUE
+PASS U01  Unknown safe-to-ignore, copy-safe child (type 0x7F) in VALUE: skipped and preserved
+PASS U02  Unknown safe-to-ignore, not copy-safe child (type 0x7D) in BOUND
+PASS U03  Same unknown ignorable type twice (repeats are allowed for unknown types)
+PASS U04  Unknown ignorable child with a two-byte type number (0x2001), last in order
+PASS U05  Unknown must-understand child (type 0x7C) in VALUE
+PASS U06  Unknown must-understand top-level message (type 0x80)
+PASS U07  Unknown safe-to-ignore top-level message (type 0x81): skipped
+PASS U08  Unknown must-understand child in REPR (e.g. a future scale field)
+PASS U09  Known safe-to-ignore type in an unexpected place (EVIDENCE in VALUE): ignored
+PASS U10  Known must-understand type in an unexpected place (DATA inside BOUND)
+PASS M01  VALUE record version 2 (must-understand): reject
+PASS M02  BOUND record version 2: reject
+PASS M03  NOTE record version 2 (safe-to-ignore): skipped and preserved
+PASS M04  File stream declares eca.xf 2: a v1-draft.1 decoder cannot read it
+PASS M05  File stream declares eca.xf 1-draft.2: drafts interoperate only when identical
+PASS M06  Version label not of the form draft.N
+PASS N01  Common versions {1, 2}: select 2
+PASS N02  Initiator offers {1, 2}, responder {1}: select 1
+PASS N03  No common version: initiator {2}, responder {1}
+PASS N04  Floor: initiator requires min 2 (from a requirement), responder only has 1
+PASS N05  Adopted version beats a draft of the same major
+PASS N06  Different drafts never match
+PASS N07  Drafts ordered numerically: draft.10 beats draft.9
+PASS N08  Two contracts negotiated independently
+PASS N09  Downgrade: responder's SELECT picks 1 although 2 is common
+PASS N10  Transcript mismatch (initiator's HELLO altered in transit)
+PASS X01  Record length runs past the end of the stream
+PASS X02  Stream ends inside a uvarint
+PASS X03  Non-minimal uvarint in a type (0x8C 0x00)
+PASS X04  Non-minimal uvarint in a length (0 encoded as 0x80 0x00)
+PASS X05  uvarint longer than 10 bytes
+PASS X06  uvarint of 10 bytes exceeding 2^64-1
+PASS X07  Children out of order (BOUND before REPR)
+PASS X08  Duplicate BOUND
+PASS X09  Missing BOUND
+PASS X10  Both REPR and REPR_REF
+PASS X11  DATA length does not match REPR (f64 scalar with 4 bytes)
+PASS X12  Bound magnitude count does not match element granularity (3 for 4 elements)
+PASS X13  Negative magnitude
+PASS X14  NaN magnitude
+PASS X15  Negative zero magnitude
+PASS X16  delta greater than 1
+PASS X17  Unknown bound kind code 7
+PASS X18  trit5 data byte 243 (a control code, not data)
+PASS X19  trit5 padding trits not zero (2 trits, last byte pads with -1)
+PASS X20  REPR_REF index out of range
+PASS X21  Digest does not match REPR and DATA
+PASS X22  Stream starts with VALUE, not HELLO
+PASS X23  Invalid UTF-8 in PROV op
+PASS X24  Backward sense on an operation other than linalg.solve
+PASS X25  AFFINE on a float element type
+PASS X26  Block dimension 0
+PASS X27  Second HELLO in a file stream
+PASS X28  Trailing byte after BOUND's fixed part does not form a record
+PASS X29  Session stream: VALUE before SELECT fixes the version
+PASS X30  Session stream: SELECT chooses an eca.xf version this decoder does not read
+PASS X31  OFFER versions not in increasing order
+PASS X32  Unknown element type code 99
+PASS R01  After transforming a VALUE (e.g. re-encoding f64 as f32), keep unknown copy-safe children (0x7F) and drop unknown not-copy-safe ones (0x7D, 0x79)
+TOTAL 78/78 passed

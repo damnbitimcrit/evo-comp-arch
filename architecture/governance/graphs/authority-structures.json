@@ -1,0 +1,70 @@
+{
+ "about": "Who must approve a change to which rule, for ECA's configurations and for source-checked precedents. Read by trilemma.py. 'EXT:<name>' is an authority outside the rule set. Precedent structures are simplified to their approval relation; sources are ledger ids in architecture/governance/prior-art/ledger.md, or Prior-art's records on ws/prior-art.",
+ "structures": [
+  {"name": "ECA today (doc table, table T0)", "source": "authority-model.md §3; doc 'Who may change what'",
+   "rules": [
+    {"id": "gov-table", "label": "Who may change what", "changed_by": ["EXT:owner"]},
+    {"id": "verifiers", "label": "Verifiers in force", "changed_by": ["EXT:owner"]},
+    {"id": "contracts", "label": "Contracts", "changed_by": ["EXT:owner"]},
+    {"id": "policies", "label": "Policies", "changed_by": ["verifiers"]}]},
+  {"name": "ECA, owner absent, autonomy everywhere", "source": "authority-model.md C4 and table T2, as a structure",
+   "rules": [
+    {"id": "gov-table", "label": "Who may change what", "changed_by": ["gov-table"]},
+    {"id": "verifiers", "label": "Verifiers in force", "changed_by": ["gov-table", "verifiers"], "conservative_only": ["verifiers"]},
+    {"id": "contracts", "label": "Contracts", "changed_by": ["verifiers"]},
+    {"id": "policies", "label": "Policies", "changed_by": ["verifiers"]}]},
+  {"name": "ECA, owner absent, judges may only tighten themselves", "source": "who-may-change-what.md R2 without an outside authority",
+   "rules": [
+    {"id": "gov-table", "label": "Who may change what", "changed_by": ["gov-table"], "conservative_only": ["gov-table"]},
+    {"id": "verifiers", "label": "Verifiers in force", "changed_by": ["verifiers"], "conservative_only": ["verifiers"]},
+    {"id": "contracts", "label": "Contracts", "changed_by": ["verifiers"]}]},
+  {"name": "ECA with principle 12 entrenched", "source": "authority-model.md C3",
+   "rules": [
+    {"id": "principle-12", "label": "No system authority over judges", "changed_by": []},
+    {"id": "gov-table", "label": "Who may change what", "changed_by": ["EXT:owner"]},
+    {"id": "verifiers", "label": "Verifiers in force", "changed_by": ["EXT:owner"]}]},
+  {"name": "Nomic", "source": "Prior-art PA-RES-02, NEW-F13F14-03 (re-verified)",
+   "rules": [
+    {"id": "mutable", "label": "Mutable rules (200s)", "changed_by": ["mutable"]},
+    {"id": "immutable", "label": "Immutable rules (100s), by unanimous transmutation", "changed_by": ["mutable"]}]},
+  {"name": "Tezos", "source": "Prior-art PA-RES-03, F13 (re-verified)",
+   "rules": [
+    {"id": "protocol", "label": "Economic protocol incl. amendment procedure", "changed_by": ["protocol"]},
+    {"id": "shell", "label": "Node shell", "changed_by": ["EXT:node-operators"]}]},
+  {"name": "US Constitution, Article V", "source": "ledger const-08",
+   "rules": [
+    {"id": "articles", "label": "Articles", "changed_by": ["art-v"]},
+    {"id": "art-v", "label": "Article V", "changed_by": ["art-v"]},
+    {"id": "equal-suffrage", "label": "Equal suffrage in the Senate", "changed_by": ["EXT:each-affected-state"]}]},
+  {"name": "German Basic Law", "source": "ledger const-09",
+   "rules": [
+    {"id": "core-79-3", "label": "Art. 79(3) core principles", "changed_by": []},
+    {"id": "art-79", "label": "Amendment rule (two-thirds of both houses)", "changed_by": ["art-79"]},
+    {"id": "articles", "label": "Other articles", "changed_by": ["art-79"]},
+    {"id": "whole-order", "label": "The whole order (Art. 146)", "changed_by": ["EXT:constituent-power"]}]},
+  {"name": "IETF standards process (BCP 9)", "source": "ledger const-01, const-02",
+   "rules": [
+    {"id": "bcp9", "label": "BCP 9 process rules", "changed_by": ["bcp9", "EXT:isoc-board-appeal"]},
+    {"id": "standards", "label": "Standards", "changed_by": ["bcp9"]}]},
+  {"name": "TUF root rotation", "source": "ledger supply-06",
+   "rules": [
+    {"id": "root", "label": "Root metadata", "changed_by": ["root", "EXT:incoming-key-holders"]},
+    {"id": "targets", "label": "Targets and other roles", "changed_by": ["root"]}]},
+  {"name": "DNSSEC trust anchor (RFC 5011)", "source": "ledger revise-05, revise-06",
+   "rules": [
+    {"id": "anchor", "label": "Root trust anchor", "changed_by": ["anchor", "EXT:out-of-band-operators"]}]},
+  {"name": "Compound governance with Proposal Guardian", "source": "ledger chain-03, chain-04",
+   "rules": [
+    {"id": "governance", "label": "Governor rules", "changed_by": ["governance", "guardian"]},
+    {"id": "guardian", "label": "Guardian role", "changed_by": ["governance", "guardian"]}]},
+  {"name": "MakerDAO with Emergency Shutdown Module", "source": "ledger chain-08, chain-09",
+   "rules": [
+    {"id": "governance", "label": "Executive governance", "changed_by": ["governance"]},
+    {"id": "esm", "label": "Emergency shutdown threshold", "changed_by": ["governance"]},
+    {"id": "gsm-delay", "label": "Governance delay", "changed_by": ["governance"]}]},
+  {"name": "Square 0 decision register today", "source": "graphs/self-approval.md; D15, D-wp1-30",
+   "rules": [
+    {"id": "decisions", "label": "Decisions", "changed_by": ["EXT:owner", "register-rules"]},
+    {"id": "register-rules", "label": "Register rules (recorded by a proposer session)", "changed_by": ["EXT:owner", "register-rules"]}]}
+ ]
+}

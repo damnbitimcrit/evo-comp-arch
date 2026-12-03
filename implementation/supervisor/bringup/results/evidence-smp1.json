@@ -1,0 +1,178 @@
+{
+ "argv": [
+  "qemu-system-riscv64",
+  "-M",
+  "virt",
+  "-cpu",
+  "rv64,h=true",
+  "-smp",
+  "1",
+  "-m",
+  "512M",
+  "-nographic",
+  "-bios",
+  "/usr/lib/riscv64-linux-gnu/opensbi/generic/fw_jump.bin",
+  "-kernel",
+  "/home/user/build/xvisor/xvisor/build/vmm.bin",
+  "-initrd",
+  "/home/user/build/xvisor/xvisor/build/disk.img",
+  "-append",
+  "vmm.bootcmd=\"vfs mount initrd /;vfs run /boot.xscript;vfs cat /system/banner.txt\"",
+  "-monitor",
+  "unix:/home/user/build/xvisor/runs/qemu-monitor.sock,server,nowait"
+ ],
+ "smp": 1,
+ "mem": "512M",
+ "loadavg_start": 1.490234375,
+ "loadavg_end": 1.53125,
+ "qemu_start_to_xvisor_prompt_s": 1.9486739579999721,
+ "kick_to_linux_first_line_s": 0.19676548600000388,
+ "kick_to_guest_shell_s": 3.9055837019998307,
+ "kick_to_init_askfirst_s": 3.864712440999938,
+ "autoexec_to_linux_first_line_s": 0.1680221359999905,
+ "qemu_hart0_samples": [
+  {
+   "V": "1",
+   "pc": "000000000004ac0c",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b6cac",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "000000000005230c",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "000000000004e654",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b4af4",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200100",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "000000000004de10",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "000000000004e034",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000104f0",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200100",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "000000000004daae",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b8a32",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "0",
+   "pc": "00000000100234ec",
+   "mstatus": "0000000a000040a0",
+   "hstatus": "0000000200200080",
+   "satp": "a0000000000802fc"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000486dc",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "0000000000050a96",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b893c",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "000000000004df5e",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "0000000000050ac0",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b8e42",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000bbae8",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200100",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000bbb16",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002d000000824cd"
+  },
+  {
+   "V": "1",
+   "pc": "00000000000b8e42",
+   "mstatus": "0000000a000040a2",
+   "hstatus": "0000000200200000",
+   "satp": "a002e000000824bf"
+  }
+ ],
+ "qemu_hart0_V1_fraction": 0.95,
+ "ok": true,
+ "log": "/home/user/build/xvisor/runs/boot-evidence-smp1.log"
+}

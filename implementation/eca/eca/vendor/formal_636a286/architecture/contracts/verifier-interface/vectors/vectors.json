@@ -1,0 +1,640 @@
+{
+ "contract": "eca.verifier",
+ "revision": "1.0.0-draft.1",
+ "generated_by": "architecture/contracts/verifier-interface/ref/gen_vectors.py",
+ "vectors": [
+  {
+   "id": "F01",
+   "category": "document",
+   "description": "Linear-solve verifier with three checks (backward certified O(n^2), forward certified O(n^3), forward modelled O(n^2))",
+   "document": {
+    "contract": "eca.verifier",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "22222222222222222222222222222222",
+    "name": "solve-residual-f64",
+    "implementation": {
+     "lineage": "sq0-harness-verifiers",
+     "version": "0.1"
+    },
+    "trust_domain": "local",
+    "checks": [
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "backward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-rigal-gaches",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 4,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 3,
+          "pow": {
+           "n": 3
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs",
+       "factorization"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 10,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": true
+   }
+  },
+  {
+   "id": "F02",
+   "category": "document",
+   "description": "Check without its precision (audit B4 makes it mandatory)",
+   "document": {
+    "contract": "eca.verifier",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "22222222222222222222222222222222",
+    "name": "solve-residual-f64",
+    "implementation": {
+     "lineage": "sq0-harness-verifiers",
+     "version": "0.1"
+    },
+    "trust_domain": "local",
+    "checks": [
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "backward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-rigal-gaches",
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 4,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 3,
+          "pow": {
+           "n": 3
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs",
+       "factorization"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 10,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "F03",
+   "category": "document",
+   "description": "Unknown member in a check (must-understand)",
+   "document": {
+    "contract": "eca.verifier",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "22222222222222222222222222222222",
+    "name": "solve-residual-f64",
+    "implementation": {
+     "lineage": "sq0-harness-verifiers",
+     "version": "0.1"
+    },
+    "trust_domain": "local",
+    "checks": [
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "backward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-rigal-gaches",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 4,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      },
+      "trusts_producer": true
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 3,
+          "pow": {
+           "n": 3
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs",
+       "factorization"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 10,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_UNKNOWN_CRITICAL"
+   }
+  },
+  {
+   "id": "F04",
+   "category": "document",
+   "description": "Method neither registered nor x- prefixed",
+   "document": {
+    "contract": "eca.verifier",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "22222222222222222222222222222222",
+    "name": "solve-residual-f64",
+    "implementation": {
+     "lineage": "sq0-harness-verifiers",
+     "version": "0.1"
+    },
+    "trust_domain": "local",
+    "checks": [
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "backward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "eyeball",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 4,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 3,
+          "pow": {
+           "n": 3
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs",
+       "factorization"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 10,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "F05",
+   "category": "document",
+   "description": "Unknown bound kind in certifies",
+   "document": {
+    "contract": "eca.verifier",
+    "version": {
+     "major": 1,
+     "label": "draft.1"
+    },
+    "id": "22222222222222222222222222222222",
+    "name": "solve-residual-f64",
+    "implementation": {
+     "lineage": "sq0-harness-verifiers",
+     "version": "0.1"
+    },
+    "trust_domain": "local",
+    "checks": [
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "backward",
+       "kind": "approximately",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-rigal-gaches",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 4,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "certified",
+      "method": "residual-approx-inverse",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 3,
+          "pow": {
+           "n": 3
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     },
+     {
+      "op": "linalg.solve",
+      "certifies": {
+       "sense": "forward",
+       "kind": "abs",
+       "norm": "max",
+       "gran": "tensor"
+      },
+      "derivation": "modelled",
+      "method": "residual-condition-estimate",
+      "precision": {
+       "etype": "f64",
+       "u": 1.1102230246251565e-16
+      },
+      "needs": [
+       "inputs",
+       "factorization"
+      ],
+      "cost_model": {
+       "time_ns": {
+        "terms": [
+         {
+          "coef": 10,
+          "pow": {
+           "n": 2
+          }
+         }
+        ]
+       },
+       "kind": "upper",
+       "provenance": "claimed"
+      }
+     }
+    ]
+   },
+   "expect": {
+    "ok": false,
+    "error": "E_SCHEMA"
+   }
+  },
+  {
+   "id": "I01",
+   "category": "independence",
+   "description": "different lineages: independent",
+   "verifier_lineage": "sq0-harness-verifiers",
+   "producer_lineage": "sq0-ref-impl-emulators",
+   "self_check": false,
+   "expect": true
+  },
+  {
+   "id": "I02",
+   "category": "independence",
+   "description": "same lineage, different ids: not independent",
+   "verifier_lineage": "sq0-ref-impl-emulators",
+   "producer_lineage": "sq0-ref-impl-emulators",
+   "self_check": false,
+   "expect": false
+  },
+  {
+   "id": "I03",
+   "category": "independence",
+   "description": "a self-check is never independent (Rule 3.1)",
+   "verifier_lineage": "anything",
+   "producer_lineage": "something-else",
+   "self_check": true,
+   "expect": false
+  }
+ ]
+}
