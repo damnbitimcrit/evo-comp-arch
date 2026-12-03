@@ -19,4 +19,4 @@ This directory keeps measurements, reproductions, failed runs and unresolved fin
 
 Failed experiments remain in the record. Corrections use a new record with `supersedes` to preserve the original result.
 
-This is a public snapshot: some records are redacted or kept private. [Public snapshot](../PUBLIC-SNAPSHOT.md) says which, and where the public evidence stops.
+Some records here are redacted stubs, and some cited records are not in this repository. [Redacted and private references](../PUBLIC-SNAPSHOT.md#redacted-and-private-references) explains how to read them.
