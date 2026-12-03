@@ -12,3 +12,15 @@ Square 0's implementation is experimental. The [architecture overview](../ARCHIT
 | Cross-device computing and physical engines | Proposed | Computational Accumulation remains architecture research. See the [exploration scope](../architecture/decisions/D-wp1-27-accumulation-exploration-scope.md) and [hardware build plan](../ARCHITECTURE.md#three-phase-three-gate-build-plan). |
 
 Use the component guides for setup and reproduction. Independent verification is scoped to the artifact, conditions and failure modes named in its evidence. See the [evidence index](../evidence/README.md) and [licensing and upstream credits](../LICENSING.md).
+
+## Run the host tests
+
+The trit5 host tests exercise the C packing library and its Python reference. They require GCC, GNU Make, and Python 3. From the repository root, run:
+
+```sh
+make -C implementation/trit5 test-python test-host
+```
+
+On Ubuntu 24.04 with GCC 13.3 and Python 3.13, the rerun passed 3,045 Python checks and 39,463 C checks. The C and Python reference dumps matched across all 1,885 lines. See M-wp1-0005, M-wp1-0001, and M-wp1-0003 in the [measurement log](../evidence/measurement-log/wp1.jsonl).
+
+The [trit5 guide](trit5/README.md#build-and-test) covers the RISC-V and llama.cpp interoperability tests and their prerequisites.
