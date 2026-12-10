@@ -1,6 +1,6 @@
 # Evidence
 
-This directory keeps measurements, reproductions, failed runs and unresolved findings with their conditions. A passing test is evidence for the mechanism and configuration it exercised. Most reviews and reruns recorded here were made by agents of one model family, and none of them is independent validation. [Project status](../STATUS.md) summarizes what the evidence establishes, including later private results.
+This directory keeps measurements, reproductions, failed runs and unresolved findings with their conditions. A passing test is evidence for the mechanism and configuration it exercised. Most reviews and reruns recorded here were made by agents of one model family. They establish reproduction, independent-method checks and proofs where cited, not external validation. [Project status](../STATUS.md) summarizes what the evidence establishes, including later private results.
 
 | Area | Contents |
 | --- | --- |

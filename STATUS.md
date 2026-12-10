@@ -2,7 +2,7 @@
 
 This page summarizes the state of the project's private development repository at revision `01c73ff`, as recorded on 2026-12-10. The files in this public repository come from an earlier revision, `8b577b9`. Most of the code, results and records behind the later state described here have not yet been reviewed for publication and are not in this repository. [Public snapshot](PUBLIC-SNAPSHOT.md) explains the boundary. Identifiers such as decision IDs (`D-…`) and campaign IDs (`C…`) may refer to private records.
 
-ECA consists of separately functioning prototypes, draft specifications and recorded experiments. No run has yet combined the contract layer, coordinator, verification, supervisor and recovery, and every engine is emulated in software or under QEMU. No capability has been independently validated or qualified. The reviews and reruns behind these results were carried out by agents of one model family under the project owner's direction.
+ECA consists of separately functioning prototypes, draft specifications and recorded experiments. No run has yet combined the contract layer, coordinator, verification, supervisor and recovery, and every engine is emulated in software or under QEMU. No capability has been externally validated or qualified; individual results are reproduced, checked by independent methods or proved within stated models, as noted below. The reviews and reruns behind these results were carried out by agents of one model family under the project owner's direction.
 
 Development is organized in six workstreams, all of which stopped on 2026-12-10 with recorded closeout state; each resumes on the owner's authorization. A seventh, the Demonstration workstream, is planned to integrate the components and has not started.
 
@@ -17,7 +17,15 @@ Each capability is classified by the strongest evidence that exists for it. The 
 | Proposed specification | An unreleased draft, possibly with reference code, conformance vectors and bounded model checks | Adoption or release |
 | Implemented | Code exists and runs in the stated configuration | That it achieves the intended property |
 | Demonstrated | A recorded experiment showed the behavior under stated conditions. Negative results are reported at the same level | A general property, or behavior outside those conditions |
-| Independently validated or qualified | A party independent of the producer checked the result, or it passed preregistered qualification criteria | Absolute correctness. Results stay relative to their assumptions, fault model and evidence scope |
+| Externally validated or qualified | A party outside the project and its reviewing model family checked the result, or the result passed preregistered qualification criteria | Absolute correctness. Results stay relative to their assumptions, fault model and evidence scope |
+
+Below external validation, a result can carry three further kinds of evidence. They are checks made within the project, mostly by agents of one model family, and each is cited where it exists.
+
+| Evidence | Meaning | Examples in the record |
+| --- | --- | --- |
+| Reproduction | A recorded rerun obtained the same result under the recorded configuration | The public test reruns (`M-publication-0001` to `0007`); formal's re-runs of its computed claims; the evolution demonstration's identical transcripts across runs |
+| Independent method | A method that shares no implementation with the one under test confirmed the result | Blind Go and JavaScript implementations of `eca.xf`; the coordinator and lifecycle models checked by TLC and by separate Python explorers; authority models agreeing across three encodings; exact-arithmetic oracles for the numerical verifiers |
+| Proof or exhaustive check | A mathematical argument, or exhaustive checking within stated bounds, establishes the result within its model and trusted base | Written proofs of the uncertainty specification's composition rules and theorems; bounded TLC model checks; ProVerif analysis of the exchange-format authentication proposal |
 
 Where a capability is incomplete, deferred or not implemented, its entry says so.
 

@@ -1,6 +1,6 @@
 # Implementation
 
-Square 0's implementation is experimental. The [architecture overview](../ARCHITECTURE.md) describes the target, and [project status](../STATUS.md) defines the maturity levels used below. The maturity column reflects the private development repository at `01c73ff` (2026-12-10). The linked guides come from this snapshot's earlier revision and may describe an earlier state. Each result applies to its documented configuration. The components run separately, and none has been independently validated or qualified.
+Square 0's implementation is experimental. The [architecture overview](../ARCHITECTURE.md) describes the target, and [project status](../STATUS.md) defines the maturity levels used below. The maturity column reflects the private development repository at `01c73ff` (2026-12-10). The linked guides come from this snapshot's earlier revision and may describe an earlier state. Each result applies to its documented configuration. The components run separately, and none has been externally validated or qualified.
 
 | Component | Maturity | Scope and evidence |
 | --- | --- | --- |
