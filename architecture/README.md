@@ -1,6 +1,6 @@
 # Architecture
 
-The [architecture overview](../ARCHITECTURE.md) describes the contract layer, lifecycle, adaptive collaboration, supervisor and build gates. Implementation status is tracked in the [implementation guide](../implementation/README.md).
+The [architecture overview](../ARCHITECTURE.md) describes the contract layer, lifecycle, adaptive collaboration, supervisor and build gates. Implementation status is tracked in the [implementation guide](../implementation/README.md), and the maturity of each capability in [project status](../STATUS.md). The contract and specification texts are unreleased drafts; decisions in the register govern design and reporting, and are not implementations.
 
 | Area | Contents |
 | --- | --- |

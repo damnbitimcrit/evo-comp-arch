@@ -16,6 +16,8 @@ PUBLIC-SNAPSHOT.md:
   description: "Source revision, reproduction requirements, and redaction conventions for the public Square 0 repository."
 README.md:
   description: "Square 0 is a research project developing the Evolvable Computing Architecture (ECA) to study adaptive execution, fault recovery, and contract evolution."
+STATUS.md:
+  description: "Maturity of each ECA capability by evidence, integration state, the six workstreams and planned Demonstration, adopted principles and roadmap."
 architecture/README.md:
   description: "Index of ECA contracts, specifications, decision and limits registers, governance models and proposals, with research direction and Step 0 review links."
 architecture/contracts/README.md:
@@ -420,7 +422,7 @@ evidence/scripts/formal_xf_economy/extensibility/README.md:
 evidence/workloads/README.md:
   description: "Workload sets linsys-dev-v1 and linsys-heldout-v1, and the SHA-256 commit-reveal procedure for held-out sets with its threat model and limits."
 implementation/README.md:
-  description: "Maturity label and evidence links per component: RISC-V guest bring-up, Ring −1 supervisor, trit5, ECA reference, harness, proposed cross-device engines."
+  description: "Maturity and evidence links per component: guest bring-up, Ring −1 supervisor, trit5, ECA reference, harness, evolution demonstration, cross-device vision."
 implementation/eca/DESIGN.md:
   description: "Decisions every component of the Python/NumPy ECA prototype builds on: contract revisions, eca.xf boundaries, emulators, bounds, verifiers, coordinator."
 implementation/eca/eca/coordinator/README.md:

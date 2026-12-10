@@ -1,6 +1,6 @@
 # ECA architecture
 
-These diagrams describe the target architecture and build plan. The [implementation guide](implementation/README.md) records prototype maturity and demonstrated behavior. The [evidence index](evidence/README.md) links results, limitations and unresolved findings.
+These diagrams describe the target architecture and build plan, not an implemented system. [Project status](STATUS.md) records which parts exist and the evidence for each, and the [implementation guide](implementation/README.md) records prototype maturity and demonstrated behavior. The [evidence index](evidence/README.md) links results, limitations and unresolved findings.
 
 ## Contract waist
 

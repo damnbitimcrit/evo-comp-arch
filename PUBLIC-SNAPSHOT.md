@@ -2,6 +2,8 @@
 
 The public repository began at `4986a3f` on 2026-12-03, from `sq0` revision `8b577b9`. References to `damnbitimcrit/sq0` identify the private development repository. See [Licensing and credits](LICENSING.md) for component terms and upstream notices.
 
+[Project status](STATUS.md) summarizes the private repository at `01c73ff` (2026-12-10). The files here remain those of `8b577b9`. Later code, results and records are not included, among them the evolution demonstration, the supervisor's rollback and recovery experiments, and later verification campaigns.
+
 ## Evidence and reproduction
 
 The [implementation guide](implementation/README.md) links to setup and tests. The [evidence index](evidence/README.md) covers measurements, failed runs, counterexamples, and the configurations they apply to.
@@ -23,3 +25,4 @@ Additional exclusions:
 - Repository access, signing, and hidden-test custody details.
 - Raw prior-art records containing copied abstracts or contact data.
 - Files with unresolved publication status.
+- Material added to the private repository after `8b577b9`, pending publication review.
