@@ -22,7 +22,7 @@
   // Code blocks and tables wider than the page scroll sideways; give those a tab stop so
   // they can be scrolled from the keyboard (WCAG 2.1.1).
   function keyboardScrollers() {
-    document.querySelectorAll("main pre, main table").forEach(function (el) {
+    document.querySelectorAll("main pre, main table, main div.mermaid").forEach(function (el) {
       if (el.scrollWidth > el.clientWidth + 1) el.setAttribute("tabindex", "0");
       else if (el.getAttribute("tabindex") === "0") el.removeAttribute("tabindex");
     });
@@ -59,8 +59,11 @@
 </style>
 
 {% if content contains "language-mermaid" %}
-<!-- Render ```mermaid blocks as diagrams, as GitHub does. -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.17.2/mermaid.min.js" integrity="sha512-vVGqEG+fvZZAmwA11LG1aLNuXQnraqZPVkL17zv1/0qDtAmoPl70hXI6oZZI4IL57LgjerTteCCpTs1pKIWLmw==" crossorigin="anonymous"></script>
+<!-- Render ```mermaid blocks as diagrams, as GitHub does: GitHub's viewer runs Mermaid 12
+     with its defaults (ELK layout, "neo" look, labels wrapped at 120px) and sets only the
+     options passed to initialize below. The site has a light theme only, so diagrams use
+     Mermaid's default theme, as GitHub does in light mode. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/12.3.0/mermaid.min.js" integrity="sha512-CaEn6DWYJ1MM0mFAT9nvJzd3z5gPsXTM7wzprb8wx615WzTnTSrGrbKkZUqe1s24lpW27X4HlIrSFvQm/ykqZA==" crossorigin="anonymous"></script>
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     if (!window.mermaid) return;
@@ -70,8 +73,31 @@
       diagram.textContent = code.textContent;
       code.parentNode.replaceWith(diagram);
     });
-    mermaid.initialize({ startOnLoad: false });
-    mermaid.run();
+    mermaid.initialize({
+      startOnLoad: false,
+      theme: "default",
+      flowchart: { diagramPadding: 48 },
+      sequence: { diagramMarginY: 40 },
+      gantt: { useWidth: 1200 },
+      pie: { useWidth: 1200 }
+    });
+    // Mermaid fits each diagram to the column width. On narrow screens a wide diagram is
+    // kept at three quarters of its natural size or more and scrolls sideways instead,
+    // where GitHub's viewer offers zoom controls.
+    mermaid.run().then(function () {
+      document.querySelectorAll("div.mermaid > svg").forEach(function (svg) {
+        var width = svg.viewBox.baseVal && svg.viewBox.baseVal.width;
+        if (width) svg.style.minWidth = Math.round(width * 0.75) + "px";
+      });
+      keyboardScrollers();
+    });
   });
 </script>
+<style>
+  .markdown-body div.mermaid { margin-bottom: 16px; overflow-x: auto; }
+  .markdown-body div.mermaid > svg { display: block; margin: 0 auto; }
+  /* Labels are measured in the page, so they must not inherit the page's box sizing or word
+     breaking (.markdown-body), which GitHub's viewer frame does not apply either. */
+  .markdown-body div.mermaid * { box-sizing: content-box; overflow-wrap: normal; }
+</style>
 {% endif %}
