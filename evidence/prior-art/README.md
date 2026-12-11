@@ -1,6 +1,6 @@
 # Prior art
 
-Owned by the prior-art workstream (tag `prior-art`, branch `ws/prior-art`). This folder turns the design doc's references and novelty claims into a ledger with source, verification and coverage status.
+This folder turns the design doc's references and novelty claims into a ledger with source, verification and coverage status.
 
 **Public snapshot.** The claims ledger (`claims.jsonl`, `claims.md`), the research agents' raw outputs (`raw/`) and the workflow scripts (`workflows/`) are kept in the project's private repository: the ledger describes unresolved upstream issues, the raw outputs hold copied abstracts and contact data, and the workflow scripts are agent prompts. The summaries in this folder are public. Where they cite a ledger record (`PA-…`, `F…`, `W-…`, `NEW-…`), the record is not public, and the Rebuild commands below need the private inputs.
 

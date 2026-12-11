@@ -3,9 +3,8 @@
 The documentation site at https://damnbitimcrit.github.io/evo-comp-arch/ is built from
 `main` by GitHub's classic Pages build ("pages build and deployment": the github-pages
 gem, Jekyll 3.10). This file records how the site is checked, decisions about it, and
-what is still open. It is in `.github/`, which the site does not publish. Written by the
-publishing session on 2026-12-02 and updated on 2026-12-03; update it when an item
-changes.
+what is still open. It is in `.github/`, which the site does not publish. Written on
+2026-12-02 and updated on 2026-12-03; update it when an item changes.
 
 **Moved 2026-12-03.** The site was first published from the development repository at
 `/sq0/`. That repository is now private and its site no longer serves. This repository
@@ -22,7 +21,7 @@ site, which had more pages; the checks themselves are unchanged.
 | `_includes/` | Search metadata (`seo.html`), source links, header, footer, folder list, scripts and styles (`head-custom.html`) |
 | `_data/seo.yml` | Per-page search titles and descriptions |
 | `_pages/` | List of all pages (`contents.html`), 404 page |
-| `.github/scripts/check_pages.py`, `.github/workflows/pages-check.yml` | The Pages check, run on every push and pull request on every branch |
+| `.github/scripts/check_pages.py`, `.github/workflows/pages-check.yml` | The Pages check, run on every push and pull request |
 | `google755a4910301f5e6c.html` | Search Console HTML-file verification, served at the site root; must stay unchanged |
 | `.gitattributes` | Which files count in the repository's language statistics (not part of the site) |
 
@@ -31,10 +30,10 @@ site, which had more pages; the checks themselves are unchanged.
 The Pages check (CI) runs `check_pages.py` before and after a build with the same builder
 Pages uses. Its docstring lists what it checks. Problems fail the job; missing
 descriptions, shared titles, empty table header cells and skipped heading levels are
-warnings, so that engineering branches adding documents are not blocked.
+warnings, so that changes adding documents are not blocked.
 
-Run by the publishing session for its own deployments; not in CI, so nothing repeats
-them automatically:
+Run manually before and after deployments; not in CI, so nothing repeats them
+automatically:
 
 - Accessibility: axe-core 4.10.2 in Chromium (Playwright 1.63), rules tagged WCAG 2.0,
   2.1 and 2.2 A and AA plus best practices, on every built page at 1280 px width; and a

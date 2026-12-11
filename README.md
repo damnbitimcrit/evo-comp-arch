@@ -4,7 +4,7 @@ Square 0 is a research project developing the Evolvable Computing Architecture (
 
 ## Current state
 
-The repository contains draft contracts and checked models, a Python coordinator with emulated engines, a numerical verification and benchmarking harness, and a C library for ternary packing. An unmodified Linux guest booted to a shell under Xvisor on RISC-V emulated by QEMU. In the private repository, one operation, a linear solve on development workloads, now runs end to end through the coordinator, the harness's verifier and the formal workstream's reference predicate and codec. The supervisor and the evolution demonstration are not yet connected to that path, and no component has been externally validated. [Project status](STATUS.md) gives the maturity of each capability, the state of development and the plan. The implementation and evidence guides describe the tested configurations, failed runs, and remaining verification limits.
+The repository contains draft contracts and checked models, a Python coordinator with emulated engines, a numerical verification and benchmarking harness, and a C library for ternary packing. An unmodified Linux guest booted to a shell under Xvisor on RISC-V emulated by QEMU. In the private repository, one operation, a linear solve on development workloads, now runs end to end through the coordinator, the harness's verifier and the formal specifications' reference predicate and codec. The supervisor and the evolution demonstration are not yet connected to that path, and no component has been externally validated. [Project status](STATUS.md) gives the maturity of each capability, the integration results and the plan. The implementation and evidence guides describe the tested configurations, failed runs, and remaining verification limits.
 
 ## Research objectives
 
@@ -14,7 +14,7 @@ Computational Accumulation explores combining owner-authorized devices into a pe
 
 ## Start here
 
-- [Project status](STATUS.md): capability maturity, workstreams, adopted principles and development plan.
+- [Project status](STATUS.md): capability maturity, the integrated path, adopted principles and development plan.
 - [Architecture overview](ARCHITECTURE.md): the contract layer, contract lifecycle, collaboration loop, supervisor and build plan, with diagrams.
 - [Contracts, specifications and decisions](architecture/README.md).
 - [Implementation guide](implementation/README.md): the maturity of each component, with links to setup and test instructions.

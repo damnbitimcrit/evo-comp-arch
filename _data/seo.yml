@@ -17,7 +17,7 @@ PUBLIC-SNAPSHOT.md:
 README.md:
   description: "Square 0 is a research project developing the Evolvable Computing Architecture (ECA) to study adaptive execution, fault recovery, and contract evolution."
 STATUS.md:
-  description: "Maturity of each ECA capability by evidence, the integrated linear-solve path and its results, seven workstreams, adopted principles and roadmap."
+  description: "Maturity of each ECA capability by evidence, the integrated linear-solve path and its results, adopted principles and a roadmap by technical dependency."
 architecture/README.md:
   description: "Index of ECA contracts, specifications, decision and limits registers, governance models and proposals, with research direction and Step 0 review links."
 architecture/contracts/README.md:
@@ -48,16 +48,6 @@ architecture/contracts/verifier-interface/CHANGELOG.md:
   description: "Revision history of the eca.verifier interface contract: one entry, 1.0.0-draft.1 (wire label draft.1), the first draft, dated 2026-11-30."
 architecture/contracts/verifier-interface/SPEC.md:
   description: "Minimal experimental draft 1.0.0-draft.1 of eca.verifier: verifier descriptors, bounds a verifier establishes, lineage-based independence, method registry."
-architecture/coordination/README.md:
-  description: "D15 convention for per-workstream coordination files with dated Needs, Offers, Discoveries and Unification opportunities sections; set up by WP1."
-architecture/coordination/exp-framework.md:
-  description: "exp-framework's needs, offers and findings: Gate 1 harness requests, measurement log and linear-solve verifier, and negative results listed first."
-architecture/coordination/formal.md:
-  description: "formal's requests to other workstreams, its experimental contract drafts, and same-family model checks of wp1 state machines, labelled hypotheses."
-architecture/coordination/prior-art.md:
-  description: "prior-art's entries: citation checks, version pins, llm.asm Phase 06 licences, CVA6 H-extension status, patent landscape and D-prior-art-01 to -07 index."
-architecture/coordination/ref-impl.md:
-  description: "ref-impl's needs, offers and findings from Python emulated engines; negative result: the analog seed saved an iteration in 3 of 1,320 paired problems."
 architecture/decisions/D-exp-framework-01-gate1-hypervisor-state-faults.md:
   description: "Approved: faults injected into hypervisor state (HS mode, hypervisor memory) form a separate resilience investigation, outside the Gate 1 predicate."
 architecture/decisions/D-exp-framework-02-gate1-qemu-gdbstub-injection.md:
@@ -207,9 +197,9 @@ architecture/decisions/D23-validate-cow-before-rollback.md:
 architecture/decisions/D24-reconciliation-categories.md:
   description: "Decision approved 2026-11-30: reconciliation reports separate confirmed from mitigated defects; confirming a vulnerability exists does not resolve it."
 architecture/decisions/README.md:
-  description: "Decision register index: one file per decision, the D-<tag>-NN identifier scheme, allowed status values, and a branch index of D01–D24 and later decisions."
+  description: "Decision register index: one file per decision, the D-<tag>-NN identifier scheme, allowed status values, and former identifiers of renumbered decisions."
 architecture/governance/README.md:
-  description: "Recursive evolution workstream README: research questions Q1–Q3 on frozen layers, self-approval and trust revision, a contents table and test commands."
+  description: "Recursive evolution research: questions Q1–Q3 on frozen layers, self-approval and trust revision, a contents table and test commands."
 architecture/governance/authority-model.md:
   description: "eca.gov.authority 1.0.0-draft.1, proposed, not adopted: who may pass each eca.meta gate. After review its configurations are illustrations, not evidence."
 architecture/governance/experiments/p1/PREREGISTRATION.md:

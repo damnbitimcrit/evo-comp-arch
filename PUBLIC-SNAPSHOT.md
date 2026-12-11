@@ -2,7 +2,7 @@
 
 The public repository began at `4986a3f` on 2026-12-03, from `sq0` revision `8b577b9`. References to `damnbitimcrit/sq0` identify the private development repository. See [Licensing and credits](LICENSING.md) for component terms and upstream notices.
 
-[Project status](STATUS.md) summarizes the private repository at `44b4fff` (2026-12-11). The files here remain those of `8b577b9`. Later code, results and records are not included, among them the Demonstration workstream's integration layer and records, the evolution demonstration, the supervisor's rollback and recovery experiments, and later verification campaigns.
+[Project status](STATUS.md) summarizes the private repository at `44b4fff` (2026-12-11). The files here remain those of `8b577b9`. Later code, results and records are not included, among them the integration layer and its records, the evolution demonstration, the supervisor's rollback and recovery experiments, and later verification campaigns.
 
 ## Evidence and reproduction
 
@@ -21,7 +21,7 @@ Held-out workloads are represented by [commitments](evidence/workloads/README.md
 Additional exclusions:
 
 - Unresolved upstream findings and disclosure records, including the design audit, WP1 reports, and claims ledger.
-- Internal prompts, workflows, handoff notes, and raw review records.
+- Internal prompts, workflows, coordination and handoff notes, and raw review records.
 - Repository access, signing, and hidden-test custody details.
 - Raw prior-art records containing copied abstracts or contact data.
 - Files with unresolved publication status.

@@ -1,6 +1,6 @@
 # ECA reference implementation: design
 
-Workstream `ref-impl`, branch `ws/ref-impl`. This file fixes the decisions every
+This file fixes the decisions every
 component builds on. The architecture lives in `architecture/`; this is one
 vehicle for it, and every vehicle limit is labelled as a **prototype limit**.
 
@@ -256,10 +256,7 @@ Clopper–Pearson intervals. Benchmarks run with `OPENBLAS_NUM_THREADS=1`.
 
 ## 11. Rules for every contributor (human or agent)
 
-- Write only under `implementation/eca/` (and the session's own evidence and
-  proposal files, which the session lead writes).
 - Never edit `eca/vendor/`. Never read `evidence/workloads/held-out/`.
-- Do not commit; the session lead commits.
 - Tests live in `tests/test_<component>.py` and must pass with
   `cd implementation/eca && python3 -m pytest -q`.
 - **Known failures.** Six tests fail at the public repository's `6a992a3` in

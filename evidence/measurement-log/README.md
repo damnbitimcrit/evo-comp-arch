@@ -4,7 +4,7 @@ Every claim about speed, energy, accuracy or overhead in Square 0 needs an entry
 
 ## Ownership
 
-**Status: schema v1, Experimental.** The Experimental framework workstream (`exp-framework`) owns the schema and its tools from 2026-11-30. The lead workstream introduced v0 on that date to start collecting measurements.
+**Status: schema v1, Experimental.** Schema v0 was introduced on 2026-11-30 to start collecting measurements; v1 and its tools are maintained with the experimental harness.
 
 **One file per workstream.** Append to the workstream’s `<tag>.jsonl`, such as `lead.jsonl` or `ref-impl.jsonl`. The log combines these files.
 

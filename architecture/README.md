@@ -18,4 +18,4 @@ Computational Accumulation explores keeping owner-authorized devices useful acro
 
 Contract evolution uses independent verification, staged adoption and rollback, with old data remaining readable. Evolving the verification and governance rules themselves without circular approval remains an open research question.
 
-The original design document was referenced as revision 63 at bootstrap. It is not public; documents cite it by line as `doc:…`. The [Step 0 report](../evidence/reports/2026-11-30-step0.md) records the initial review. The design audit and the workstream instructions are kept in the project's private repository; see [Public snapshot](../PUBLIC-SNAPSHOT.md).
+The original design document was referenced as revision 63 at bootstrap. It is not public; documents cite it by line as `doc:…`. The [Step 0 report](../evidence/reports/2026-11-30-step0.md) records the initial review. The design audit is kept in the project's private repository; see [Public snapshot](../PUBLIC-SNAPSHOT.md).

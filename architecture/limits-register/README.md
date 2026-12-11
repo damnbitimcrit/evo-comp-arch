@@ -1,6 +1,6 @@
 # Limits register
 
-The doc's sixth contract: "the shared, versioned record of what is known to be impossible, hard or unknown". The Formal architecture workstream curates it; workstreams may add proposals in `proposals/` using their workstream tag. Adoption requires a recorded [project decision](../decisions/README.md).
+The doc's sixth contract: "the shared, versioned record of what is known to be impossible, hard or unknown". Proposed entries are kept in `proposals/`. Adoption requires a recorded [project decision](../decisions/README.md).
 
 ## Entry format (`register.json`, schema [`schema.json`](schema.json))
 
