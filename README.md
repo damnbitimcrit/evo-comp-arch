@@ -4,7 +4,7 @@ Square 0 is a research project developing the Evolvable Computing Architecture (
 
 ## Current state
 
-The repository contains draft contracts and checked models, a Python coordinator with emulated engines, a numerical verification and benchmarking harness, and a C library for ternary packing. An unmodified Linux guest booted to a shell under Xvisor on RISC-V emulated by QEMU. The components run separately; they are not yet integrated into an end-to-end system, and none has been externally validated. [Project status](STATUS.md) gives the maturity of each capability, the state of development and the plan. The implementation and evidence guides describe the tested configurations, failed runs, and remaining verification limits.
+The repository contains draft contracts and checked models, a Python coordinator with emulated engines, a numerical verification and benchmarking harness, and a C library for ternary packing. An unmodified Linux guest booted to a shell under Xvisor on RISC-V emulated by QEMU. In the private repository, one operation, a linear solve on development workloads, now runs end to end through the coordinator, the harness's verifier and the formal workstream's reference predicate and codec. The supervisor and the evolution demonstration are not yet connected to that path, and no component has been externally validated. [Project status](STATUS.md) gives the maturity of each capability, the state of development and the plan. The implementation and evidence guides describe the tested configurations, failed runs, and remaining verification limits.
 
 ## Research objectives
 
