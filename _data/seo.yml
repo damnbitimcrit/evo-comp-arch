@@ -13,11 +13,11 @@ ARCHITECTURE.md:
 LICENSING.md:
   description: "MIT for independent ECA components (D17); GPL-2.0-or-later for new Xvisor-derived files where permitted (D-prior-art-02); Xvisor, llm.asm, llama.cpp credits."
 PUBLIC-SNAPSHOT.md:
-  description: "Source revision, reproduction requirements, and redaction conventions for the public Square 0 repository."
+  description: "Source revision, what can be run from the public files, what is reported from later private development, exclusions and redaction conventions."
 README.md:
   description: "Square 0 is a research project developing the Evolvable Computing Architecture (ECA) to study adaptive execution, fault recovery, and contract evolution."
 STATUS.md:
-  description: "Maturity of each ECA capability by evidence, the integrated linear-solve path and its results, adopted principles and a roadmap by technical dependency."
+  description: "Maturity of each ECA capability by evidence, the integrated linear-solve path and draft.1 development baseline, adopted principles and a dependency roadmap."
 architecture/README.md:
   description: "Index of ECA contracts, specifications, decision and limits registers, governance models and proposals, with research direction and Step 0 review links."
 architecture/contracts/README.md:
